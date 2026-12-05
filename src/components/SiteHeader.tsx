@@ -27,7 +27,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="page-shell py-3 md:py-4 flex items-center justify-between gap-4">
-        <Link to="/" aria-label="The Tiny Japanese Toolkit, home">
+        <Link to="/" aria-label="Japanese Practice Tool">
           <LogoIcon className="h-8 w-auto" />
         </Link>
 

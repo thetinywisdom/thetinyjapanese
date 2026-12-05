@@ -3,7 +3,7 @@ import { normalizeBasePath } from "./site-base";
 /** Host for canonical and social URLs. Change this if the site moves off GitHub Pages. */
 export const SITE_ORIGIN = "https://thetinywisdom.github.io";
 
-export const SITE_NAME = "The Tiny Japanese Toolkit";
+export const SITE_NAME = "The Tiny Japanese Practice Tool";
 
 const HOME_DESCRIPTION =
   "Master kanji readings and verb conjugations. JLPT N5–N1, no signup, no fluff. 一緒に日本語、上手になろう！";

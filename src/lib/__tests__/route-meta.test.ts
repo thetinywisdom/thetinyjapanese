@@ -44,12 +44,12 @@ describe("route metadata", () => {
 
   it("rewrites the shell head for one route", () => {
     const html = applyRouteHead(SHELL, {
-      title: "Kanji recognition · The Tiny Japanese Toolkit",
+      title: "Kanji recognition · The Tiny Japanese Practice Tool",
       description: "See a kanji.",
       canonical: "https://thetinywisdom.github.io/thetinyjapanese/kanji",
       image: "https://thetinywisdom.github.io/thetinyjapanese/og.png",
     });
-    expect(html).toContain("<title>Kanji recognition · The Tiny Japanese Toolkit</title>");
+    expect(html).toContain("<title>Kanji recognition · The Tiny Japanese Practice Tool</title>");
     expect(html).toContain('rel="canonical" href="https://thetinywisdom.github.io/thetinyjapanese/kanji"');
     expect(html).toContain('property="og:image" content="https://thetinywisdom.github.io/thetinyjapanese/og.png"');
     expect(html).not.toContain("example.test");

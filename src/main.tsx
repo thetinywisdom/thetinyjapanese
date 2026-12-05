@@ -3,8 +3,10 @@ import App from "./App.tsx";
 import "./fonts.css";
 import "./index.css";
 
-// Japanese font faces: a separate stylesheet, so its ~250 @font-face rules don't
-// block the first paint. Text shows in the system Japanese font until it loads.
+// Noto Sans JP, sliced by unicode-range, so the browser downloads only the
+// slices a page's characters need. A separate stylesheet keeps its ~370
+// @font-face rules from blocking the first paint; as before (font-display:
+// swap), Japanese text shows in the system font until Noto arrives.
 void import("./fonts-jp.css");
 
 // After a deploy, an open tab can ask for code chunks that no longer exist.

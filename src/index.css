@@ -30,11 +30,10 @@
     --secondary-foreground: 0 0% 10%;
 
     --muted: 45 8% 86%;
-    --muted-foreground: 0 0% 37%; /* 4.7:1 on --muted, so table headers pass */
+    --muted-foreground: 0 0% 42%;
 
-    /* Brand orange (#ed612b, kept in --orange) darkened so text on it, and it
-       as text on the page, reach 4.5:1. */
-    --accent: 19 83% 39%;
+    /* #ed612b — brand orange as accent */
+    --accent: 19 83% 55%;
     --accent-foreground: 45 10% 93%;
 
     --destructive: 0 72% 51%;
@@ -42,7 +41,7 @@
 
     --border: 45 8% 84%;
     --input: 45 8% 84%;
-    --ring: 19 83% 39%;
+    --ring: 19 83% 55%;
 
     --radius: 0.5rem;
 
@@ -100,8 +99,7 @@
     --muted-foreground: 45 6% 65%;
 
     --accent: 19 83% 58%;
-    /* White on this orange is 2.9:1; the near-black page colour is 6:1. */
-    --accent-foreground: 30 6% 9%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62% 50%;
     --destructive-foreground: 45 14% 92%;

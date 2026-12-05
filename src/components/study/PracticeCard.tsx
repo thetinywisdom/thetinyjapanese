@@ -11,7 +11,7 @@ import { pairFurigana } from "@/lib/furigana";
 import { finishRomaji, romajiToHiragana } from "@/lib/romaji";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { HelpHint } from "@/components/HelpHint";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { getItemStat } from "@/lib/progress";
 import { splitCommonPrefix } from "@/lib/diff";
 
@@ -44,6 +44,7 @@ function DiffText({
 export function PracticeCard() {
   const { state, submitAnswer, nextQuestion, skipQuestion, setFilters } = useSession();
   const [answer, setAnswer] = useState("");
+  const [tooltipOpen, setTooltipOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const timerActive = state.status === "answering" || state.status === "feedback";
 
@@ -120,10 +121,22 @@ export function PracticeCard() {
           >
             English
           </button>
-          <span className="ml-auto inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full bg-muted">
-            {questionLabel(q.question, q.verb.wordType)}
-            <HelpHint label={`About ${questionLabel(q.question, q.verb.wordType)}`}>{QUESTION_TOOLTIPS[q.question]}</HelpHint>
-          </span>
+          <Tooltip open={tooltipOpen} onOpenChange={setTooltipOpen}>
+            <TooltipTrigger asChild>
+              <span
+                className="ml-auto inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-muted cursor-help select-none"
+                onClick={() => setTooltipOpen((v) => !v)}
+              >
+                {questionLabel(q.question, q.verb.wordType)}
+                <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-current opacity-50 text-[9px] leading-none">
+                  ?
+                </span>
+              </span>
+            </TooltipTrigger>
+            <TooltipContent side="top">
+              <p className="max-w-[220px] text-xs leading-relaxed">{QUESTION_TOOLTIPS[q.question]}</p>
+            </TooltipContent>
+          </Tooltip>
         </div>
         <p className="font-serif text-4xl md:text-5xl text-center my-6 break-keep leading-[1.6]" lang="ja">
           {showFurigana ? (

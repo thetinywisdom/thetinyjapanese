@@ -40,13 +40,13 @@ const KanjiRemember = () => {
               </p>
               <Link
                 to="/kanji"
-                className="inline-flex min-h-6 items-center mt-3 text-xs text-[hsl(var(--accent))] hover:underline"
+                className="inline-block mt-3 text-xs text-[hsl(var(--accent))] hover:underline"
               >
                 Or type the reading instead →
               </Link>
               <Link
                 to="/kanji/write"
-                className="flex min-h-6 w-fit items-center mt-1 text-xs text-[hsl(var(--accent))] hover:underline"
+                className="block mt-1 text-xs text-[hsl(var(--accent))] hover:underline"
               >
                 Or learn to write kanji →
               </Link>

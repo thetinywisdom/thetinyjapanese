@@ -9,7 +9,12 @@ import { kankenChipLabel, kankenGradeHelp } from "@/content/learner-copy";
 import { useLevelScheme } from "@/features/level-scheme/useLevelScheme";
 import { HelpCircle } from "lucide-react";
 import { SchemeToggle } from "@/components/SchemeToggle";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface Props {
   /** Current scheme as known to the consuming context. Kept in sync globally. */
@@ -53,25 +58,30 @@ export function LevelPicker({ scheme, levels, onChange }: Props) {
         <p className="text-xs uppercase tracking-wider text-muted-foreground">
           {effective === "jlpt" ? "JLPT level" : "School grade"}
         </p>
-        <Popover>
-          <div className="inline-flex items-center rounded-full border border-border bg-background p-0.5 pr-1 gap-0.5">
-            <SchemeToggle size="xs" className="border-0 bg-transparent p-0" />
-            <PopoverTrigger
-              aria-label="About level systems"
-              className="inline-flex items-center justify-center h-6 w-6 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-            >
-              <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            </PopoverTrigger>
-          </div>
-          <PopoverContent side="top" className="w-72 text-sm leading-relaxed">
-            <p className="font-medium mb-1">JLPT vs School Grade</p>
-            <p>
-              JLPT buckets kanji by exam level (N5 ≈ 100, N4 ≈ 300, N3 ≈ 650).
-              School Grade follows the order Japanese children learn them (G1–G6 = elementary, G8 = junior high / high school).
-              Both cover the same kanji — just different grouping.
-            </p>
-          </PopoverContent>
-        </Popover>
+        <TooltipProvider>
+          <Tooltip>
+            <div className="inline-flex items-center rounded-full border border-border bg-background p-0.5 pr-1 gap-0.5">
+              <SchemeToggle size="xs" className="border-0 bg-transparent p-0" />
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="About level systems"
+                  className="inline-flex items-center justify-center h-6 w-6 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-help"
+                >
+                  <HelpCircle className="h-3.5 w-3.5" />
+                </button>
+              </TooltipTrigger>
+            </div>
+            <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
+              <p className="font-medium mb-1">JLPT vs School Grade</p>
+              <p>
+                JLPT buckets kanji by exam level (N5 ≈ 100, N4 ≈ 300, N3 ≈ 650).
+                School Grade follows the order Japanese children learn them (G1–G6 = elementary, G8 = junior high / high school).
+                Both cover the same kanji — just different grouping.
+              </p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       </div>
 
       <div className="flex flex-wrap gap-2">
