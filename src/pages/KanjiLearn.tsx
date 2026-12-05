@@ -68,17 +68,17 @@ const KanjiLearn = () => {
 
         <Section
           title="What is kanji?"
-          intro="Japanese is written with three scripts. Hiragana and katakana are phonetic — each character is one sound. Kanji are different: they're logographic characters borrowed from Chinese, and each one carries meaning plus one or more readings."
+          intro="Japanese is written with three scripts. Hiragana and katakana are phonetic — each character is (mostly) one syllable; small ゃ ゅ ょ combine with the kana before them (きゃ), and a small っ doubles the next consonant. Kanji are different: they're logographic characters, almost all borrowed from Chinese (a few, like 働 and 畑, were made in Japan), and each one carries meaning plus one or more readings."
         >
           <Callout>
-            You'll meet roughly 100 kanji at JLPT N5, ~300 by N4, and ~650 by N3. You don't need to
-            learn them all at once — just the ones in the words you actually use.
+            In this app you'll meet 79 kanji at JLPT N5, about 250 by N4, and about 600 by N3. You
+            don't need to learn them all at once — just the ones in the words you actually use.
           </Callout>
         </Section>
 
         <Section
           title={kankenSectionTitle}
-          intro="Two different ways to organize kanji difficulty. You can switch between them in the header — here's what each means."
+          intro="Two different ways to organize kanji difficulty. You can switch between them with the JLPT / Grade toggle above the level chips on any kanji practice page — here's what each means."
         >
           <div tabIndex={0} role="region" aria-label={`${kankenSectionTitle} table`} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg border bg-card shadow-card">
             <table className="w-full text-sm min-w-[560px]">
@@ -95,15 +95,15 @@ const KanjiLearn = () => {
                   <td className="p-3 font-medium whitespace-nowrap">JLPT (N5–N1)</td>
                   <td className="p-3">The Japanese Language Proficiency Test — the standard exam for non-native speakers.</td>
                   <td className="p-3 leading-relaxed">
-                    Based on exam frequency and practical usage. N5 ≈ 100 kanji, N4 ≈ 300, N3 ≈ 650, N2 ≈ 1,000, N1 ≈ 2,000+.
+                    The JLPT has published no official kanji list since 2010, so the levels follow a widely used community list. In this app: N5 79 kanji, N4 245 in total, N3 612, N2 975, N1 the rest (about 2,000).
                   </td>
                   <td className="p-3">Learners preparing for the JLPT or following a textbook path.</td>
                 </tr>
                 <tr className="border-t align-top">
                   <td className="p-3 font-medium whitespace-nowrap">School Grade (G1–G8)</td>
-                  <td className="p-3">The order Japanese children learn kanji in school — also called kyōiku and jōyō kanji.</td>
+                  <td className="p-3">The order Japanese children learn kanji in school. G1–G6 are the kyōiku kanji; the rest of the jōyō (everyday-use) list follows.</td>
                   <td className="p-3 leading-relaxed">
-                    G1–G6 = elementary years 1–6 (kyōiku kanji). G8 = remaining jōyō taught in junior high and high school.
+                    G1–G6 = elementary years 1–6 (kyōiku kanji). G8 is the dictionary code for the remaining jōyō kanji, taught in junior high and high school — there is no G7.
                   </td>
                   <td className="p-3">Learners who want to build literacy the same way native speakers do.</td>
                 </tr>
@@ -112,7 +112,7 @@ const KanjiLearn = () => {
           </div>
 
           <Callout>
-            <strong>Both cover the same kanji.</strong> The difference is the order and grouping. JLPT buckets by exam level; School Grade buckets by when Japanese kids learn them. Pick the one that matches your study goal — you can switch anytime in the header toggle.
+            <strong>The two mostly overlap.</strong> The difference is the order and grouping. JLPT buckets by exam level; School Grade buckets by when Japanese kids learn them. A few kanji appear in only one system: some JLPT kanji are name-use kanji outside the school list, and kanji with no JLPT tag are counted as N1. Pick the one that matches your study goal — you can switch anytime with the JLPT / Grade toggle on the practice pages.
           </Callout>
         </Section>
 
@@ -153,7 +153,7 @@ const KanjiLearn = () => {
 
         <Section
           title="Radicals — the building blocks"
-          intro="Most kanji are built from smaller parts called radicals. Radicals often hint at meaning (e.g. anything with 氵 tends to relate to water). Spotting them turns kanji from 'random shapes' into 'small combinations'."
+          intro="Most kanji are built from smaller parts. One of them is the kanji's radical (部首), used to file it in dictionaries; the others are just called components. Radicals often hint at meaning (e.g. anything with 氵 tends to relate to water). Spotting them turns kanji from 'random shapes' into 'small combinations'."
         >
           <div tabIndex={0} role="region" aria-label="Radicals table" className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg border bg-card shadow-card">
             <table className="w-full text-sm">
@@ -181,8 +181,9 @@ const KanjiLearn = () => {
           </div>
 
           <p className="text-sm text-muted-foreground leading-relaxed">
-            In the practice tool, every answer screen shows the radical breakdown of the kanji you
-            just saw — use it to slowly build a mental library.
+            In the reading and multiple-choice practice, the answer screen breaks each kanji into
+            its parts (the radical and the other components) — use it to slowly build a mental
+            library.
           </p>
         </Section>
 

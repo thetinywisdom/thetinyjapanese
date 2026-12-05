@@ -281,7 +281,7 @@ export function RuleExplanation({
           rows={godanERows.map((r) => ({
             from: r.from,
             to: r.to,
-            example: r.example.replace("る", ""),
+            example: r.example.replace(/る$/, ""), // 売る → 売れる → 売れ
           }))}
         />
       );
@@ -294,7 +294,7 @@ export function RuleExplanation({
           rows={godanERows.map((r) => ({
             from: r.from,
             to: r.to,
-            example: r.example.replace("る", "ば"),
+            example: r.example.replace(/る$/, "ば"), // 売る → 売れば
           }))}
         />
       );

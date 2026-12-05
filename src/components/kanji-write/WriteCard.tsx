@@ -97,8 +97,10 @@ export function WriteCard() {
     skipCurrent();
   };
 
-  const totalCards = state.history.length + state.queue.length + 1;
-  const progress = state.history.length + 1;
+  // Once a card is finished it is already in history; count it once.
+  const current = state.status === "done" ? 0 : 1;
+  const totalCards = state.history.length + state.queue.length + current;
+  const progress = state.history.length + current;
 
   return (
     <div className="space-y-4">

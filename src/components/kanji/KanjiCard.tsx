@@ -43,7 +43,9 @@ export function KanjiCard() {
   const last = state.history[state.history.length - 1];
   const showFeedback = state.status === "feedback" && !!last;
 
-  const total = state.history.length + state.queue.length + (state.current ? 1 : 0);
+  // During feedback the current card is already in history; count it once.
+  const total =
+    state.history.length + state.queue.length + (state.current && state.status === "prompt" ? 1 : 0);
   const progress = state.history.length + (state.status === "prompt" ? 1 : 0);
 
   const onSubmit = (e: React.FormEvent) => {

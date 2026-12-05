@@ -1,6 +1,6 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useEffect, useRef } from "react";
-import { useSession } from "@/features/study/SessionContext";
+import { useEffect, useMemo, useRef } from "react";
+import { canStartSession, useSession } from "@/features/study/SessionContext";
 import { FilterBar } from "@/components/study/FilterBar";
 import { PracticeCard } from "@/components/study/PracticeCard";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 const Index = () => {
   const { state, startSession, startCriticalSession, criticalCount, reset } = useSession();
+  const canStart = useMemo(() => canStartSession(state.filters), [state.filters]);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const autoStartedRef = useRef(false);
@@ -61,9 +62,16 @@ const Index = () => {
             <Button
               className="w-full h-14 text-base bg-[hsl(var(--accent))] text-[hsl(var(--accent-foreground))] hover:bg-[hsl(var(--accent))]/90"
               onClick={startSession}
+              disabled={!canStart}
+              aria-describedby={canStart ? undefined : "no-questions-hint"}
             >
               Start session
             </Button>
+            {!canStart && (
+              <p id="no-questions-hint" className="text-xs text-muted-foreground text-center">
+                No questions match these filters. Add a level, a word type or a form.
+              </p>
+            )}
             {criticalCount > 0 && (
               <>
                 <Button

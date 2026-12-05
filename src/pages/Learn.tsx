@@ -65,7 +65,7 @@ const Learn = () => {
         <div className="text-center py-4">
           <h1 className="font-serif text-3xl md:text-4xl mb-2">Learn the basics</h1>
           <p className="text-sm text-muted-foreground">
-            Verb groups and adjective types — the foundation behind every transformation.
+            Verb groups and the rules behind every transformation the practice tool asks for.
           </p>
         </div>
 
@@ -100,8 +100,8 @@ const Learn = () => {
 
           <Callout>
             <p className="mb-2">
-              <strong>Watch out:</strong> some verbs end in <span lang="ja">いる/える</span> but are
-              actually Group 1 (Godan). The most common ones to memorize:
+              <strong>Watch out:</strong> some verbs end in an i- or e-sound + <span lang="ja">る</span>{" "}
+              (-iru / -eru) but are actually Group 1 (Godan). The most common ones to memorize:
             </p>
             <ul className="space-y-1">
               {godanLookalikes.map((v) => (
@@ -152,6 +152,18 @@ const Learn = () => {
               </tbody>
             </table>
           </div>
+
+          <Callout>
+            <strong>Polite prompts, plain answers:</strong> in practice, these four forms are shown
+            in their polite ます form and you answer with the plain form above. To go back from{" "}
+            <span lang="ja">ます</span>, drop it: Group 2 adds <span lang="ja">る</span>{" "}
+            (<span lang="ja" className="font-serif">食べます → 食べる</span>), Group 1 moves the last
+            kana from the い-row to the う-row (<span lang="ja" className="font-serif">飲みます → 飲む</span>
+            ), and <span lang="ja" className="font-serif">します → する</span>,{" "}
+            <span lang="ja" className="font-serif">きます → くる</span>. The polite endings line up
+            with the four rows:{" "}
+            <span lang="ja" className="font-serif">ます · ません · ました · ませんでした</span>.
+          </Callout>
         </Section>
 
         <Section
@@ -178,6 +190,13 @@ const Learn = () => {
               </tbody>
             </table>
           </div>
+
+          <Callout>
+            <strong>One exception:</strong> <span lang="ja" className="font-serif">ある</span> (to
+            exist) has no あ-row form. Its negative is simply{" "}
+            <span lang="ja" className="font-serif">ない</span>, and the past negative is{" "}
+            <span lang="ja" className="font-serif">なかった</span> — never あらない.
+          </Callout>
 
           <Callout>
             <strong>Watch out:</strong> a few words end in <span lang="ja">い</span> but are actually

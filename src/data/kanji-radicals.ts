@@ -53,13 +53,46 @@ function isKanji(ch: string): boolean {
   return c >= 0x4e00 && c <= 0x9fff;
 }
 
+/**
+ * KRADFILE writes some components as a whole kanji that contains them: 汁 for
+ * 氵, 化 for 亻, 扎 for 扌. Shown as-is, 海 would list "汁 soup". Each stand-in
+ * maps to the component it stands for. `null` hides a stroke group that has
+ * no name of its own (乞 stands for 𠂉, which most fonts lack).
+ */
+export const STAND_INS: Record<string, Radical | null> = {
+  化: { char: "亻", name: "person" },
+  个: { char: "人", name: "person (roof)" },
+  并: { char: "丷", name: "eight (horns)" },
+  刈: { char: "刂", name: "sword" },
+  乞: null,
+  込: { char: "辶", name: "movement" },
+  尚: { char: "小", name: "small (top)" },
+  忙: { char: "忄", name: "heart" },
+  扎: { char: "扌", name: "hand" },
+  汁: { char: "氵", name: "water" },
+  犯: { char: "犭", name: "animal" },
+  艾: { char: "艹", name: "grass" },
+  邦: { char: "阝", name: "village (right side)" },
+  阡: { char: "阝", name: "hill (left side)" },
+  老: { char: "耂", name: "old" },
+  杰: { char: "灬", name: "fire" },
+  礼: { char: "礻", name: "altar" },
+  疔: { char: "疒", name: "sickness" },
+  禹: { char: "禸", name: "track" },
+  初: { char: "衤", name: "clothing" },
+  買: { char: "罒", name: "net" },
+  滴: { char: "啇", name: undefined },
+};
+
 export function getRadicals(kanji: string): Radical[] {
   const entry = FILE.kanji[kanji];
   if (!entry) return [];
-  return entry.radicals.map((r) => ({
-    char: r,
-    name: FILE.radicalNames[r],
-  }));
+  const out: Radical[] = [];
+  for (const r of entry.radicals) {
+    const mapped = r in STAND_INS ? STAND_INS[r] : { char: r, name: FILE.radicalNames[r] };
+    if (mapped && !out.some((x) => x.char === mapped.char)) out.push(mapped);
+  }
+  return out;
 }
 
 export function getKanjiMeaning(kanji: string): string | undefined {
@@ -88,10 +121,7 @@ export function decomposeWord(word: string): KanjiBreakdown[] {
     seen.add(ch);
     const entry = FILE.kanji[ch];
     if (!entry) continue;
-    const radicals = entry.radicals.map((r) => ({
-      char: r,
-      name: FILE.radicalNames[r],
-    }));
+    const radicals = getRadicals(ch);
     if (!radicals.length && !entry.meaning && !entry.on?.length && !entry.kun?.length) continue;
     out.push({
       char: ch,

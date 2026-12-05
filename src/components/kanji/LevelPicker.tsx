@@ -28,8 +28,8 @@ interface Props {
 }
 
 /**
- * Level chip picker. The JLPT-vs-Grade toggle lives in the site header
- * (global), so we only render chips here matching the active scheme.
+ * Level chip picker with the JLPT-vs-Grade toggle. The scheme is global
+ * (shared by every kanji page); only chips for the active scheme render.
  */
 export function LevelPicker({ scheme, levels, onChange }: Props) {
   const [globalScheme] = useLevelScheme();
@@ -75,9 +75,9 @@ export function LevelPicker({ scheme, levels, onChange }: Props) {
             <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
               <p className="font-medium mb-1">JLPT vs School Grade</p>
               <p>
-                JLPT buckets kanji by exam level (N5 ≈ 100, N4 ≈ 300, N3 ≈ 650).
+                JLPT buckets kanji by exam level (in this app N5 has 79, about 250 by N4, about 600 by N3).
                 School Grade follows the order Japanese children learn them (G1–G6 = elementary, G8 = junior high / high school).
-                Both cover the same kanji — just different grouping.
+                The two mostly overlap — just different grouping.
               </p>
             </TooltipContent>
           </Tooltip>

@@ -200,6 +200,14 @@ function pickQuestionForWord(word: WordEntry, filters: Filters): Pick | null {
   }
 }
 
+/** True when at least one word under these filters supports a selected form. */
+export function canStartSession(filters: Filters): boolean {
+  if (!filters.questions.length) return false;
+  return eligibleWords(filters).some((w) =>
+    supportedQuestions(w.wordType, w).some((q) => filters.questions.includes(q)),
+  );
+}
+
 export function pickQuestion(filters: Filters, recentlyUsedIds: Set<string> = new Set()) {
   const pool = eligibleWords(filters);
   if (!pool.length || !filters.questions.length) return null;

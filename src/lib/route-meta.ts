@@ -47,7 +47,7 @@ export const STATIC_ROUTES: RouteMeta[] = [
   {
     path: "/learn",
     title: `Learn conjugations · ${SITE_NAME}`,
-    description: "Verb groups, adjective types, and the conjugation rules behind the practice.",
+    description: "Verb groups and the conjugation rules behind the practice: polite and plain forms, the Godan swap, and every form the tool asks for.",
   },
   {
     path: "/kanji",
