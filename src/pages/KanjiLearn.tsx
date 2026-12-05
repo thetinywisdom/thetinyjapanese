@@ -80,7 +80,7 @@ const KanjiLearn = () => {
           title={kankenSectionTitle}
           intro="Two different ways to organize kanji difficulty. You can switch between them in the header — here's what each means."
         >
-          <div className="overflow-x-auto rounded-lg border bg-card shadow-card">
+          <div tabIndex={0} role="region" aria-label={`${kankenSectionTitle} table`} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg border bg-card shadow-card">
             <table className="w-full text-sm min-w-[560px]">
               <thead className="bg-muted text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
@@ -120,7 +120,7 @@ const KanjiLearn = () => {
           title="On'yomi vs Kun'yomi"
           intro="Most kanji have at least two readings. Which one you use depends on the word."
         >
-          <div className="overflow-x-auto rounded-lg border bg-card shadow-card">
+          <div tabIndex={0} role="region" aria-label="On'yomi and kun'yomi table" className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg border bg-card shadow-card">
             <table className="w-full text-sm min-w-[560px]">
               <thead className="bg-muted text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
@@ -155,7 +155,7 @@ const KanjiLearn = () => {
           title="Radicals — the building blocks"
           intro="Most kanji are built from smaller parts called radicals. Radicals often hint at meaning (e.g. anything with 氵 tends to relate to water). Spotting them turns kanji from 'random shapes' into 'small combinations'."
         >
-          <div className="overflow-x-auto rounded-lg border bg-card shadow-card">
+          <div tabIndex={0} role="region" aria-label="Radicals table" className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg border bg-card shadow-card">
             <table className="w-full text-sm">
               <thead className="bg-muted text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>

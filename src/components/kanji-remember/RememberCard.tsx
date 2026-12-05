@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FeedbackAnnouncer } from "@/components/FeedbackAnnouncer";
 import { SessionTimer } from "@/components/SessionTimer";
 import {
   useRemember,
@@ -6,7 +7,7 @@ import {
   REMEMBER_QUESTION_TOOLTIPS,
 } from "@/features/kanji-remember/RememberContext";
 import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { HelpHint } from "@/components/HelpHint";
 import { RadicalBreakdown } from "@/components/kanji/RadicalBreakdown";
 import { ExampleSentences } from "@/components/ExampleSentences";
 import { getKanjiExamples } from "@/data/examples";
@@ -20,7 +21,6 @@ const JUKUJIKUN = new Set([
 
 export function RememberCard() {
   const { state, submitAnswer, skipCurrent, advance } = useRemember();
-  const [tooltipOpen, setTooltipOpen] = useState(false);
   const advanceBtnRef = useRef<HTMLButtonElement>(null);
   const timerActive = state.status === "prompt" || state.status === "feedback";
 
@@ -66,24 +66,10 @@ export function RememberCard() {
                 : "Grade —"
               : q.card.jlptLevel}
           </span>
-          <Tooltip open={tooltipOpen} onOpenChange={setTooltipOpen}>
-            <TooltipTrigger asChild>
-              <span
-                className="ml-auto inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-muted cursor-help select-none"
-                onClick={() => setTooltipOpen((v) => !v)}
-              >
-                {REMEMBER_QUESTION_LABELS[q.type]}
-                <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-current opacity-50 text-[9px] leading-none">
-                  ?
-                </span>
-              </span>
-            </TooltipTrigger>
-            <TooltipContent side="top">
-              <p className="max-w-[220px] text-xs leading-relaxed">
-                {REMEMBER_QUESTION_TOOLTIPS[q.type]}
-              </p>
-            </TooltipContent>
-          </Tooltip>
+          <span className="ml-auto inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full bg-muted">
+            {REMEMBER_QUESTION_LABELS[q.type]}
+            <HelpHint label={`About ${REMEMBER_QUESTION_LABELS[q.type]}`}>{REMEMBER_QUESTION_TOOLTIPS[q.type]}</HelpHint>
+          </span>
         </div>
 
         {isPromptKanji ? (
@@ -149,6 +135,17 @@ export function RememberCard() {
         </div>
       </div>
 
+      <FeedbackAnnouncer
+        message={
+          showFeedback
+            ? last!.correct
+              ? "Correct."
+              : `${last!.pickedIndex < 0 ? "Skipped" : "Incorrect"}. The answer is ${
+                  last!.question.choices[last!.question.correctIndex]
+                }.`
+            : ""
+        }
+      />
       {showFeedback && (
         <div
           className={`rounded-lg border-2 p-5 space-y-3 ${

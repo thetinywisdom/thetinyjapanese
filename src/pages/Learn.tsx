@@ -73,7 +73,7 @@ const Learn = () => {
           title="Verb groups"
           intro="Japanese verbs fall into three groups. The group decides how a verb conjugates — every form in this app is built from these rules."
         >
-          <div className="overflow-x-auto rounded-lg border bg-card shadow-card">
+          <div tabIndex={0} role="region" aria-label="Verb groups table" className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg border bg-card shadow-card">
             <table className="w-full text-sm min-w-[640px]">
               <thead className="bg-muted text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
@@ -118,7 +118,7 @@ const Learn = () => {
           title="The four basic forms"
           intro="Tense × polarity — start here. Notice how each group changes its tail differently."
         >
-          <div className="overflow-x-auto rounded-lg border bg-card shadow-card">
+          <div tabIndex={0} role="region" aria-label="Four basic forms table" className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg border bg-card shadow-card">
             <table className="w-full text-sm min-w-[520px]">
               <thead className="bg-muted text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
@@ -158,7 +158,7 @@ const Learn = () => {
           title="The Godan negative swap"
           intro="The Group 1 negative rule is really one move on the kana chart: take the final う-row mora of the dictionary form and slide it up to the あ-row, then add ない. Nine endings, nine swaps."
         >
-          <div className="overflow-x-auto rounded-md border bg-card shadow-card">
+          <div tabIndex={0} role="region" aria-label="Godan negative swap table" className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md border bg-card shadow-card">
             <table className="w-full text-sm">
               <thead className="bg-muted text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
@@ -212,7 +212,7 @@ const Learn = () => {
                   <p className="text-xs text-muted-foreground max-w-md text-right">{r.use}</p>
                 </div>
 
-                <div className="overflow-x-auto">
+                <div tabIndex={0} role="region" aria-label={`${r.form} table`} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <table className="w-full text-sm min-w-[560px]">
                     <thead className="text-xs uppercase tracking-wider text-muted-foreground">
                       <tr className="border-b">

@@ -1,4 +1,4 @@
-# The Tiny Japanese Practice Tool
+# The Tiny Japanese Toolkit
 
 A static Japanese practice site: kanji readings, stroke writing, a remember quiz, verb and adjective conjugations, and a picture diary. Progress stays in the browser’s localStorage. There is no account and no server.
 

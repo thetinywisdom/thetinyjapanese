@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FeedbackAnnouncer } from "@/components/FeedbackAnnouncer";
 import { SessionTimer } from "@/components/SessionTimer";
 import { useKanji } from "@/features/kanji/KanjiContext";
 import { Button } from "@/components/ui/button";
@@ -103,6 +104,7 @@ export function KanjiCard() {
             autoCorrect="off"
             spellCheck={false}
             lang="ja"
+            aria-label="Your answer"
           />
           {!showFeedback ? (
             <div className="flex gap-2">
@@ -131,6 +133,15 @@ export function KanjiCard() {
         </form>
       </div>
 
+      <FeedbackAnnouncer
+        message={
+          showFeedback
+            ? last!.correct
+              ? "Correct."
+              : `Incorrect. The reading is ${last!.card.reading}.`
+            : ""
+        }
+      />
       {showFeedback && (
         <div
           className={`rounded-lg border-2 p-5 space-y-3 ${

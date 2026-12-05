@@ -30,10 +30,11 @@
     --secondary-foreground: 0 0% 10%;
 
     --muted: 45 8% 86%;
-    --muted-foreground: 0 0% 42%;
+    --muted-foreground: 0 0% 37%; /* 4.7:1 on --muted, so table headers pass */
 
-    /* #ed612b — brand orange as accent */
-    --accent: 19 83% 55%;
+    /* Brand orange (#ed612b, kept in --orange) darkened so text on it, and it
+       as text on the page, reach 4.5:1. */
+    --accent: 19 83% 39%;
     --accent-foreground: 45 10% 93%;
 
     --destructive: 0 72% 51%;
@@ -41,7 +42,7 @@
 
     --border: 45 8% 84%;
     --input: 45 8% 84%;
-    --ring: 19 83% 55%;
+    --ring: 19 83% 39%;
 
     --radius: 0.5rem;
 
@@ -99,7 +100,8 @@
     --muted-foreground: 45 6% 65%;
 
     --accent: 19 83% 58%;
-    --accent-foreground: 0 0% 100%;
+    /* White on this orange is 2.9:1; the near-black page colour is 6:1. */
+    --accent-foreground: 30 6% 9%;
 
     --destructive: 0 62% 50%;
     --destructive-foreground: 45 14% 92%;
@@ -295,4 +297,16 @@
   height: 1px;
   background: hsl(var(--border));
   pointer-events: none;
+}
+
+/* Reduced motion: keep fades and state changes, drop travel, zoom and shake. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
