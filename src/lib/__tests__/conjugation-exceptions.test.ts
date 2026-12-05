@@ -167,3 +167,24 @@ describe("conjugation exceptions", () => {
     expect(questionLabel("te-form")).toBe("Te-form");
   });
 });
+
+describe("accepted spellings", () => {
+  const ii = word({ reading: "いい", dictionary: "いい", verbClass: "adj-i-yoi", wordType: "adj-i", pos: ["adj-ix"] });
+  const ai = word({ reading: "あいする", dictionary: "愛する", verbClass: "irregular-suru", pos: ["vs-s", "vt"] });
+  const kan = word({ reading: "かんする", dictionary: "関する", verbClass: "irregular-suru", pos: ["vs-s"] });
+
+  it("accepts 良 for いい / よい forms", () => {
+    expect(checkAnswer("良くない", ii, "non-past-negative").correct).toBe(true);
+    expect(checkAnswer("良かった", ii, "past-affirmative").correct).toBe(true);
+    expect(checkAnswer("よくない", ii, "non-past-negative").correct).toBe(true);
+    expect(checkAnswer("いくない", ii, "non-past-negative").correct).toBe(false);
+  });
+
+  it("accepts the godan-style forms of 愛する", () => {
+    expect(checkAnswer("あいさない", ai, "non-past-negative").correct).toBe(true);
+    expect(checkAnswer("愛さない", ai, "non-past-negative").correct).toBe(true);
+    expect(checkAnswer("あいさなかった", ai, "past-negative").correct).toBe(true);
+    expect(checkAnswer("あいしない", ai, "non-past-negative").correct).toBe(true);
+    expect(checkAnswer("かんさない", kan, "non-past-negative").correct).toBe(false);
+  });
+});

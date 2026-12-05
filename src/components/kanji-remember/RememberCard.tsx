@@ -29,7 +29,7 @@ export function RememberCard() {
   useEffect(() => {
     if (state.status !== "feedback") return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter") {
+      if (e.key === "Enter" && !e.repeat) {
         e.preventDefault();
         advance();
       }

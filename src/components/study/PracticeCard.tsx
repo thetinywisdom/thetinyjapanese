@@ -7,7 +7,7 @@ import { getVerbExamples } from "@/data/examples";
 import { ExampleSentences } from "@/components/ExampleSentences";
 import { RuleExplanation } from "@/components/study/RuleExplanation";
 import { pairFurigana } from "@/lib/furigana";
-import { romajiToHiragana } from "@/lib/romaji";
+import { finishRomaji, romajiToHiragana } from "@/lib/romaji";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -60,7 +60,7 @@ export function PracticeCard() {
   useEffect(() => {
     if (state.status !== "feedback") return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter") {
+      if (e.key === "Enter" && !e.repeat) {
         e.preventDefault();
         nextQuestion();
       }
@@ -77,7 +77,7 @@ export function PracticeCard() {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (state.status === "answering" && answer.trim()) {
-      submitAnswer(answer);
+      submitAnswer(finishRomaji(answer));
     } else if (state.status === "feedback") {
       nextQuestion();
     }

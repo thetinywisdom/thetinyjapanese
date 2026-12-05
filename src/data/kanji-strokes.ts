@@ -19,10 +19,17 @@ export const STROKE_VIEWBOX = 109;
 export async function loadStrokes(): Promise<StrokesFile> {
   if (cache) return cache;
   if (!pending) {
-    pending = import("@/data/kanji-strokes.json").then((m) => {
-      cache = m.default as StrokesFile;
-      return cache;
-    });
+    pending = import("@/data/kanji-strokes.json").then(
+      (m) => {
+        cache = m.default as StrokesFile;
+        return cache;
+      },
+      (err) => {
+        // Let the next call try again instead of caching the failure.
+        pending = null;
+        throw err;
+      },
+    );
   }
   return pending;
 }

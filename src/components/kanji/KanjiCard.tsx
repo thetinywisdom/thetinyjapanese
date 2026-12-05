@@ -3,7 +3,7 @@ import { useSessionTimer } from "@/hooks/use-session-timer";
 import { useKanji } from "@/features/kanji/KanjiContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { romajiToHiragana } from "@/lib/romaji";
+import { finishRomaji, romajiToHiragana } from "@/lib/romaji";
 import { katakanaToHiragana, normalize } from "@/lib/kana";
 import { RadicalBreakdown } from "@/components/kanji/RadicalBreakdown";
 import { ExampleSentences } from "@/components/ExampleSentences";
@@ -29,7 +29,7 @@ export function KanjiCard() {
   useEffect(() => {
     if (state.status !== "feedback") return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter") {
+      if (e.key === "Enter" && !e.repeat) {
         e.preventDefault();
         advance();
       }
@@ -49,7 +49,7 @@ export function KanjiCard() {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (state.status === "prompt" && answer.trim()) {
-      submitAnswer(answer);
+      submitAnswer(finishRomaji(answer));
     } else if (state.status === "feedback") {
       advance();
     }

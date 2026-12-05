@@ -13,9 +13,14 @@ const Index = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const autoStartedRef = useRef(false);
 
+  // Go to results only when a session finishes here. Coming back to this page
+  // afterwards (Back, or the header link) must show the filters, not bounce.
+  const prevStatusRef = useRef(state.status);
   useEffect(() => {
-    if (state.status === "finished") {
-      navigate("/results");
+    const prev = prevStatusRef.current;
+    prevStatusRef.current = state.status;
+    if (state.status === "finished" && prev !== "finished") {
+      navigate("/results", { replace: true });
     }
   }, [state.status, navigate]);
 

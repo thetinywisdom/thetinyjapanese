@@ -79,7 +79,8 @@ const KanjiWrite = () => {
           </>
         ) : (
           <>
-            <WriteCard />
+            {/* One mount per card, so no stroke state leaks into the next kanji. */}
+            <WriteCard key={`${state.queue.length}:${state.current?.kanji ?? ""}`} />
             <p className="text-center">
               <button
                 type="button"

@@ -693,6 +693,27 @@ function extraVariants(verb: WordLike, q: QuestionType, expected: string): Varia
     }
   }
 
+  // 愛する, 訳する and 略する are also used as godan 愛す / 訳す / 略す:
+  // 愛さない and 愛そう are standard alongside 愛しない and 愛しよう.
+  if (isVsS(verb) && verb.reading.endsWith("する")) {
+    const prefix = verb.reading.slice(0, -2);
+    if (GODAN_STYLE_VS_S.has(prefix)) {
+      const godan: Partial<Record<QuestionType, string>> = {
+        "non-past-negative": `${prefix}さない`,
+        "past-negative": `${prefix}さなかった`,
+        volitional: `${prefix}そう`,
+        "provisional-eba": `${prefix}せば`,
+      };
+      const text = godan[q];
+      if (text && text !== expected) out.push({ text, note: `also correct (${prefix}す)` });
+    }
+  }
+
+  // いい conjugates from よい; the plain form よい is also correct.
+  if (cls === "adj-i-yoi" && q === "non-past-affirmative" && expected.startsWith("いい")) {
+    out.push({ text: "よい" + expected.slice(2), note: "also correct" });
+  }
+
   // 説明せよ is the written command. しろ stays the primary form for ordinary する.
   if (cls === "irregular-suru" && q === "imperative" && verb.reading.endsWith("する")) {
     const seyo = `${verb.reading.slice(0, -2)}せよ`;
@@ -702,6 +723,17 @@ function extraVariants(verb: WordLike, q: QuestionType, expected: string): Varia
   }
 
   return out;
+}
+
+const GODAN_STYLE_VS_S = new Set(["あい", "やく", "りゃく"]);
+
+/** Kanji spelling of one form. いい has no kanji headword, but its forms are written 良. */
+function kanjiFor(verb: VerbLike, text: string): string | null {
+  const swapped = applyKanji(verb, text);
+  if (swapped || verb.verbClass !== "adj-i-yoi") return swapped;
+  if (text.startsWith("いい")) return "良い" + text.slice(2);
+  if (text.startsWith("よ")) return "良" + text.slice(1);
+  return null;
 }
 
 function formMatches(inputHira: string, inputRaw: string, form: string, kanji: string | null): boolean {
@@ -714,11 +746,11 @@ export function checkAnswer(input: string, verb: VerbLike, q: QuestionType): Che
   const ni = katakanaToHiragana(normalize(input));
   const niRaw = normalize(input);
   if (expected == null) return { correct: false, expected: "", normalizedInput: ni };
-  if (formMatches(ni, niRaw, expected, applyKanji(verb, expected))) {
+  if (formMatches(ni, niRaw, expected, kanjiFor(verb, expected))) {
     return { correct: true, expected, normalizedInput: ni };
   }
   for (const variant of extraVariants(verb, q, expected)) {
-    if (formMatches(ni, niRaw, variant.text, applyKanji(verb, variant.text))) {
+    if (formMatches(ni, niRaw, variant.text, kanjiFor(verb, variant.text))) {
       return { correct: true, expected, normalizedInput: ni, note: variant.note };
     }
   }
