@@ -9,7 +9,9 @@ afterEach(() => {
 
 describe("toasts follow the app theme", () => {
   it("marks the toaster dark when the app theme is dark", async () => {
+    // What index.html's inline script does on load.
     localStorage.setItem("theme", "dark");
+    document.documentElement.classList.add("dark");
     render(<Toaster />);
     toast("Saved on this device");
     const title = await screen.findByText("Saved on this device");

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useSessionTimer } from "@/hooks/use-session-timer";
+import { SessionTimer } from "@/components/SessionTimer";
 import { useSession } from "@/features/study/SessionContext";
 import { questionLabel, verbClassLabel, promptKanji, QUESTION_TOOLTIPS } from "@/lib/conjugation";
 import { displayHeadword, needsSenseCue, sharesDictionary } from "@/data/words";
@@ -46,7 +46,6 @@ export function PracticeCard() {
   const [tooltipOpen, setTooltipOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const timerActive = state.status === "answering" || state.status === "feedback";
-  const elapsedLabel = useSessionTimer(timerActive);
 
   // Reset input when a new question is presented
   useEffect(() => {
@@ -94,9 +93,7 @@ export function PracticeCard() {
         <span>
           Question {progress} of {state.sessionLength}
         </span>
-        <span className="tabular-nums font-medium" aria-label="Session timer">
-          ⏱ {elapsedLabel}
-        </span>
+        <SessionTimer active={timerActive} />
       </div>
 
       <div className="rounded-lg border bg-card shadow-card p-6 md:p-8">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useSessionTimer } from "@/hooks/use-session-timer";
+import { SessionTimer } from "@/components/SessionTimer";
 import { useKanji } from "@/features/kanji/KanjiContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +16,6 @@ export function KanjiCard() {
   const [answer, setAnswer] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const timerActive = state.status === "prompt" || state.status === "feedback";
-  const elapsedLabel = useSessionTimer(timerActive);
 
   useEffect(() => {
     if (state.status === "prompt") {
@@ -59,9 +58,7 @@ export function KanjiCard() {
     <div className="space-y-4">
       <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>Question {progress} of {total}</span>
-        <span className="tabular-nums font-medium" aria-label="Session timer">
-          ⏱ {elapsedLabel}
-        </span>
+        <SessionTimer active={timerActive} />
       </div>
 
       <div className="rounded-lg border bg-card shadow-card p-6 md:p-8">

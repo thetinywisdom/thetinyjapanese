@@ -13,6 +13,10 @@ export interface RouteMeta {
   path: string;
   title: string;
   description: string;
+  /** Path this page duplicates; its canonical URL points there. */
+  canonicalPath?: string;
+  /** Left out of sitemap.xml (aliases, and pages that are empty without a session). */
+  noSitemap?: boolean;
 }
 
 /**
@@ -31,11 +35,14 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: "/verbs",
     title: `Conjugations · ${SITE_NAME}`,
     description: "Practice verb, adjective, and noun conjugations from JLPT N5 to N1.",
+    canonicalPath: "/conjugations",
+    noSitemap: true,
   },
   {
     path: "/results",
     title: `Session results · ${SITE_NAME}`,
     description: "Score and breakdown for the conjugation session you just finished on this device.",
+    noSitemap: true,
   },
   {
     path: "/learn",

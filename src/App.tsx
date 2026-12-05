@@ -1,12 +1,13 @@
 import { Suspense, lazy, type ComponentType, type LazyExoticComponent } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DocumentMeta } from "@/components/DocumentMeta";
 import { routerBasename } from "@/lib/site-base";
 import { LegacyImport } from "./features/recovery/LegacyImport";
 import { StorageWarning } from "@/components/StorageWarning";
+import { AppErrorBoundary } from "@/components/AppErrorBoundary";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 const Landing = lazy(() => import("./pages/Landing"));
 const Learn = lazy(() => import("./pages/Learn"));
@@ -40,33 +41,35 @@ function Suspended({ page: Page }: { page: LazyExoticComponent<ComponentType> })
 }
 
 const App = () => (
-  <TooltipProvider>
-    <Toaster />
-    <Sonner />
-    <BrowserRouter basename={routerBasename(import.meta.env.BASE_URL)}>
-      <DocumentMeta />
-      <LegacyImport />
-      <StorageWarning />
-      <Routes>
-        <Route path="/" element={<Suspended page={Landing} />} />
-        <Route element={<Suspended page={StudyLayout} />}>
-          <Route path="/conjugations" element={<Suspended page={ConjugationsPage} />} />
-          <Route path="/verbs" element={<Suspended page={ConjugationsPage} />} />
-          <Route path="/results" element={<Suspended page={ResultsPage} />} />
-        </Route>
-        <Route path="/learn" element={<Suspended page={Learn} />} />
-        <Route path="/kanji" element={<Suspended page={KanjiPage} />} />
-        <Route path="/kanji/learn" element={<Suspended page={KanjiLearn} />} />
-        <Route path="/kanji/write" element={<Suspended page={WritePage} />} />
-        <Route path="/kanji/remember" element={<Suspended page={RememberPage} />} />
-        <Route path="/about" element={<Suspended page={About} />} />
-        <Route path="/progress" element={<Suspended page={Progress} />} />
-        <Route path="/diary" element={<Suspended page={Diary} />} />
-        <Route path="/diary/:id" element={<Suspended page={DiaryEntry} />} />
-        <Route path="*" element={<Suspended page={NotFound} />} />
-      </Routes>
-    </BrowserRouter>
-  </TooltipProvider>
+  <AppErrorBoundary>
+    <TooltipProvider>
+      <Toaster />
+      <BrowserRouter basename={routerBasename(import.meta.env.BASE_URL)}>
+        <DocumentMeta />
+        <ScrollToTop />
+        <LegacyImport />
+        <StorageWarning />
+        <Routes>
+          <Route path="/" element={<Suspended page={Landing} />} />
+          <Route element={<Suspended page={StudyLayout} />}>
+            <Route path="/conjugations" element={<Suspended page={ConjugationsPage} />} />
+            <Route path="/verbs" element={<Suspended page={ConjugationsPage} />} />
+            <Route path="/results" element={<Suspended page={ResultsPage} />} />
+          </Route>
+          <Route path="/learn" element={<Suspended page={Learn} />} />
+          <Route path="/kanji" element={<Suspended page={KanjiPage} />} />
+          <Route path="/kanji/learn" element={<Suspended page={KanjiLearn} />} />
+          <Route path="/kanji/write" element={<Suspended page={WritePage} />} />
+          <Route path="/kanji/remember" element={<Suspended page={RememberPage} />} />
+          <Route path="/about" element={<Suspended page={About} />} />
+          <Route path="/progress" element={<Suspended page={Progress} />} />
+          <Route path="/diary" element={<Suspended page={Diary} />} />
+          <Route path="/diary/:id" element={<Suspended page={DiaryEntry} />} />
+          <Route path="*" element={<Suspended page={NotFound} />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </AppErrorBoundary>
 );
 
 export default App;

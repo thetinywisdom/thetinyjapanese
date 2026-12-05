@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useSessionTimer } from "@/hooks/use-session-timer";
+import { SessionTimer } from "@/components/SessionTimer";
 import {
   useRemember,
   REMEMBER_QUESTION_LABELS,
@@ -23,7 +23,6 @@ export function RememberCard() {
   const [tooltipOpen, setTooltipOpen] = useState(false);
   const advanceBtnRef = useRef<HTMLButtonElement>(null);
   const timerActive = state.status === "prompt" || state.status === "feedback";
-  const elapsedLabel = useSessionTimer(timerActive);
 
   // Enter advances on feedback
   useEffect(() => {
@@ -55,9 +54,7 @@ export function RememberCard() {
         <span>
           Question {progress} of {total}
         </span>
-        <span className="tabular-nums font-medium" aria-label="Session timer">
-          ⏱ {elapsedLabel}
-        </span>
+        <SessionTimer active={timerActive} />
       </div>
 
       <div className="rounded-lg border bg-card shadow-card p-6 md:p-8">
