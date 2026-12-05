@@ -25,13 +25,13 @@ const KanjiWrite = () => {
               </p>
               <Link
                 to="/kanji"
-                className="inline-flex min-h-6 items-center mt-3 text-xs text-[hsl(var(--accent))] hover:underline"
+                className="inline-block mt-3 text-xs text-[hsl(var(--accent))] hover:underline"
               >
                 Or learn to recognize kanji →
               </Link>
               <Link
                 to="/kanji/remember"
-                className="flex min-h-6 w-fit items-center mt-1 text-xs text-[hsl(var(--accent))] hover:underline"
+                className="block mt-1 text-xs text-[hsl(var(--accent))] hover:underline"
               >
                 Or try multiple-choice remember mode →
               </Link>
@@ -79,8 +79,7 @@ const KanjiWrite = () => {
           </>
         ) : (
           <>
-            {/* One mount per card, so no stroke state leaks into the next kanji. */}
-            <WriteCard key={`${state.queue.length}:${state.current?.kanji ?? ""}`} />
+            <WriteCard />
             <p className="text-center">
               <button
                 type="button"

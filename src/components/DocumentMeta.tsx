@@ -19,8 +19,7 @@ export function DocumentMeta() {
   const base = import.meta.env.BASE_URL;
 
   useEffect(() => {
-    const routePath =
-      meta.path.includes(":") || meta.path === "*" ? pathname : (meta.canonicalPath ?? meta.path);
+    const routePath = meta.path.includes(":") || meta.path === "*" ? pathname : meta.path;
     const canonical = absoluteUrl(base, routePath);
     const image = absoluteUrl(base, "/og.png");
     document.title = meta.title;

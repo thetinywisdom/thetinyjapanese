@@ -289,17 +289,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [globalScheme, state.filters.scheme]);
 
-  // Rebuilding this pool scans every word; do it when filters change or an
-  // answer is recorded, not on every dispatch (e.g. the furigana toggle).
-  const historyLength = state.history.length;
-  const criticalPool = useMemo(
-    () => buildCriticalVerbPool(state.filters),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- historyLength: stats change after each answer
-    [state.filters, historyLength],
-  );
-
   const value = useMemo<Ctx>(() => {
     const recentIds = new Set(state.history.slice(-5).map((r) => r.verb.id));
+    const criticalPool = buildCriticalVerbPool(state.filters);
     return {
       state,
       criticalCount: criticalPool.length,
@@ -383,7 +375,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         total: state.history.length,
       },
     };
-  }, [state, criticalPool]);
+  }, [state]);
 
   return <SessionCtx.Provider value={value}>{children}</SessionCtx.Provider>;
 }

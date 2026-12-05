@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { FeedbackAnnouncer } from "@/components/FeedbackAnnouncer";
-import { SessionTimer } from "@/components/SessionTimer";
+import { useSessionTimer } from "@/hooks/use-session-timer";
 import { useKanji } from "@/features/kanji/KanjiContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { finishRomaji, romajiToHiragana } from "@/lib/romaji";
+import { romajiToHiragana } from "@/lib/romaji";
 import { katakanaToHiragana, normalize } from "@/lib/kana";
 import { RadicalBreakdown } from "@/components/kanji/RadicalBreakdown";
 import { ExampleSentences } from "@/components/ExampleSentences";
@@ -17,6 +16,7 @@ export function KanjiCard() {
   const [answer, setAnswer] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const timerActive = state.status === "prompt" || state.status === "feedback";
+  const elapsedLabel = useSessionTimer(timerActive);
 
   useEffect(() => {
     if (state.status === "prompt") {
@@ -29,7 +29,7 @@ export function KanjiCard() {
   useEffect(() => {
     if (state.status !== "feedback") return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter" && !e.repeat) {
+      if (e.key === "Enter") {
         e.preventDefault();
         advance();
       }
@@ -49,7 +49,7 @@ export function KanjiCard() {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (state.status === "prompt" && answer.trim()) {
-      submitAnswer(finishRomaji(answer));
+      submitAnswer(answer);
     } else if (state.status === "feedback") {
       advance();
     }
@@ -59,7 +59,9 @@ export function KanjiCard() {
     <div className="space-y-4">
       <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>Question {progress} of {total}</span>
-        <SessionTimer active={timerActive} />
+        <span className="tabular-nums font-medium" aria-label="Session timer">
+          ⏱ {elapsedLabel}
+        </span>
       </div>
 
       <div className="rounded-lg border bg-card shadow-card p-6 md:p-8">
@@ -104,7 +106,6 @@ export function KanjiCard() {
             autoCorrect="off"
             spellCheck={false}
             lang="ja"
-            aria-label="Your answer"
           />
           {!showFeedback ? (
             <div className="flex gap-2">
@@ -133,15 +134,6 @@ export function KanjiCard() {
         </form>
       </div>
 
-      <FeedbackAnnouncer
-        message={
-          showFeedback
-            ? last!.correct
-              ? "Correct."
-              : `Incorrect. The reading is ${last!.card.reading}.`
-            : ""
-        }
-      />
       {showFeedback && (
         <div
           className={`rounded-lg border-2 p-5 space-y-3 ${

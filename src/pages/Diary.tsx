@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { toast } from "sonner";
 import { Plus, Trash2, NotebookPen } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -27,23 +26,13 @@ const Diary = () => {
 
   const startNew = () => {
     const entry = createEntry();
-    if (!saveEntry(entry)) {
-      toast.error("Unable to create an entry: this browser's storage is full or blocked. Delete an old entry, then try again.");
-      return;
-    }
+    saveEntry(entry);
     navigate(`/diary/${entry.id}`);
   };
 
-  const remove = (entry: DiaryEntry) => {
-    if (!deleteEntry(entry.id)) {
-      toast.error("Unable to delete the entry. Reload the page and try again.");
-      return;
-    }
+  const remove = (id: string) => {
+    deleteEntry(id);
     setEntries(loadEntries());
-    toast(`Entry from ${formatJapaneseDate(entry.dateISO)} deleted`, {
-      duration: 8000,
-      action: { label: "Undo", onClick: () => saveEntry(entry) },
-    });
   };
 
   return (
@@ -102,8 +91,8 @@ const Diary = () => {
                 </Link>
                 <button
                   type="button"
-                  aria-label={`Delete entry from ${formatJapaneseDate(e.dateISO)}`}
-                  onClick={() => remove(e)}
+                  aria-label="Delete entry"
+                  onClick={() => remove(e.id)}
                   className="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-background/95 text-foreground shadow-sm hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:pointer-events-auto [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:pointer-events-auto [@media(hover:hover)]:focus-visible:opacity-100"
                 >
                   <Trash2 className="h-4 w-4" />

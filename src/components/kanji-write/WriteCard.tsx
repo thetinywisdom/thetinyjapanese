@@ -18,8 +18,6 @@ export function WriteCard() {
   const [hintsUsed, setHintsUsed] = useState(0);
   const [mistakes, setMistakes] = useState(0);
   const finishedRef = useRef(false);
-  const [loadError, setLoadError] = useState<"missing" | "failed" | null>(null);
-  const [attempt, setAttempt] = useState(0);
 
   const card = state.current;
 
@@ -34,26 +32,15 @@ export function WriteCard() {
     setShowTemplate(false);
     setHintsUsed(0);
     setMistakes(0);
-    setLoadError(null);
     let alive = true;
-    getStrokes(card.kanji).then(
-      (s) => {
-        if (!alive) return;
-        if (s) setStrokes(s);
-        else setLoadError("missing");
-      },
-      () => {
-        if (alive) setLoadError("failed");
-      },
-    );
+    getStrokes(card.kanji).then((s) => {
+      if (alive) setStrokes(s);
+    });
     return () => { alive = false; };
-  }, [card?.kanji, attempt]);
+  }, [card?.kanji]);
 
   const total = strokes?.strokes.length ?? 0;
   const allDone = card != null && strokes !== null && strokeIdx >= total;
-  // Skip finishes the card without drawing it; it still needs a way forward.
-  const skipped = state.status === "done" && !allDone;
-  const cardOver = allDone || skipped;
 
   // When all strokes done, mark card as completed (once).
   useEffect(() => {
@@ -65,7 +52,7 @@ export function WriteCard() {
   if (!card) return null;
 
   const onStrokeComplete = (points: Pt[]) => {
-    if (!strokes || cardOver) return;
+    if (!strokes || allDone) return;
     const expected = strokes.strokes[strokeIdx];
     const res = matchStroke({ points }, expected);
     setFeedback(res);
@@ -115,28 +102,17 @@ export function WriteCard() {
         </div>
 
         {!strokes ? (
-          <div className="mx-auto aspect-square w-full max-w-[320px] flex flex-col gap-3 items-center justify-center text-center text-sm text-muted-foreground">
-            {loadError === "failed" ? (
-              <>
-                <p>Unable to load the stroke data. Check your connection and try again.</p>
-                <Button type="button" variant="outline" size="sm" onClick={() => setAttempt((n) => n + 1)}>
-                  Try again
-                </Button>
-              </>
-            ) : loadError === "missing" ? (
-              <p>No stroke data for this kanji. Skip it to continue.</p>
-            ) : (
-              <p role="status">Loading strokes…</p>
-            )}
+          <div className="h-[320px] flex items-center justify-center text-sm text-muted-foreground">
+            Loading strokes…
           </div>
         ) : (
           <WritingCanvas
             ref={canvasRef}
             acceptedUserStrokes={accepted}
-            ghostPath={showHint && !cardOver ? strokes.strokes[strokeIdx] : null}
+            ghostPath={showHint && !allDone ? strokes.strokes[strokeIdx] : null}
             templatePaths={showTemplate ? strokes.strokes : undefined}
             onStrokeComplete={onStrokeComplete}
-            disabled={cardOver}
+            disabled={allDone}
           />
         )}
 
@@ -149,7 +125,7 @@ export function WriteCard() {
           <p className="text-center text-sm text-[hsl(var(--feedback-correct-text))]">Nice stroke ✓</p>
         )}
 
-        {!cardOver ? (
+        {!allDone ? (
           <div className="flex flex-wrap gap-2 justify-center">
             <Button type="button" variant="outline" size="sm" onClick={onShowHint}>
               {showHint ? "Hide hint" : "Show next stroke"}
@@ -186,13 +162,9 @@ export function WriteCard() {
           </div>
         ) : (
           <div className="space-y-2">
-            {skipped ? (
-              <p className="text-center text-sm text-muted-foreground font-medium">Skipped.</p>
-            ) : (
-              <p className="text-center text-sm text-[hsl(var(--feedback-correct-text))] font-medium">
-                Completed! {mistakes === 0 ? "No mistakes." : `${mistakes} retry${mistakes === 1 ? "" : "s"}.`}
-              </p>
-            )}
+            <p className="text-center text-sm text-[hsl(var(--feedback-correct-text))] font-medium">
+              Completed! {mistakes === 0 ? "No mistakes." : `${mistakes} retry${mistakes === 1 ? "" : "s"}.`}
+            </p>
             <div className="flex flex-wrap gap-2 justify-center">
               <Button type="button" variant="outline" size="sm" onClick={onReplay}>
                 Replay animation

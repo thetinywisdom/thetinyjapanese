@@ -23,7 +23,7 @@ export function emitStaticPages(outDir: string, basePath: string): void {
     const page = applyRouteHead(shell, {
       title: route.title,
       description: route.description,
-      canonical: absoluteUrl(basePath, route.canonicalPath ?? route.path),
+      canonical: absoluteUrl(basePath, route.path),
       image,
     });
     if (route.path === "/") {
@@ -45,7 +45,7 @@ export function emitStaticPages(outDir: string, basePath: string): void {
     }),
   );
 
-  const urls = STATIC_ROUTES.filter((route) => !route.noSitemap).map(
+  const urls = STATIC_ROUTES.map(
     (route) => `  <url><loc>${absoluteUrl(basePath, route.path)}</loc></url>`,
   ).join("\n");
   fs.writeFileSync(

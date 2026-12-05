@@ -6,14 +6,10 @@ import { importLegacyDomains } from "./legacyDomains";
 export function LegacyImport() {
   useEffect(() => {
     let cancelled = false;
-    importLegacyDomains()
-      .then((recovered) => {
-        if (cancelled || !recovered) return;
-        toast("Welcome back — we restored the progress from your earlier visits.");
-      })
-      .catch(() => {
-        /* Old data could not be read. Nothing is lost here; the import retries next visit. */
-      });
+    void importLegacyDomains().then((recovered) => {
+      if (cancelled || !recovered) return;
+      toast("Welcome back — we restored the progress from your earlier visits.");
+    });
     return () => {
       cancelled = true;
     };

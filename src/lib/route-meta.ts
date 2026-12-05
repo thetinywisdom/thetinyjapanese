@@ -3,7 +3,7 @@ import { normalizeBasePath } from "./site-base";
 /** Host for canonical and social URLs. Change this if the site moves off GitHub Pages. */
 export const SITE_ORIGIN = "https://thetinywisdom.github.io";
 
-export const SITE_NAME = "The Tiny Japanese Toolkit";
+export const SITE_NAME = "The Tiny Japanese Practice Tool";
 
 const HOME_DESCRIPTION =
   "Master kanji readings and verb conjugations. JLPT N5–N1, no signup, no fluff. 一緒に日本語、上手になろう！";
@@ -13,10 +13,6 @@ export interface RouteMeta {
   path: string;
   title: string;
   description: string;
-  /** Path this page duplicates; its canonical URL points there. */
-  canonicalPath?: string;
-  /** Left out of sitemap.xml (aliases, and pages that are empty without a session). */
-  noSitemap?: boolean;
 }
 
 /**
@@ -35,14 +31,11 @@ export const STATIC_ROUTES: RouteMeta[] = [
     path: "/verbs",
     title: `Conjugations · ${SITE_NAME}`,
     description: "Practice verb, adjective, and noun conjugations from JLPT N5 to N1.",
-    canonicalPath: "/conjugations",
-    noSitemap: true,
   },
   {
     path: "/results",
     title: `Session results · ${SITE_NAME}`,
     description: "Score and breakdown for the conjugation session you just finished on this device.",
-    noSitemap: true,
   },
   {
     path: "/learn",

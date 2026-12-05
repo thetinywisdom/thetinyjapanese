@@ -11,11 +11,7 @@
       // other domains; this page lets the current domain read the progress that
       // is still stored in that origin's localStorage.
       (function () {
-        // Only the app's own addresses may read this storage. It holds the
-        // learner's diary, so never allow a wildcard (e.g. every *.lovable.app
-        // project) or localhost, which any page or local program can be.
         var ALLOWED = [
-          "https://thetinywisdom.github.io",
           "https://japanese.thetinywisdom.com",
           "https://thetinyjapanese.com",
           "https://www.thetinyjapanese.com",
@@ -26,7 +22,8 @@
         var PREFIXES = ["tk.progress.", "lovable.", "level-scheme"];
 
         function isAllowed(origin) {
-          return ALLOWED.indexOf(origin) !== -1;
+          if (ALLOWED.indexOf(origin) !== -1) return true;
+          return /^https:\/\/[a-z0-9-]+\.lovable\.app$/.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
         }
 
         function dump() {

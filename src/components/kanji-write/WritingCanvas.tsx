@@ -19,9 +19,7 @@ interface Props {
   disabled?: boolean;
 }
 
-// Drawing space in canvas units. The element itself is fluid (up to 320 CSS px)
-// and the browser scales the bitmap, so it fits narrow phones.
-const SIZE = 320;
+const SIZE = 320; // CSS px; canvas backs with dpr
 
 export const WritingCanvas = forwardRef<WritingCanvasHandle, Props>(function WritingCanvas(
   { acceptedUserStrokes, ghostPath, templatePaths, onStrokeComplete, disabled },
@@ -163,8 +161,6 @@ export const WritingCanvas = forwardRef<WritingCanvasHandle, Props>(function Wri
 
   const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (disabled) return;
-    // A second finger (or a palm) must not restart the stroke in progress.
-    if (!e.isPrimary || drawingRef.current.active) return;
     e.preventDefault();
     canvasRef.current?.setPointerCapture(e.pointerId);
     drawingRef.current = {
@@ -193,15 +189,9 @@ export const WritingCanvas = forwardRef<WritingCanvasHandle, Props>(function Wri
     drawCurrent();
     if (pts.length >= 2) onStrokeComplete(pts);
   };
-  // The browser took the gesture over (scroll, system gesture): drop it, don't grade it.
-  const onCancel = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (e.pointerId !== drawingRef.current.pointerId) return;
-    drawingRef.current = { active: false, pts: [], pointerId: null };
-    drawCurrent();
-  };
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[320px]">
+    <div className="relative mx-auto" style={{ width: SIZE, height: SIZE }}>
       {/* Grid background */}
       <div className="absolute inset-0 rounded-md border bg-card pointer-events-none">
         <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -242,12 +232,11 @@ export const WritingCanvas = forwardRef<WritingCanvasHandle, Props>(function Wri
       <canvas
         ref={canvasRef}
         className="absolute inset-0 h-full w-full touch-none select-none"
-        aria-label="Writing area. Draw the strokes in order with a mouse, pen or finger."
-        role="img"
+        style={{ width: SIZE, height: SIZE }}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onCancel}
+        onPointerCancel={onUp}
       />
     </div>
   );

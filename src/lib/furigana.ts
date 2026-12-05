@@ -15,64 +15,53 @@ export interface Segment {
   ruby?: string;    // furigana above (omitted for plain kana)
 }
 
-/** Kanji, plus marks that behave as kanji in a word: 々 (repeat), 〆, ヶ/ヵ (as in 一ヶ月). */
+function isKana(ch: string): boolean {
+  const c = ch.charCodeAt(0);
+  return (c >= 0x3040 && c <= 0x309f) || (c >= 0x30a0 && c <= 0x30ff) || c === 0x30fc;
+}
 function isKanji(ch: string): boolean {
   const c = ch.charCodeAt(0);
-  return (
-    (c >= 0x4e00 && c <= 0x9fff) || // CJK unified
-    (c >= 0x3400 && c <= 0x4dbf) || // extension A
-    (c >= 0xf900 && c <= 0xfaff) || // compatibility
-    c === 0x3005 || c === 0x3006 || c === 0x30f6 || c === 0x30f5
-  );
+  return c >= 0x4e00 && c <= 0x9fff;
 }
 
-function toHiragana(s: string): string {
-  return s.replace(/[\u30a1-\u30f4]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
-}
-
-type Run = { type: "kanji" | "kana"; text: string };
-
-function splitRuns(word: string): Run[] {
+export function pairFurigana(kanji: string, kana: string): Segment[] {
+  // Split kanji form into runs of [kanji-block | kana-run]
+  type Run = { type: "kanji" | "kana"; text: string };
   const runs: Run[] = [];
   let i = 0;
-  while (i < word.length) {
-    const kanjiChar = isKanji(word[i]);
+  while (i < kanji.length) {
+    const kanjiChar = isKanji(kanji[i]);
     let j = i + 1;
-    while (j < word.length && isKanji(word[j]) === kanjiChar) j++;
-    runs.push({ type: kanjiChar ? "kanji" : "kana", text: word.slice(i, j) });
+    while (j < kanji.length && isKanji(kanji[j]) === kanjiChar) j++;
+    runs.push({ type: kanjiChar ? "kanji" : "kana", text: kanji.slice(i, j) });
     i = j;
   }
-  return runs;
-}
 
-/**
- * Kana runs in the written form must appear verbatim in the reading; each kanji
- * run takes at least one kana. Search the splits with backtracking, so kana that
- * also occurs inside a kanji's reading (可愛い → かわい + い) does not end it early.
- * Earlier kanji runs take the shortest reading that still lets the rest align.
- */
-export function pairFurigana(kanji: string, kana: string): Segment[] {
-  const runs = splitRuns(kanji);
-  const reading = toHiragana(kana);
-
-  const solve = (r: number, k: number): Segment[] | null => {
-    if (r === runs.length) return k === kana.length ? [] : null;
+  // Strip leading kana run from both sides (they must match).
+  let kanaIdx = 0;
+  const segs: Segment[] = [];
+  for (let r = 0; r < runs.length; r++) {
     const run = runs[r];
     if (run.type === "kana") {
-      const len = run.text.length;
-      if (reading.slice(k, k + len) !== toHiragana(run.text)) return null;
-      const rest = solve(r + 1, k + len);
-      return rest && [{ base: run.text }, ...rest];
+      // consume matching prefix from kana
+      kanaIdx += run.text.length;
+      segs.push({ base: run.text });
+      continue;
     }
-    const last = r === runs.length - 1;
-    for (let end = last ? kana.length : k + 1; end <= kana.length; end++) {
-      if (end <= k) continue;
-      const rest = solve(r + 1, end);
-      if (rest) return [{ base: run.text, ruby: kana.slice(k, end) }, ...rest];
+    // kanji run: figure out how many kana characters it consumes.
+    // It eats everything up to the start of the next kana run (or end).
+    const nextKana = runs[r + 1];
+    let endIdx: number;
+    if (!nextKana) {
+      endIdx = kana.length;
+    } else {
+      // find next occurrence of the next kana run's text after current pos
+      const found = kana.indexOf(nextKana.text, kanaIdx + 1);
+      endIdx = found === -1 ? kana.length : found;
     }
-    return null;
-  };
-
-  if (!runs.some((r) => r.type === "kanji")) return [{ base: kanji }];
-  return solve(0, 0) ?? [{ base: kanji, ruby: kana }];
+    const ruby = kana.slice(kanaIdx, endIdx);
+    segs.push({ base: run.text, ruby });
+    kanaIdx = endIdx;
+  }
+  return segs;
 }

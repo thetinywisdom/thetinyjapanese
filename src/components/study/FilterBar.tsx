@@ -2,7 +2,7 @@ import { useSession, type Filters, type VerbClassFilter } from "@/features/study
 import { ALL_QUESTION_TYPES, questionLabel, QUESTION_TOOLTIPS, supportedQuestions, type QuestionType } from "@/lib/conjugation";
 import { eligibleWords } from "@/features/study/SessionContext";
 import { WORD_TYPE_LABEL, type WordType } from "@/data/words";
-import { HelpHint } from "@/components/HelpHint";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { LevelPicker } from "@/components/kanji/LevelPicker";
 
 const WORD_TYPES: { value: WordType; label: string }[] = [
@@ -55,8 +55,7 @@ function Chip({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-pressed={disabled ? undefined : active}
-      className={`text-xs px-2.5 py-1 min-h-7 rounded-full border transition-colors font-medium ${
+      className={`text-xs px-2.5 py-1 rounded-full border transition-colors font-medium ${
         disabled
           ? "opacity-40 cursor-not-allowed border-border text-muted-foreground"
           : active
@@ -150,23 +149,35 @@ export function FilterBar() {
         </div>
         {QUESTION_GROUPS.map((g) => (
           <div key={g.label} className="space-y-1.5">
-            <p className="text-xs text-muted-foreground">{g.label}</p>
+            <p className="text-[11px] text-muted-foreground/80">{g.label}</p>
             <div className="flex flex-wrap gap-2">
               {g.types.map((q) => {
                 const supported = supportedByAny.has(q);
                 return (
-                  // The help button sits beside the chip, never inside it: a button
-                  // inside a button is invalid and can't be reached with the keyboard.
-                  <span key={q} className="inline-flex items-center gap-1.5">
-                    <Chip
-                      disabled={!supported}
-                      active={supported && f.questions.includes(q)}
-                      onClick={() => supported && toggle("questions", q)}
-                    >
+                  <Chip
+                    key={q}
+                    disabled={!supported}
+                    active={supported && f.questions.includes(q)}
+                    onClick={() => supported && toggle("questions", q)}
+                  >
+                    <span className="flex items-center gap-1">
                       {SHORT_LABEL[q] ?? questionLabel(q)}
-                    </Chip>
-                    <HelpHint label={`About ${questionLabel(q)}`}>{QUESTION_TOOLTIPS[q]}</HelpHint>
-                  </span>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <span
+                            className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-current opacity-40 hover:opacity-100 cursor-help text-[9px] leading-none select-none"
+                            onClick={(e) => e.stopPropagation()}
+                            onPointerDown={(e) => e.stopPropagation()}
+                          >
+                            ?
+                          </span>
+                        </TooltipTrigger>
+                        <TooltipContent side="top">
+                          <p className="max-w-[220px] text-xs leading-relaxed">{QUESTION_TOOLTIPS[q]}</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </span>
+                  </Chip>
                 );
               })}
             </div>

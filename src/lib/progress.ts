@@ -1,15 +1,6 @@
 // Local-only progress tracking via localStorage. No backend, no login.
 // Per-device, survives reloads. Keys are versioned so we can migrate later.
 
-import {
-  coerceNumberRecord,
-  coerceStringArray,
-  isFiniteNumber,
-  isRecord,
-  readJSON,
-  writeJSON,
-} from "@/lib/storage";
-
 const VERBS_KEY = "tk.progress.v1.verbs";
 const KANJI_KEY = "tk.progress.v1.kanji";
 const KANJI_REMEMBER_KEY = "tk.progress.v1.kanji-remember";
@@ -88,73 +79,45 @@ function notify() {
   subscribers.forEach((fn) => fn());
 }
 
-// Another tab changed progress: drop caches so this tab reads (and later
-// writes on top of) the fresh data instead of overwriting it with a stale copy.
-if (typeof window !== "undefined") {
-  window.addEventListener("storage", (e) => {
-    if (e.key === null || e.key.startsWith("tk.progress.")) notify();
-  });
-}
-
-export function coerceStatMap(v: unknown): Record<string, ItemStat> | null {
-  if (!isRecord(v)) return null;
-  const out: Record<string, ItemStat> = {};
-  for (const [id, stat] of Object.entries(v)) {
-    if (!isRecord(stat) || !isFiniteNumber(stat.seen) || !isFiniteNumber(stat.correct)) continue;
-    out[id] = {
-      id,
-      label: typeof stat.label === "string" ? stat.label : id,
-      sub: typeof stat.sub === "string" ? stat.sub : undefined,
-      seen: stat.seen,
-      correct: stat.correct,
-      lastSeen: isFiniteNumber(stat.lastSeen) ? stat.lastSeen : 0,
-    };
-  }
-  return out;
-}
-
-const ITEM_KINDS: ItemKind[] = ["verb", "kanji", "kanji-remember", "kanji-write"];
-
-export function coerceSessions(v: unknown): SessionRecord[] | null {
-  if (!Array.isArray(v)) return null;
-  return v.filter(
-    (r): r is SessionRecord =>
-      isRecord(r) &&
-      ITEM_KINDS.includes(r.kind as ItemKind) &&
-      isFiniteNumber(r.date) &&
-      isFiniteNumber(r.correct) &&
-      isFiniteNumber(r.total),
-  );
-}
-
-export function coerceStreak(v: unknown): StreakInfo | null {
-  if (!isRecord(v)) return null;
-  return {
-    current: isFiniteNumber(v.current) ? v.current : 0,
-    best: isFiniteNumber(v.best) ? v.best : 0,
-    lastDay: typeof v.lastDay === "string" ? v.lastDay : "",
-  };
-}
-
 export function subscribe(fn: Subscriber) {
   subscribers.add(fn);
   return () => subscribers.delete(fn);
 }
 
 function readMap(key: string): Record<string, ItemStat> {
-  return readJSON(key, coerceStatMap, {});
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return {};
+    return JSON.parse(raw) as Record<string, ItemStat>;
+  } catch {
+    return {};
+  }
 }
 
-function writeMap(key: string, data: Record<string, ItemStat>): boolean {
-  return writeJSON(key, data);
+function writeMap(key: string, data: Record<string, ItemStat>) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch {
+    /* quota / private mode — silently ignore */
+  }
 }
 
 function readSessions(): SessionRecord[] {
-  return readJSON(SESSIONS_KEY, coerceSessions, []);
+  try {
+    const raw = localStorage.getItem(SESSIONS_KEY);
+    if (!raw) return [];
+    return JSON.parse(raw) as SessionRecord[];
+  } catch {
+    return [];
+  }
 }
 
-function writeSessions(sessions: SessionRecord[]): boolean {
-  return writeJSON(SESSIONS_KEY, sessions);
+function writeSessions(sessions: SessionRecord[]) {
+  try {
+    localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+  } catch {
+    /* ignore */
+  }
 }
 
 function todayStr(d = new Date()): string {
@@ -165,20 +128,29 @@ function todayStr(d = new Date()): string {
 }
 
 function readStreak(): StreakInfo {
-  return readJSON(STREAK_KEY, coerceStreak, { current: 0, best: 0, lastDay: "" });
+  try {
+    const raw = localStorage.getItem(STREAK_KEY);
+    if (!raw) return { current: 0, best: 0, lastDay: "" };
+    return JSON.parse(raw) as StreakInfo;
+  } catch {
+    return { current: 0, best: 0, lastDay: "" };
+  }
 }
 
-function writeStreak(s: StreakInfo): boolean {
-  return writeJSON(STREAK_KEY, s);
+function writeStreak(s: StreakInfo) {
+  try {
+    localStorage.setItem(STREAK_KEY, JSON.stringify(s));
+  } catch {
+    /* ignore */
+  }
 }
 
 function bumpStreak() {
   const today = todayStr();
   const s = readStreak();
   if (s.lastDay === today) return;
-  // Calendar yesterday. Subtracting 24h is wrong on days with a DST change.
-  const now = new Date();
-  const yesterday = todayStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+  // is yesterday?
+  const yesterday = todayStr(new Date(Date.now() - 86_400_000));
   const next: StreakInfo = {
     current: s.lastDay === yesterday ? s.current + 1 : 1,
     best: 0,
@@ -331,28 +303,44 @@ function isKanjiChar(ch: string): boolean {
 }
 
 function readClearedKanji(): Set<string> {
-  if (!clearedKanjiCache) {
-    clearedKanjiCache = new Set(readJSON(CLEARED_KANJI_KEY, coerceStringArray, [] as string[]));
+  if (clearedKanjiCache) return clearedKanjiCache;
+  try {
+    const raw = localStorage.getItem(CLEARED_KANJI_KEY);
+    clearedKanjiCache = new Set<string>(raw ? (JSON.parse(raw) as string[]) : []);
+  } catch {
+    clearedKanjiCache = new Set<string>();
   }
   return clearedKanjiCache;
 }
 
-function writeClearedKanji(set: Set<string>): boolean {
-  const ok = writeJSON(CLEARED_KANJI_KEY, [...set]);
+function writeClearedKanji(set: Set<string>) {
+  try {
+    localStorage.setItem(CLEARED_KANJI_KEY, JSON.stringify([...set]));
+  } catch {
+    /* ignore */
+  }
   clearedKanjiCache = set;
   clearedKanjiArrayCache = null;
-  return ok;
 }
 
 function readKanjiStreaks(): Record<string, number> {
-  if (!kanjiStreakCache) kanjiStreakCache = readJSON(KANJI_STREAK_KEY, coerceNumberRecord, {});
+  if (kanjiStreakCache) return kanjiStreakCache;
+  try {
+    const raw = localStorage.getItem(KANJI_STREAK_KEY);
+    kanjiStreakCache = raw ? (JSON.parse(raw) as Record<string, number>) : {};
+  } catch {
+    kanjiStreakCache = {};
+  }
   return kanjiStreakCache;
 }
 
-function writeKanjiStreaks(s: Record<string, number>): boolean {
-  const ok = writeJSON(KANJI_STREAK_KEY, s);
+function writeKanjiStreaks(s: Record<string, number>) {
+  try {
+    localStorage.setItem(KANJI_STREAK_KEY, JSON.stringify(s));
+  } catch {
+    /* ignore */
+  }
   kanjiStreakCache = s;
-  return ok;
 }
 
 export function getClearedKanji(): string[] {
@@ -459,18 +447,14 @@ export function readProgressSnapshot(): ProgressSnapshot {
   };
 }
 
-/** Write every progress key. Returns false if any write failed. */
-export function writeProgressSnapshot(snap: ProgressSnapshot): boolean {
-  const results = [
-    writeMap(VERBS_KEY, snap.progress.verb ?? {}),
-    writeMap(KANJI_KEY, snap.progress.kanji ?? {}),
-    writeMap(KANJI_REMEMBER_KEY, snap.progress["kanji-remember"] ?? {}),
-    writeMap(KANJI_WRITE_KEY, snap.progress["kanji-write"] ?? {}),
-    writeSessions(snap.sessions ?? []),
-    writeStreak(snap.streak ?? { current: 0, best: 0, lastDay: "" }),
-    writeClearedKanji(new Set(snap.clearedKanji ?? [])),
-    writeKanjiStreaks(snap.kanjiStreaks ?? {}),
-  ];
+export function writeProgressSnapshot(snap: ProgressSnapshot) {
+  writeMap(VERBS_KEY, snap.progress.verb ?? {});
+  writeMap(KANJI_KEY, snap.progress.kanji ?? {});
+  writeMap(KANJI_REMEMBER_KEY, snap.progress["kanji-remember"] ?? {});
+  writeMap(KANJI_WRITE_KEY, snap.progress["kanji-write"] ?? {});
+  writeSessions(snap.sessions ?? []);
+  writeStreak(snap.streak ?? { current: 0, best: 0, lastDay: "" });
+  writeClearedKanji(new Set(snap.clearedKanji ?? []));
+  writeKanjiStreaks(snap.kanjiStreaks ?? {});
   notify();
-  return results.every(Boolean);
 }

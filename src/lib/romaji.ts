@@ -21,7 +21,6 @@ const MAP: Record<string, string> = {
 
   // s / z
   sa: "さ", shi: "し", si: "し", su: "す", se: "せ", so: "そ",
-  she: "しぇ", che: "ちぇ", je: "じぇ", ye: "いぇ",
   za: "ざ", ji: "じ", zi: "じ", zu: "ず", ze: "ぜ", zo: "ぞ",
   sha: "しゃ", shu: "しゅ", sho: "しょ",
   sya: "しゃ", syu: "しゅ", syo: "しょ",
@@ -37,10 +36,6 @@ const MAP: Record<string, string> = {
   cya: "ちゃ", cyu: "ちゅ", cyo: "ちょ",
   dya: "ぢゃ", dyu: "ぢゅ", dyo: "ぢょ",
   tsa: "つぁ", tse: "つぇ", tso: "つぉ",
-  thi: "てぃ", dhi: "でぃ", twu: "とぅ", dwu: "どぅ",
-
-  // v (loanwords)
-  va: "ゔぁ", vi: "ゔぃ", vu: "ゔ", ve: "ゔぇ", vo: "ゔぉ",
 
   // n
   na: "な", ni: "に", nu: "ぬ", ne: "ね", no: "の",
@@ -116,29 +111,11 @@ export function romajiToHiragana(buf: string): { converted: string; pending: str
       continue;
     }
 
-    // Hepburn "tch" (matcha → まっちゃ): the t doubles the following ch.
-    if (ch === "t" && s[i + 1] === "c") {
-      out += "っ";
-      i += 1;
-      continue;
-    }
-
-    // Hepburn "m" before b / p (shimbun → しんぶん).
-    if (ch === "m" && /^[bp]$/.test(s[i + 1] ?? "")) {
-      out += "ん";
-      i += 1;
-      continue;
-    }
-
     // "n" followed by a non-vowel/non-y consonant becomes ん (e.g. "honda" → ほんだ).
     // But keep "ny..." as a digraph (にゃ etc.) and don't eat into possible future input.
     if (ch === "n" && i + 1 < s.length) {
       const nxt = s[i + 1];
       if (nxt === "'") { out += "ん"; i += 2; continue; }
-      // A trailing "nn" stays pending: the next key decides between ん + な行
-      // ("minna" → みんな) and ん alone. Typed live, the buffer is re-converted on
-      // every keystroke, so converting it here would lose that choice.
-      if (nxt === "n" && i + 2 === s.length) return { converted: out, pending: "nn" };
       // "nn" + vowel/y → ん + な行 (e.g. "konnichiwa" → こんにちわ)
       if (nxt === "n" && /^[aiueoy]$/.test(s[i + 2] ?? "")) { out += "ん"; i += 1; continue; }
       if (
@@ -186,16 +163,6 @@ export function romajiToHiragana(buf: string): { converted: string; pending: str
   }
 
   return { converted: out, pending: "" };
-}
-
-/**
- * Convert a finished answer: like romajiToHiragana, but a trailing "n" or "nn"
- * becomes ん, since no further keystroke is coming. Use it on submit.
- */
-export function finishRomaji(buf: string): string {
-  const { converted, pending } = romajiToHiragana(buf);
-  if (pending === "n" || pending === "nn") return converted + "ん";
-  return converted + pending;
 }
 
 const HIRA_TO_KATA_OFFSET = 0x60;

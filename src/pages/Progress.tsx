@@ -45,7 +45,6 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { BackupPanel } from "@/components/BackupPanel";
 
 const KANJI_FILE = data as unknown as {
   kanji: Record<string, { on?: string[]; kun?: string[]; meaning?: string }>;
@@ -447,8 +446,6 @@ const Progress = () => {
           </section>
         )}
 
-        <BackupPanel />
-
         {!empty && (
           <div className="pt-2 text-center">
             <AlertDialog>
@@ -462,17 +459,13 @@ const Progress = () => {
                   <AlertDialogTitle>Reset all progress?</AlertDialogTitle>
                   <AlertDialogDescription>
                     This permanently clears every stat, session, and streak
-                    stored in this browser. Diary entries are kept. Download a
-                    backup first if you might want them back.
+                    stored on this device. There's no undo.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction
-                    onClick={() => resetProgress()}
-                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                  >
-                    Reset progress
+                  <AlertDialogAction onClick={() => resetProgress()}>
+                    Reset
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

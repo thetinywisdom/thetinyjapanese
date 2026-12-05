@@ -13,20 +13,12 @@ function mergeStatMaps(
       out[id] = remote;
       continue;
     }
-    // Keep one side's counts together: taking the max of seen and of correct
-    // separately can invent results (10 seen / 2 right + 5 / 5 → 10 / 5).
-    // The side with more answers has the fuller history.
-    const fuller =
-      remote.seen > local.seen || (remote.seen === local.seen && remote.lastSeen > local.lastSeen)
-        ? remote
-        : local;
-    const newer = local.lastSeen >= remote.lastSeen ? local : remote;
     out[id] = {
       id,
-      label: newer.label || local.label,
-      sub: newer.sub ?? local.sub ?? remote.sub,
-      seen: fuller.seen,
-      correct: Math.min(fuller.correct, fuller.seen),
+      label: (local.lastSeen >= remote.lastSeen ? local.label : remote.label) || local.label,
+      sub: local.lastSeen >= remote.lastSeen ? (local.sub ?? remote.sub) : (remote.sub ?? local.sub),
+      seen: Math.max(local.seen, remote.seen),
+      correct: Math.max(local.correct, remote.correct),
       lastSeen: Math.max(local.lastSeen, remote.lastSeen),
     };
   }

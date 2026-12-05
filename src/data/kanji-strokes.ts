@@ -1,51 +1,39 @@
-// Stroke data, lazy-loaded in small shards (see scripts/kanji-stroke-shards.mjs):
-// a session downloads only the shards of the kanji it shows.
+// Lazy-loaded stroke data (~1 MB JSON, excluded from the main bundle).
 import type { JlptLevel } from "@/data/verbs";
 
 export interface KanjiStrokes {
   strokes: string[]; // SVG path `d` strings, in stroke order, on a 109×109 canvas
 }
 
+interface StrokesFile {
+  version: number;
+  viewBox: number;
+  kanji: Record<string, KanjiStrokes>;
+}
+
+let cache: StrokesFile | null = null;
+let pending: Promise<StrokesFile> | null = null;
+
 export const STROKE_VIEWBOX = 109;
-const STROKE_SHARDS = 64;
 
-/** Must match shardOf() in scripts/kanji-stroke-shards.mjs. */
-function shardOf(char: string): number {
-  return (char.codePointAt(0) ?? 0) % STROKE_SHARDS;
-}
-
-const shardLoaders = import.meta.glob<{ default: Record<string, KanjiStrokes> }>("./kanji-strokes/[0-9][0-9].json");
-
-/** Cache a load; forget a failed one so the next call retries. */
-function memo<T>(load: () => Promise<T>): () => Promise<T> {
-  let pending: Promise<T> | null = null;
-  return () => {
-    pending ??= load().catch((err) => {
-      pending = null;
-      throw err;
+export async function loadStrokes(): Promise<StrokesFile> {
+  if (cache) return cache;
+  if (!pending) {
+    pending = import("@/data/kanji-strokes.json").then((m) => {
+      cache = m.default as StrokesFile;
+      return cache;
     });
-    return pending;
-  };
+  }
+  return pending;
 }
-
-/** Every kanji that has stroke data. Small; used to build session pools. */
-export const loadStrokeIndex = memo(async () => {
-  const m = await import("./kanji-strokes/index.json");
-  return new Set(Array.from(m.default as string));
-});
-
-const shardCache = new Map<number, () => Promise<Record<string, KanjiStrokes>>>();
 
 export async function getStrokes(char: string): Promise<KanjiStrokes | null> {
-  const n = shardOf(char);
-  let load = shardCache.get(n);
-  if (!load) {
-    const loader = shardLoaders[`./kanji-strokes/${String(n).padStart(2, "0")}.json`];
-    if (!loader) return null;
-    load = memo(async () => (await loader()).default);
-    shardCache.set(n, load);
-  }
-  return (await load())[char] ?? null;
+  const file = await loadStrokes();
+  return file.kanji[char] ?? null;
+}
+
+export function hasStrokesSync(char: string): boolean {
+  return !!cache?.kanji[char];
 }
 
 export type { JlptLevel };

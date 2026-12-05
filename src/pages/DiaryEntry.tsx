@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Download } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -27,12 +27,7 @@ import {
   type WritingDirection,
 } from "@/features/diary/storage";
 
-/**
- * Read a file into a compressed data URL, capped at 900px on the long edge.
- * Photos become JPEG; anything else WebP, which keeps transparency (browsers
- * without WebP encoding fall back to PNG). The diary lives in localStorage,
- * so every kilobyte counts.
- */
+/** Read a file into a PNG/JPEG data URL, capped at 900px on the long edge. */
 function fileToDataURL(file: File): Promise<{ src: string; ratio: number }> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -47,9 +42,7 @@ function fileToDataURL(file: File): Promise<{ src: string; ratio: number }> {
         c.width = Math.round(img.width * scale);
         c.height = Math.round(img.height * scale);
         c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
-        const src =
-          file.type === "image/jpeg" ? c.toDataURL("image/jpeg", 0.85) : c.toDataURL("image/webp", 0.85);
-        resolve({ src, ratio: img.height / img.width });
+        resolve({ src: c.toDataURL("image/png"), ratio: img.height / img.width });
       };
       img.src = String(reader.result);
     };
@@ -61,22 +54,13 @@ const KANA_MODE_KEY = "lovable.diary.kanaMode";
 
 function loadKanaMode(): KanaMode {
   if (typeof window === "undefined") return "hiragana";
-  let raw: string | null = null;
-  try {
-    raw = window.localStorage.getItem(KANA_MODE_KEY);
-  } catch {
-    /* storage blocked */
-  }
+  const raw = window.localStorage.getItem(KANA_MODE_KEY);
   return raw === "katakana" || raw === "romaji" ? raw : "hiragana";
 }
 
 function saveKanaMode(mode: KanaMode): void {
   if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(KANA_MODE_KEY, mode);
-  } catch {
-    /* storage blocked or full: the mode just won't be remembered */
-  }
+  window.localStorage.setItem(KANA_MODE_KEY, mode);
 }
 
 const DiaryEntryPage = () => {
@@ -112,7 +96,6 @@ const DiaryEntryPage = () => {
       navigate("/diary", { replace: true });
       return;
     }
-    skipAutosaveRef.current = true;
     setEntry(found);
     setStrokes(found.strokes ?? []);
     setBaseImage(found.strokes ? (found.drawingBase ?? "") : found.drawing);
@@ -329,8 +312,6 @@ const DiaryEntryPage = () => {
         setSelectedIds(items.map((i) => i.id));
         setSelectedStrokes(strokes.map((_, i) => i));
       } else if (mod && (e.key.toLowerCase() === "c" || e.key.toLowerCase() === "d")) {
-        // With nothing selected, leave normal copy (and the bookmark shortcut) alone.
-        if (selectedIds.length === 0 && selectedStrokes.length === 0) return;
         e.preventDefault();
         duplicateSelection();
       } else if (e.key === "Delete" || e.key === "Backspace") {
@@ -372,51 +353,19 @@ const DiaryEntryPage = () => {
       updatedAt: Date.now(),
     };
     if (!saveEntry(next)) {
-      toast.error("Unable to save: this browser's storage is full. Download a backup from the Progress page, then delete entries you no longer need.");
+      toast.error("Couldn't save — this device's storage is full.");
       return;
     }
     setSaved(true);
     window.setTimeout(() => setSaved(false), 1200);
   }, []);
 
-  // Autosave a moment after the last change. Opening an entry is not a change,
-  // and a pending save is flushed (not dropped) when the page goes away.
-  const skipAutosaveRef = useRef(true);
-  const dirtyRef = useRef(false);
+  // Autosave a moment after the last change.
   useEffect(() => {
     if (!entry) return;
-    if (skipAutosaveRef.current) {
-      skipAutosaveRef.current = false;
-      return;
-    }
-    dirtyRef.current = true;
-    const t = window.setTimeout(() => {
-      dirtyRef.current = false;
-      persist();
-    }, 800);
+    const t = window.setTimeout(persist, 800);
     return () => window.clearTimeout(t);
   }, [entry?.text, entry?.direction, entry?.dateISO, entry?.items, strokes, persist, entry]);
-
-  const flush = useCallback(() => {
-    if (!dirtyRef.current) return;
-    dirtyRef.current = false;
-    persist();
-  }, [persist]);
-
-  // A layout-effect cleanup runs before the canvas ref is detached on unmount,
-  // so the flushed save still includes the flattened drawing.
-  useLayoutEffect(() => flush, [flush]);
-  useEffect(() => {
-    const onHide = () => {
-      if (document.visibilityState === "hidden") flush();
-    };
-    window.addEventListener("pagehide", flush);
-    document.addEventListener("visibilitychange", onHide);
-    return () => {
-      window.removeEventListener("pagehide", flush);
-      document.removeEventListener("visibilitychange", onHide);
-    };
-  }, [flush]);
 
 
 
