@@ -243,15 +243,33 @@ function dictUrl(): string {
 
 async function readDictBuffers(dicUrl: string): Promise<Map<string, ArrayBuffer>> {
   const out = new Map<string, ArrayBuffer>();
-  const cache = typeof caches !== "undefined" ? await caches.open(CACHE_NAME) : null;
+  // The Cache API is optional: it is missing or throws in some private modes,
+  // and a put can hit the storage quota. Without it we simply fetch.
+  let cache: Cache | null = null;
+  try {
+    cache = typeof caches !== "undefined" ? await caches.open(CACHE_NAME) : null;
+  } catch {
+    cache = null;
+  }
   await Promise.all(
     DICT_FILES.map(async (file) => {
       const url = `${dicUrl}/${file}`;
-      let res = cache ? await cache.match(url) : undefined;
+      let res: Response | undefined;
+      try {
+        res = cache ? await cache.match(url) : undefined;
+      } catch {
+        res = undefined;
+      }
       if (!res) {
         res = await fetch(url);
         if (!res.ok) throw new Error(`Could not load ${url} (${res.status})`);
-        if (cache) await cache.put(url, res.clone());
+        if (cache) {
+          try {
+            await cache.put(url, res.clone());
+          } catch {
+            /* quota: keep going without caching */
+          }
+        }
       }
       out.set(file, await res.arrayBuffer());
     }),
@@ -265,18 +283,29 @@ async function readDictBuffers(dicUrl: string): Promise<Map<string, ArrayBuffer>
  */
 function installDictXHR(buffers: Map<string, ArrayBuffer>): () => void {
   const Orig = globalThis.XMLHttpRequest;
-  function Patched(this: XMLHttpRequest) {
+  /** The slice of XMLHttpRequest that kuromoji uses, with writable fields. */
+  interface FakeXHR {
+    responseType: XMLHttpRequestResponseType;
+    status: number;
+    response: unknown;
+    onload: ((this: FakeXHR, ev: ProgressEvent) => void) | null;
+    onerror: ((this: FakeXHR, ev: ProgressEvent) => void) | null;
+    open: (method: string, url: string) => void;
+    send: () => void;
+  }
+  // Called with `new`; returning an object from a constructor makes that the instance.
+  function Patched(): FakeXHR {
     const inner = new Orig();
     let dictName: string | null = null;
-    const self = this as XMLHttpRequest & {
-      onload: ((this: XMLHttpRequest, ev: ProgressEvent) => void) | null;
-      onerror: ((this: XMLHttpRequest, ev: ProgressEvent) => void) | null;
+    const self: FakeXHR = {
+      responseType: "",
+      status: 0,
+      response: null,
+      onload: null,
+      onerror: null,
+      open: () => {},
+      send: () => {},
     };
-    self.responseType = "";
-    self.status = 0;
-    self.response = null;
-    self.onload = null;
-    self.onerror = null;
     self.open = (_method: string, url: string) => {
       const name = url.split("?")[0]?.split("/").pop() ?? "";
       if (buffers.has(name)) {
@@ -315,8 +344,10 @@ export function loadDiaryTokenizer(): Promise<MorphTokenizer> {
     loading = (async () => {
       const dicUrl = dictUrl();
       const buffers = await readDictBuffers(dicUrl);
-      const mod = (await import("kuromoji/build/kuromoji.js")) as KuromojiModule & { default?: KuromojiModule };
-      const kuromoji = mod.builder ? mod : mod.default;
+      const mod = (await import("kuromoji/build/kuromoji.js")) as Partial<KuromojiModule> & {
+        default?: KuromojiModule;
+      };
+      const kuromoji: KuromojiModule | undefined = mod.builder ? (mod as KuromojiModule) : mod.default;
       if (!kuromoji) throw new Error("kuromoji failed to load");
       const restore = installDictXHR(buffers);
       try {

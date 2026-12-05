@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DocumentMeta } from "@/components/DocumentMeta";
 import { routerBasename } from "@/lib/site-base";
 import { LegacyImport } from "./features/recovery/LegacyImport";
+import { StorageWarning } from "@/components/StorageWarning";
 
 const Landing = lazy(() => import("./pages/Landing"));
 const Learn = lazy(() => import("./pages/Learn"));
@@ -45,6 +46,7 @@ const App = () => (
     <BrowserRouter basename={routerBasename(import.meta.env.BASE_URL)}>
       <DocumentMeta />
       <LegacyImport />
+      <StorageWarning />
       <Routes>
         <Route path="/" element={<Suspended page={Landing} />} />
         <Route element={<Suspended page={StudyLayout} />}>

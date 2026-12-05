@@ -24,12 +24,20 @@ describe("mergeState", () => {
     expect(Object.keys(out.progress.verb).sort()).toEqual(["a", "b"]);
   });
 
-  it("takes the highest counts on conflict", () => {
+  it("keeps the counts of the side with more answers on conflict", () => {
     const out = mergeState(
       withVerb({ a: stat("a", 5, 3, 10) }),
-      withVerb({ a: stat("a", 2, 4, 20) }),
+      withVerb({ a: stat("a", 2, 2, 20) }),
     );
-    expect(out.progress.verb.a).toMatchObject({ seen: 5, correct: 4, lastSeen: 20 });
+    expect(out.progress.verb.a).toMatchObject({ seen: 5, correct: 3, lastSeen: 20 });
+  });
+
+  it("never combines one side's seen with the other's correct", () => {
+    const out = mergeState(
+      withVerb({ a: stat("a", 10, 2, 10) }),
+      withVerb({ a: stat("a", 5, 5, 20) }),
+    );
+    expect(out.progress.verb.a).toMatchObject({ seen: 10, correct: 2 });
   });
 
   it("unions cleared kanji and maxes per-kanji streaks", () => {

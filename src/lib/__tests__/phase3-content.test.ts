@@ -4,7 +4,7 @@ import { WORDS } from "@/data/words";
 import study from "@/data/kanji-study.json";
 import { buildRememberCards } from "@/features/kanji-remember/cards";
 
-const N = new Set(["N5", "N4", "N3"]);
+const N = new Set<string | null>(["N5", "N4", "N3"]);
 
 describe("phase 3 curated content", () => {
   it("keeps a reviewable N5–N3 list and leaves N2–N1 in place", () => {

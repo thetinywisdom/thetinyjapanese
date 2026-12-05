@@ -52,8 +52,9 @@ export function readLocalSnapshot(): FullSnapshot {
   return { state, diary: loadEntries() };
 }
 
-export function writeLocalSnapshot(snap: FullSnapshot) {
-  writeProgressSnapshot({
+/** Write a full snapshot. Returns false if any part could not be saved. */
+export function writeLocalSnapshot(snap: FullSnapshot): boolean {
+  const progressOk = writeProgressSnapshot({
     progress: snap.state.progress,
     sessions: snap.state.sessions,
     streak: snap.state.streak,
@@ -61,7 +62,8 @@ export function writeLocalSnapshot(snap: FullSnapshot) {
     kanjiStreaks: snap.state.kanjiStreaks,
   });
   writePrefs(snap.state.prefs);
-  replaceAllEntries(snap.diary);
+  const diaryOk = replaceAllEntries(snap.diary);
+  return progressOk && diaryOk;
 }
 
 export function emptyState(): StateSnapshot {
