@@ -4,7 +4,7 @@ import type { SchoolGrade } from "@/data/kanji-radicals";
 import { defaultLevelsFor, type LevelScheme } from "@/lib/kanji-levels";
 import { useLevelScheme } from "@/features/level-scheme/useLevelScheme";
 import { buildKanjiCards, type KanjiCardSource } from "@/features/kanji/cards";
-import { loadStrokes } from "@/data/kanji-strokes";
+import { loadStrokeIndex } from "@/data/kanji-strokes";
 import {
   getClearedKanjiSet,
   recordAnswer,
@@ -105,14 +105,14 @@ const WriteCtx = createContext<Ctx | null>(null);
 
 export function WriteProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined as unknown as State, makeInitialState);
-  const [strokesData, setStrokesData] = useState<{ kanji: Record<string, unknown> } | null>(null);
+  const [strokeIndex, setStrokeIndex] = useState<Set<string> | null>(null);
 
   useEffect(() => {
     saveFilters(FILTERS_STORAGE_KEY, state.filters);
   }, [state.filters]);
 
   useEffect(() => {
-    loadStrokes().then(setStrokesData).catch(() => setStrokesData({ kanji: {} }));
+    loadStrokeIndex().then(setStrokeIndex).catch(() => setStrokeIndex(new Set()));
   }, []);
 
   const [globalScheme] = useLevelScheme();
@@ -139,7 +139,7 @@ export function WriteProvider({ children }: { children: ReactNode }) {
           (code >= 0x4e00 && code <= 0x9fff) ||
           (code >= 0x3400 && code <= 0x4dbf);
         if (!isKanji || seen.has(ch)) continue;
-        if (strokesData && !strokesData.kanji[ch]) continue;
+        if (strokeIndex && !strokeIndex.has(ch)) continue;
         seen.set(ch, { ...c, id: `${c.id}:${ch}`, kanji: ch });
       }
     }
@@ -151,7 +151,7 @@ export function WriteProvider({ children }: { children: ReactNode }) {
     const pickSession = () => shuffle(pool).slice(0, state.filters.sessionLength);
     return {
       state,
-      ready: !!strokesData,
+      ready: !!strokeIndex,
       poolSize: pool.length,
       clearedHiddenCount,
       setFilters: (f) => dispatch({ type: "SET_FILTERS", filters: f }),
@@ -178,7 +178,7 @@ export function WriteProvider({ children }: { children: ReactNode }) {
       },
       reset: () => dispatch({ type: "RESET" }),
     };
-  }, [state, strokesData]);
+  }, [state, strokeIndex]);
 
   return <WriteCtx.Provider value={value}>{children}</WriteCtx.Provider>;
 }

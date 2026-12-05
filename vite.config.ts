@@ -82,6 +82,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [react(), pagesSpaFallback(), kuromojiDict()],
+    // Emit JSON data as JSON.parse("…"), which parses much faster than an object literal.
+    json: { stringify: true },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

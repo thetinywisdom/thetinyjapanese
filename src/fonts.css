@@ -4,7 +4,8 @@
  * @font-face rules are a separate file imported from main.tsx, and the URLs
  * are bundled with the site base path (including /thetinyjapanese/).
  *
- * Only woff2 is referenced so the Japanese files are not shipped twice.
+ * Only woff2 is referenced. Noto Sans JP lives in fonts-jp.css (sliced by
+ * unicode-range), which main.tsx loads without blocking the first paint.
  */
 
 @font-face {
@@ -99,29 +100,5 @@
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: "Noto Sans JP";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-400-normal.woff2")
-    format("woff2");
-}
 
-@font-face {
-  font-family: "Noto Sans JP";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-500-normal.woff2")
-    format("woff2");
-}
 
-@font-face {
-  font-family: "Noto Sans JP";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-700-normal.woff2")
-    format("woff2");
-}

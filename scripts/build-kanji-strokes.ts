@@ -1,5 +1,5 @@
 /**
- * Build src/data/kanji-strokes.json from KanjiVG SVG files.
+ * Build src/data/kanji-strokes/ (64 shards + index.json) from KanjiVG SVG files.
  *
  * For each kanji that appears in src/data/kanji-radicals.json, extract the
  * ordered list of stroke `d` attributes from scripts/cache/kanjivg/kanji/.
@@ -8,14 +8,15 @@
  *
  * Source: KanjiVG © Ulrich Apel, CC-BY-SA 3.0, https://kanjivg.tagaini.net/
  */
-import { readFileSync, writeFileSync, existsSync } from "fs";
+import { readFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
+// @ts-expect-error plain .mjs helper shared with the re-shard command
+import { writeStrokeShards, STROKE_SHARDS } from "./kanji-stroke-shards.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const RADICALS_PATH = resolve(__dirname, "../src/data/kanji-radicals.json");
 const KVG_DIR = resolve(__dirname, "cache/kanjivg/kanji");
-const OUT_PATH = resolve(__dirname, "../src/data/kanji-strokes.json");
 
 interface RadicalsFile {
   kanji: Record<string, unknown>;
@@ -53,15 +54,6 @@ for (const ch of kanjiList) {
   out[ch] = { strokes };
 }
 
-const payload = {
-  version: 1,
-  generatedAt: new Date().toISOString(),
-  viewBox: 109,
-  kanji: out,
-};
-writeFileSync(OUT_PATH, JSON.stringify(payload));
-const sizeKB = (JSON.stringify(payload).length / 1024).toFixed(1);
-console.log(
-  `wrote stroke data for ${Object.keys(out).length}/${kanjiList.length} kanji → ${OUT_PATH} (${sizeKB} KB)`,
-);
+const count = writeStrokeShards(out);
+console.log(`wrote stroke data for ${count}/${kanjiList.length} kanji → src/data/kanji-strokes/ (${STROKE_SHARDS} shards)`);
 if (missing) console.warn(`missing/empty: ${missing}`);
