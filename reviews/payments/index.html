@@ -75,12 +75,12 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
 <!-- EDIT ONLY THIS: the review's content. Pictures are files published next to this page. -->
 <script type="application/json" id="review">
 {
- "id": "payment-provider-2026-12-09-r3",
+ "id": "payment-provider-2026-12-09-r4",
  "title": "Who takes the payments?",
- "question": "Creem, Waffo Pancake or FastSpring: which payment provider should Komichi use? All three passed the ties check: no ties found for the company itself. Paddle is out (one of its investors, 83North, is an Israeli-UK fund), and so is Polar (its cards run through Stripe, which you removed, and its keys only check online). In every option the app unlocks with our own signed key, checked on the device, with no account. Each card lists the same points in the same order.",
+ "question": "Your question: which one already handles global tax? Answer: Creem and FastSpring collect and pay sales tax and VAT today. Waffo Pancake is half there. On paper it is the legal seller and carries the tax duty: its buyer terms (25 Oct 2026) say \"Waffo will collect and remit applicable Taxes\", and its pricing page says it handles \"all tax collection, compliance, and remittance globally\". In practice its own developer docs say \"The tax rate is currently 0% in every country and region\" (docs.waffo.ai) and \"Tax collection is not enabled yet, so taxRate is 0 on every order today\" (docs.waffo.ai/api-reference/webhooks). What's missing: no tax is added at checkout yet, and no page says how it pays tax on orders that charge 0%. Creem's merchant terms (v2.0, 5 Aug 2026, section 9.1) make it responsible for \"calculating, collecting, and remitting\" sales tax and VAT. FastSpring \"is responsible to collect, file, and remit taxes\" and is registered for Japan consumption tax at 10% since June 2020 (its tax docs, updated 25 Aug 2026). All three: no ties found. Pick A, B or C below.",
  "from": "Business Analyst & Strategist",
  "mode": "choose",
- "recommendation": "Option A, Creem. It's the only one of the three that collects sales tax today, takes individuals, lists Japan as a seller country, and costs the least: $1.80 on a $36 plan. Its privacy policy mentions no sharing with ad partners. Before signing up, ask Creem three things: does it collect Japan consumption tax for buyers in Japan, can payouts arrive in yen, and does its checkout page set any analytics or marketing cookies? One open point applies to all three: each labels only the company itself. The card processors underneath (Creem and Waffo don't name theirs; FastSpring uses PayPal, Block, Worldpay and others) aren't checked. Whether those count is a question in the tools audit, which comes next. Sources read 2026-12-09.",
+ "recommendation": "Still Option A, Creem. It collects and pays tax today under its contract, takes individuals, lists Japan as a seller country, and is the cheapest ($1.80 on a $36 plan). Waffo Pancake would be my pick only once its docs say tax collection is live; then fees and Japan payouts make it close. FastSpring is the safest on Japan tax but costs nearly twice as much. Before signing up with Creem, ask three things: does it collect Japan consumption tax for buyers in Japan (its pages don't mention Japan), can payouts arrive in yen, and does its checkout page set analytics or ad cookies? The ties labels cover each company itself; the card processors underneath are a question in the tools audit, which comes next. Sources read 2026-12-09.",
  "options": [
   {
    "id": "A",
@@ -89,7 +89,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "learner": "Learners pay through Creem's checkout (Armitage Labs OÜ, Estonia, is the seller) and can cancel or update their card themselves.",
    "pros": [
     "Ties check: no ties found. Estonian company; investors Inovo VC, Practica Capital, Antler (tech.eu, 17 Sep 2026)",
-    "Tax: collects and pays VAT, GST and sales tax today, as merchant of record",
+    "Tax: collects and pays VAT, GST and sales tax today, as merchant of record (terms v2.0, section 9.1)",
     "Japan payouts: Japan is on its seller list; individuals with no company can sign up",
     "Fee: 3.9% + 40¢. $1.80 on $36 (5.0%), $3.21 on $72 (4.5%). Payouts twice a month cost 1% (minimum $7)",
     "Unlock: signed webhooks (checkout.completed, subscription.paid) feed our own key. Discounts can last forever, across every renewal"
@@ -113,7 +113,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
     "Setup: individuals can sell with no company; review takes 1–3 business days"
    ],
    "cons": [
-    "Tax: its docs say tax collection is not enabled yet; tax is 0% on every order today",
+    "Tax: legal seller on paper (its terms say it collects and remits), but its docs say tax collection is not enabled yet and every order charges 0% today",
     "Privacy: its policy (18 Nov 2026) allows sharing buyer data with ad partners for targeted ads",
     "Track record: new (2026); its own pages disagree on payouts, refunds and tax",
     "Cash flow: money held about 10 business days"
@@ -126,7 +126,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "learner": "Learners pay through FastSpring's checkout (Bright Market LLC, US, is the seller) and manage their plan by email link.",
    "pros": [
     "Ties check: no ties found. US company, owned by Accel-KKR and LLR Partners (FastSpring, 5 May 2026)",
-    "Japan tax: the clearest of the three. Registered for Japan consumption tax since June 2020, and collects it",
+    "Japan tax: the clearest of the three. Collects and pays tax today, and has been registered for Japan consumption tax (10%) since June 2020",
     "Track record: running since 2005, built for software sellers",
     "Unlock: signed webhooks (order.completed, subscription.charge.completed) feed our own key"
    ],
