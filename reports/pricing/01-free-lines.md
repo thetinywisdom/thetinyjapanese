@@ -18,7 +18,7 @@ Sources marked (s) were read only as search-result text because the page blocked
 | Product | Free line type | What's free | Verb forms free? | Price (USD) | Israel ties |
 |---|---|---|---|---|---|
 | **WaniKani** | Level range | Levels 1–3, free until Level 4 [1] | N/A: teaches radicals, kanji and vocab, no grammar [3] | $9/mo, $89/yr, $299 lifetime [2] | No ties found |
-| **Bunpro** | 30-day full trial, then a small permanent free plan | Trial with no card; afterwards you can view grammar and vocab pages and reading passages [4] | **Yes.** The Kaijugation conjugation game is free [6] | $5/mo, $50/yr, $150 lifetime (sale: $4, $40, $120) [5] | No ties found |
+| **Bunpro** | 30-day full trial, then a small permanent free plan | Trial with no card; afterwards you can view grammar and vocab pages and reading passages [4] | **Yes.** The Kaijugation conjugation game is free [6]. Before 2026 there was no dedicated trainer [33] | $5/mo, $50/yr, $150 lifetime (sale: $4, $40, $120) [5] | No ties found |
 | **Renshuu** | Feature split (free content, paid study modes) | All vocab, kanji, grammar and sentences; "no timer before you are forced to pay" [8][9] | Not confirmed: no source mentions a conjugation drill. All grammar material is free [9] | $3.99–6.99/mo, $49.99–59.99/yr, $109.99–129.99 lifetime (US App Store) [8] | Unclear |
 | **MaruMori** | 14-day trial, then a content range plus free tools | After the trial: whole grammar library and dictionary, all study tools except mock exams, intro island, first 5 tiles of each region [10] | **Yes.** The conjugation trainer stays free after the trial [10] | $8.99/mo, $83.88/yr, $349.99 lifetime [11] | Unclear |
 | **Kitsun** | Time trial only | 14-day trial, no free tier described [13] | Not confirmed: no conjugation feature named [13] | $8/mo, $64.99/yr, $199.99 lifetime [13] | Unclear |
@@ -32,13 +32,13 @@ Sources marked (s) were read only as search-result text because the page blocked
 | **JIVX** (added: a close analogue) | Level range plus a daily cap | All of N5 (2,135 sentences), 25 sentences a day, AI grading, a grammar library from N5 to N1 [29] | **Yes.** The Kotoba Cut conjugation game is in the free tier [29] | Pro $12/mo, monthly or annual, 7-day trial; Pro unlocks N4–N1 [29] | Unclear |
 | **Free conjugation drills** (Tofugu-listed "Japanese Conjugation Practice"; GyanMirai) | Free | Verb and adjective drills [32]; GyanMirai covers 12 forms by JLPT level with no sign-up [34] | **Yes** | Free [32][34]. GyanMirai Pro (mock tests and explanations) is $4.50/mo, a 7-month plan at $19 [35] | Unclear (Tofugu-listed tool); no ties found (GyanMirai) |
 
-We skipped Mango: its Japanese pages turned up only as grammar articles, and we found nothing showing it as a direct competitor. We used Japanese Ammo and Cure Dolly only as free reference points, so they are not in the table.
+We skipped Mango as the brief allowed and did not check it. We also left out Japanese Ammo and Cure Dolly: they are free lesson channels with no free/paid line to compare.
 
 ## Israel ties check (hard rule)
 
-- **Busuu: ties found.** Its parent company bought Busuu in 2021 [43] and still described a "language learning product" in its Q3 2026 results [46]. That parent ran an R&D center in Israel, built on an Israeli firm it bought in 2011 (Globes, 2012-02-08) [44]. It announced the closure of its Israel operations, which employed dozens in Rehovot, on 2024-06-18 [45]. The tie is at the parent level and is historical. We found no tie to Busuu's own founding or funding.
+- **Busuu: ties found.** Its parent company bought Busuu in 2021 [42] and still described a "language learning product" in its Q3 2026 results [45]. That parent ran an R&D center in Israel, built on an Israeli firm it bought in 2011 (Globes, 2012-02-08) [43]. It announced the closure of its Israel operations, which employed dozens in Rehovot, on 2024-06-18 [44]. The tie is at the parent level and is historical. We found no tie to Busuu's own founding or funding.
 - **No ties found:**
-  - WaniKani: Tofugu, LLC, US [54].
+  - WaniKani: made by Tofugu, LLC [51]. A copy of Tofugu's FAQ on a third-party site puts its headquarters in Portland, OR (s)[52].
   - Bunpro: registered as a 株式会社 in Japan, with no parent or subsidiary companies [7].
   - LingoDeer: legal entities in Singapore and Beijing [18].
   - Duolingo: US company. Its acquisitions in the results were in Detroit and London.
@@ -47,11 +47,11 @@ We skipped Mango: its Japanese pages turned up only as grammar articles, and we 
   - Renshuu: an individual seller, country not stated [8].
   - MaruMori and Kitsun: an individual seller with a "Fox Labs" copyright; no address [11][12].
   - Satori Reader and Human Japanese: Brak Software, Inc., location not found [15].
-  - Migaku: headquarters listed variously as Japan, Switzerland or the US; funding not public (s)[48].
+  - Migaku: headquarters listed variously as Japan, Switzerland or the US; funding not public (s)[46].
   - JIVX: no operator named; terms are governed by US law [31].
   - The Tofugu-listed drill: an individual open-source developer.
-  - JapanesePod101: its parent, Innovative Language Learning, is in NYC and Tokyo [49]. Its sister site HebrewPod101 says most of its content team was born or raised in Israel [50]. That is staff, not ownership, and we did not establish the founders' backgrounds.
-- **Benchmark publishers cited (not products):** RevenueCat (US, Series C 2025 (s)[51]) and Adapty (NYC (s)[52]): no ties found.
+  - JapanesePod101: its parent, Innovative Language Learning, is in NYC and Tokyo [47]. Its sister site HebrewPod101 says most of its content team was born or raised in Israel [48]. That is staff, not ownership, and we did not establish the founders' backgrounds.
+- **Benchmark publishers cited (not products):** RevenueCat (US, Series C 2025 (s)[49]) and Adapty (NYC (s)[50]): no ties found.
 - **Searches run** (one or more per product): "<product> Israel"; "<company> investors/funding/headquarters"; "Chegg Israel office R&D acquisition"; "Duolingo Israel investment acquisition"; "LingoDeer funding investors Israel"; "Migaku … Israel investor OR founder OR office"; "Innovative Language … Israel / Tel Aviv"; "Brak Software, Inc. address"; "Fox Labs MaruMori Kitsun company"; "Bunpro … Israel"; "WaniKani Tofugu Israel"; "RevenueCat/Adapty … Israel". The team's earlier labels were not consulted.
 
 ## Evidence on conversion: free content range vs time-limited trial
@@ -129,16 +129,14 @@ We skipped Mango: its Japanese pages turned up only as grammar articles, and we 
 39. Adapty, Education app subscription benchmarks (updated 2026-04-08): https://adapty.io/blog/education-app-subscription-benchmarks/
 40. Frontiers in Psychology (2025), randomized field experiment on trial length: https://pmc.ncbi.nlm.nih.gov/articles/PMC12217587/
 41. UMD Smith, "Why freebies sometimes backfire" (summary of a JMR paper): https://rhsmith.umd.edu/research/why-freebies-sometimes-backfire
-42. (not used)
-43. TechCrunch, Chegg acquires Busuu (2021-11-29): https://techcrunch.com/2021/11/29/student-media-giant-chegg-acquires-language-learning-startup-busuu-for-436m/
-44. Globes, Chegg opens Israel R&D center (2012-02-08): https://en.globes.co.il/en/article-1000722995
-45. Calcalist, Chegg closing Israel operations (2024-06-18): https://www.calcalistech.com/ctechnews/article/bkk00umy80
-46. Chegg Q3 2026 results (2026-11-03): https://stockanalysis.com/news/pr/33039-chegg-reports-third-quarter-2026-earnings/
-47. (not used)
-48. (s) Built In, Migaku company profile: https://builtin.com/company/migaku-1
-49. Wikipedia, JapanesePod101.com (parent company): https://en.wikipedia.org/wiki/Japanesepod101.com
-50. HebrewPod101 team page: https://www.hebrewpod101.com/about-us/member-introduction/
-51. (s) TechCrunch, RevenueCat Series C (2025-05-22): https://techcrunch.com/2025/05/22/revenuecat-raises-50m-as-it-expands-beyond-mobile-app-monetization
-52. (s) Adapty about: https://adapty.io/about
-53. (not used)
-54. Tofugu about (Tofugu, LLC): https://www.tofugu.com/about/
+42. TechCrunch, Chegg acquires Busuu (2021-11-29): https://techcrunch.com/2021/11/29/student-media-giant-chegg-acquires-language-learning-startup-busuu-for-436m/
+43. Globes, Chegg opens Israel R&D center (2012-02-08): https://en.globes.co.il/en/article-1000722995
+44. Calcalist, Chegg closing Israel operations (2024-06-18): https://www.calcalistech.com/ctechnews/article/bkk00umy80
+45. Chegg Q3 2026 results (2026-11-03): https://stockanalysis.com/news/pr/33039-chegg-reports-third-quarter-2026-earnings/
+46. (s) Built In, Migaku company profile: https://builtin.com/company/migaku-1
+47. Wikipedia, JapanesePod101.com (parent company): https://en.wikipedia.org/wiki/Japanesepod101.com
+48. HebrewPod101 team page: https://www.hebrewpod101.com/about-us/member-introduction/
+49. (s) TechCrunch, RevenueCat Series C (2025-05-22): https://techcrunch.com/2025/05/22/revenuecat-raises-50m-as-it-expands-beyond-mobile-app-monetization
+50. (s) Adapty about: https://adapty.io/about
+51. Tofugu about (Tofugu, LLC): https://www.tofugu.com/about/
+52. (s) Tofugu FAQ (third-party copy): https://blumble.com/r/tofugu.com/faq
