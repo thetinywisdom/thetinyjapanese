@@ -89,12 +89,13 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "learner": "Learners notice nothing in the app. The site moves host, the bug-report link changes, and launch posts go to other networks.",
    "pros": [
     "Replaces what we sign up for: our hosting (Cloudflare: the landing page, the sign-up Worker, DNS), our code and deploys (GitHub: repo, Actions, Pages, where the app is hosted), the Google Form behind \"Report a problem\", Instagram, X and Claude",
-    "Checked replacements exist, all no ties found: Codeberg (Berlin nonprofit) for code, with Codeberg Pages and Forgejo Actions for deploys (docs.codeberg.org/codeberg-pages/forgejo-actions); Bunny.net (Slovenia) for DNS, file hosting and Edge Scripting in place of the Worker (bunny.net/edge-scripting); Mastodon for posts; a plain email link or a small form on our own host, sent through Kit (no ties found), for bug reports",
+    "Each replacement is checked. No ties found for: Codeberg (Codeberg e.V., member-run nonprofit in Berlin, funded by donations; docs.codeberg.org, 2026-12-09), with Codeberg Pages and Forgejo Actions for deploys; Forgejo, the same software to run ourselves (domains held by Codeberg e.V., funded by volunteers and NLnet grants; forgejo.org/faq, nlnet.nl/project/Forgejo, 2026-12-09); Bunny.net (BunnyWay d.o.o., Slovenia; investors Runa Capital and Capital Genetics; techcrunch.com, 4 Oct 2022) for DNS, file hosting and Edge Scripting in place of the Worker; Mastodon (Mastodon gGmbH, Germany, donation-funded; blog.joinmastodon.org, Nov 2025) for posts; Kit (Boise, Idaho, mostly bootstrapped; sacra.com, 2026-12-09) for a small bug-report form",
     "Kit and the payment provider stay; both have no ties found"
    ],
    "cons": [
     "Claude runs this team (Anthropic: ties found, limited: it acqui-hired Runhouse, which had an Israel-based co-founder, in 2026). A means planning a move to another AI or doing the work without one",
     "X is the main channel for beta testers, and Instagram holds @getkomichi. Leaving both means rebuilding an audience elsewhere",
+    "A plain email link for bug reports goes to whichever email service we use; that service would need the same check",
     "Codeberg hosts only open-source projects. If Komichi's code stays closed, we'd run our own Forgejo (the same software) on Bunny or another checked host",
     "Web Engineer: about 1–2 weeks to move the repo, deploys, hosting, the Worker and DNS, and to swap the bug-report form (estimate, to confirm)",
     "The app is still built with React, TypeScript and Vite, which have ties through their owners"

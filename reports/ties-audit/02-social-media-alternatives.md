@@ -8,3 +8,4 @@
 - Bluesky: unclear (one seed angel listed Jerusalem-based on Crunchbase snippet; unconfirmed).
 - Mastodon: no ties found. Buttondown: no ties found. EmailOctopus: no ties found. MailerLite (Vercom, Poland): no ties found. Codeberg e.V.: no ties found. Bunny.net (Slovenia): no ties found.
 - GitLab: ties found (Fuzzit 2020, Oxeye 2024, both Tel Aviv). Netlify: ties found (Stackbit, Israeli-registered, 2023).
+- Forgejo: no ties found. Domains held by Codeberg e.V.; funded by volunteers, donations and NLnet (NGI0) grants, plus Swiss SERI for one grant (forgejo.org/faq, nlnet.nl/project/Forgejo/, accessed 2026-12-09).
