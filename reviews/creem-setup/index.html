@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Komichi: open the Creem account</title>
+<style>
+@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url(fonts/zen-maru-gothic-500.woff2) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(fonts/zen-maru-gothic-700.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f7f7f5;--card:#fff;--ink:#1b1c20;--muted:#5d6068;--line:#e3e3df;--pick:#415cb2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/26px "Zen Maru Gothic",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+h1{font-size:30px;line-height:38px;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 24px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 14px}
+ol.steps>li h2{font-size:19px;line-height:26px;margin:0 0 8px}
+ol.steps>li h2::before{content:counter(s) ". ";color:var(--pick)}
+ul{margin:6px 0 0;padding-left:20px}li li{margin:3px 0}
+code{background:#efefec;border-radius:6px;padding:1px 6px;font-size:14px}
+.note{border-left:3px solid var(--pick);padding:8px 14px;background:var(--card);border-radius:0 10px 10px 0;margin:0 0 20px}
+.warn{border-left-color:#b0412c}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Open the Creem account</h1>
+<p class="lede">About an hour of your time, then 1–2 working days while Creem reviews the account. Everything here comes from Creem's own docs, read 9 December 2026.</p>
+
+<p class="note warn"><strong>Keys stay secret.</strong> Never paste an API key or webhook secret into chat, a doc or the repo. The Web Engineer will give you a secure form to put them into the website's server as secrets.</p>
+
+<ol class="steps">
+<li><h2>Sign up</h2>
+<ul>
+<li>Go to creem.io and create an account with the email you'll use for Komichi.</li>
+<li>Store name: Komichi.</li>
+<li>Settings → Business Details → Contact Information → Contact Email: the same support email that getkomichi.com shows. Creem checks that the two match.</li>
+</ul></li>
+
+<li><h2>Check the website is ready for review</h2>
+<p>Creem reviews getkomichi.com before it pays you. It needs:</p>
+<ul>
+<li>The product live on our own domain (it is).</li>
+<li>A pricing section that shows the prices clearly.</li>
+<li>Terms of Service and a Privacy Policy you can reach from the site.</li>
+<li>A visible support email.</li>
+</ul>
+<p><small>The Web Engineer and Writer are getting these ready. Start the review (step 6) once they tell you the page is live.</small></p></li>
+
+<li><h2>Build everything in Test Mode first</h2>
+<ul>
+<li>Turn on <strong>Test Mode</strong> at the bottom of the left sidebar.</li>
+<li>Test and live are separate: products, keys and webhooks made in test don't carry over, so you'll repeat steps 4 and 5 in live mode at the end.</li>
+<li>Test card: <code>4111 1111 1111 1111</code>, any future date, any CVC.</li>
+</ul></li>
+
+<li><h2>Create the two products</h2>
+<p>Products tab → new product:</p>
+<ul>
+<li><strong>Komichi yearly</strong>: price $60.00, currency USD, billing type recurring, billing period every year.</li>
+<li><strong>Komichi lifetime</strong>: price $120.00, currency USD, billing type one-time.</li>
+<li>For both: tax mode <strong>exclusive</strong> (tax is added on top for the buyer, as other software does) and tax category <strong>SaaS</strong>. The category can't be changed later.</li>
+</ul>
+<p><small>Product names and descriptions shown to buyers come from the Writer. Use these working names for now; the Writer will send the final ones.</small></p></li>
+
+<li><h2>Create the beta discount</h2>
+<p>Discounts tab → <strong>Create Discount Code</strong>:</p>
+<ul>
+<li>Type: Percentage. Amount: 40.</li>
+<li>Duration: <strong>Forever</strong>. Every yearly renewal stays at $36, as promised. The lifetime plan gets it once, at $72.</li>
+<li>Products: both. If it only takes one, make a second code for the other.</li>
+<li>No expiry date and no redemption limit: everyone who joins the beta gets it, with no end date.</li>
+<li>Code: [placeholder: the Writer picks the code name].</li>
+</ul>
+<p><small>Why a code and not cheaper products: Creem's checkout then shows the full price with the 40% off beside it, which our discount rules ask for. Beta testers' checkout links will have the code already applied, so nobody has to type it.</small></p></li>
+
+<li><h2>Make the keys (test first)</h2>
+<ul>
+<li>Developers (creem.io/dashboard/developers): the <strong>API key</strong>. Test keys start with <code>creem_test_</code>.</li>
+<li>Developers → Webhook: add the address the Web Engineer gives you, then find the <strong>webhook secret</strong> on the same page.</li>
+<li>Don't copy either anywhere. Tell the Web Engineer they exist, and they'll send the secure form.</li>
+</ul></li>
+
+<li><h2>Start the review and set up payouts</h2>
+<ul>
+<li>Turn Test Mode off. Balance → Payout Account → <strong>Set up Payout Account</strong>.</li>
+<li>It asks for your full name as an individual, the store name, website, a short description of Komichi and what you sell, and your country of tax residence (Japan).</li>
+<li>Payouts in USD are fine, as you decided. They're paid on the 1st and 15th of the month, with a $50 minimum.</li>
+<li>Review takes 1–2 working days. If Creem asks for changes, fix them and press Request re-review.</li>
+</ul></li>
+
+<li><h2>Ask Creem two questions</h2>
+<p>Their docs don't answer these. Ask support while the review runs:</p>
+<ul>
+<li>Do you collect and pay Japan consumption tax for buyers in Japan?</li>
+<li>Does your checkout page set any analytics or advertising cookies?</li>
+</ul>
+<p><small>Send me their answers and I'll check them against our rules.</small></p></li>
+
+<li><h2>Go live</h2>
+<ul>
+<li>Once approved, repeat steps 4, 5 and 6 in live mode.</li>
+<li>The Web Engineer swaps in the live keys through the secure form and makes one real purchase to check the unlock end to end.</li>
+</ul></li>
+</ol>
+<p><small>Sources: docs.creem.io: account reviews, test mode, quickstart, discounts, one-time payments, webhooks, create product, dashboard overview (read 2026-12-09).</small></p>
+</main>
+</body>
+</html>
