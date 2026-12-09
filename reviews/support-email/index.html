@@ -80,7 +80,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
  "question": "How should your replies from support@getkomichi.com go out, so buyers never see your private address? (Receiving mail there is a separate 15-minute to-do.)",
  "from": "Business Analyst & Strategist",
  "mode": "choose",
- "recommendation": "A, Fastmail. support@getkomichi.com becomes its own inbox, with apps for your Mac and phone and a Sent folder that keeps every reply. $60 a year, about an hour to set up, with a 30-day free trial. B is the same idea for $19 a year, read in Apple Mail. Replying from Gmail as support@ won't work after January 2027, when Google ends \"Send as\" for outside addresses. If the new accounts sign in with emailed codes, those codes need their own sender in every option: Fastmail and Migadu don't allow automated mail. Cloudflare could send them, so C would cost nothing extra. But C keeps no record of your replies, so A stays my pick. Until you pick, you can't reply without showing your private address. One of these is needed before paid plans open: Creem may refund a buyer who gets no reply within 3 working days. Proton, Zoho and iCloud were left out: ties to Israel were found (sources in the research notes). Research read 9 December 2026.",
+ "recommendation": "A, Fastmail. support@getkomichi.com becomes its own inbox, with apps for your Mac and phone and a Sent folder that keeps every reply. $60 a year on top of the $5 a month Cloudflare plan you accepted for sign-in codes, about an hour to set up, with a 30-day free trial. B is the same idea for $19 a year, read in Apple Mail. C now costs nothing extra, because sign-in codes already use that Cloudflare plan. But C is still in beta, won't work from Gmail after January 2027, and keeps no record of your replies, so A stays my pick. If you'd rather spend nothing more for now, C is the one. Until you pick, you can't reply without showing your private address. One of these is needed before paid plans open: Creem may refund a buyer who gets no reply within 3 working days. Proton, Zoho and iCloud were left out: ties to Israel were found (sources in the research notes). Research read 9 December 2026.",
  "options": [
   {
    "id": "A",
@@ -95,7 +95,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "cons": [
     "$60 a year ($5 a month)",
     "Help is in English only, and the app is only partly in Japanese",
-    "Can't send sign-in codes: Fastmail doesn't allow automated mail, so codes would need another sender"
+    "Sign-in codes still go through Cloudflare, so you pay for both"
    ],
    "effort": "About an hour: you sign up and add the domain, then the Web Engineer changes the mail records (about 15 minutes)."
   },
@@ -110,7 +110,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "cons": [
     "You set the account up on each device yourself (about 10 minutes each, with Migadu's guide)",
     "Up to 20 replies a day: plenty now, but it could pinch after a launch",
-    "Can't send sign-in codes either: Migadu doesn't allow automated mail"
+    "Sign-in codes still go through Cloudflare, so you pay for both"
    ],
    "effort": "About an hour, as in A, plus device setup."
   },
@@ -121,10 +121,10 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "pros": [
     "No new company to check or trust",
     "Mail lands in the inbox you already use",
-    "May cost nothing extra, if the same plan sends sign-in codes"
+    "Costs nothing extra: sign-in codes already use the $5 a month Cloudflare plan"
    ],
    "cons": [
-    "$5 a month for Cloudflare's paid Workers plan, unless sign-in codes already use it. Sending is still in beta",
+    "Sending is still in beta",
     "Won't work from Gmail after January 2027, and setting it up in Apple Mail on a phone isn't documented",
     "Cloudflare keeps no copy of what you sent"
    ],
