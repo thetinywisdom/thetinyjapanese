@@ -19,15 +19,24 @@ ol.steps>li h2{font-size:19px;line-height:26px;margin:0 0 8px}
 ol.steps>li h2::before{content:counter(s) ". ";color:var(--pick)}
 ul{margin:6px 0 0;padding-left:20px}li li{margin:3px 0}
 code{background:#efefec;border-radius:6px;padding:1px 6px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .note{border-left:3px solid var(--pick);padding:8px 14px;background:var(--card);border-radius:0 10px 10px 0;margin:0 0 20px}
 .warn{border-left-color:#b0412c}
 small{color:var(--muted)}
+.bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:14px 20px;margin-top:24px;border-radius:14px 14px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+.bar h2{font-size:17px;margin:0 0 8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.btns button,#save{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.btns button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:#fff}
+#save{background:var(--ink);color:#fff;border-color:var(--ink)}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:64px;margin:0 0 8px}
+#status{color:var(--muted);font-size:14px;margin-left:8px}
 </style>
 </head>
 <body>
 <main>
 <h1>Open the Creem account</h1>
-<p class="lede">About an hour of your time, then 1–2 working days while Creem reviews the account. Everything here comes from Creem's own docs, read 9 December 2026.</p>
+<p class="lede">About an hour of your time, then 1–2 working days while Creem reviews the account. Steps 3 to 6 can start today. Step 7 waits for the Writer's terms, privacy policy and support email. Everything here comes from Creem's own docs, read 9 December 2026.</p>
 
 <p class="note warn"><strong>Keys stay secret.</strong> Never paste an API key or webhook secret into chat, a doc or the repo. The Web Engineer will give you a secure form to put them into the website's server as secrets.</p>
 
@@ -36,7 +45,7 @@ small{color:var(--muted)}
 <ul>
 <li>Go to creem.io and create an account with the email you'll use for Komichi.</li>
 <li>Store name: Komichi.</li>
-<li>Settings → Business Details → Contact Information → Contact Email: the same support email that getkomichi.com shows. Creem checks that the two match.</li>
+<li>Settings → Business Details → Contact Information → Contact Email: the same support email that getkomichi.com shows. Creem checks that the two match. You'll pick that email in the Writer's coming review, so leave this field empty until then.</li>
 </ul></li>
 
 <li><h2>Check the website is ready for review</h2>
@@ -111,6 +120,55 @@ small{color:var(--muted)}
 </ul></li>
 </ol>
 <p><small>Sources: docs.creem.io: account reviews, test mode, quickstart, discounts, one-time payments, webhooks, create product, dashboard overview (read 2026-12-09).</small></p>
+<section class="bar" aria-labelledby="bar-h">
+<h2 id="bar-h">Where you are</h2>
+<div class="btns">
+<button type="button" data-step="test-mode-done" aria-pressed="false">Test mode done</button>
+<button type="button" data-step="keys-made" aria-pressed="false">Keys made: send me the secure form</button>
+<button type="button" data-step="review-started" aria-pressed="false">Review started</button>
+</div>
+<label for="notes" class="sr">Notes or questions (also Creem's answers to step 8)</label>
+<textarea id="notes" placeholder="Notes or questions, and Creem's answers to step 8"></textarea>
+<button type="button" id="save">Save and send</button><span id="status" role="status"></span>
+</section>
 </main>
+<script>
+(() => {
+  const ID = 'creem-setup-2026-12-09';
+  const $ = i => document.getElementById(i);
+  const done = {};
+  let db = null, comments = null;
+  const btns = [...document.querySelectorAll('[data-step]')];
+  const show = () => btns.forEach(b => b.setAttribute('aria-pressed', done[b.dataset.step] ? 'true' : 'false'));
+  btns.forEach(b => b.addEventListener('click', () => { done[b.dataset.step] = !done[b.dataset.step]; show(); }));
+  $('save').addEventListener('click', async () => {
+    const notes = $('notes').value.trim();
+    const steps = Object.keys(done).filter(k => done[k]);
+    if (!steps.length && !notes) { $('status').textContent = 'Press a step or write a note first'; return; }
+    if (!db) { $('status').textContent = "Saving isn't available in this view. Open the page on claude.ai."; return; }
+    $('save').disabled = true; $('status').textContent = 'Saving…';
+    try {
+      await db.doc('review/answer').set({ review: ID, mode: 'progress', choice: null, decisions: Object.fromEntries(steps.map(k => [k, 'done'])), optionNotes: {}, notes, savedAt: new Date().toString() });
+      let sent = false;
+      try {
+        if (comments && comments.sendToClaude && (await comments.canSendToClaude()) === 'available') {
+          const anchor = await comments.anchorFor($('notes'));
+          const r = await comments.sendToClaude({ anchor, text: 'Creem guide saved. Done: ' + (steps.join(', ') || 'none') + '.' + (notes ? ' Notes: ' + notes : '') });
+          sent = true;
+          try { await comments.resolve(r.threadId, true); } catch {}
+        }
+      } catch {}
+      $('status').textContent = sent ? 'Saved and sent to the team.' : 'Saved. Tell the team "saved" and they\'ll read it.';
+    } catch { $('status').textContent = 'Not saved. Try again.'; }
+    $('save').disabled = false;
+  });
+  const use = n => (window.claude && window.claude.use) ? window.claude.use(n) : Promise.resolve(null);
+  use('comments').then(c => { comments = c; }).catch(() => {});
+  use('db').then(async d => {
+    db = d; if (!db) return;
+    try { const s = await db.doc('review/answer').get(); if (s.exists) { const a = s.data(); if (a.review === ID) { Object.keys(a.decisions || {}).forEach(k => done[k] = true); $('notes').value = a.notes || ''; show(); $('status').textContent = 'Saved earlier.'; } } } catch {}
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>
