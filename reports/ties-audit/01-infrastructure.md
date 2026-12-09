@@ -1,0 +1,9 @@
+# Ties audit: infrastructure services (researched 2026-12-09, research agent; to be spot-checked)
+
+- Cloudflare: ties found (small). Bought Zaraz 2021-12-08 (CB Insights: Tel Aviv-based); data centre in Tel Aviv since 2018; Israel sales roles; Tel Aviv events 2025/2026. No Israeli R&D, founders or investors found. Sources: cloudflare.com/press-releases/2021/cloudflare-acquires-zaraz, cbinsights.com/company/zaraz, blog.cloudflare.com/tel-aviv
+- Kit: no ties found. Boise, Idaho; Nathan Barry; mostly bootstrapped, crowd/angel round 2016. Sources: sacra.com/research/convertkit, cbinsights.com/company/convertkit
+- Microsoft (GitHub, npm, TypeScript, Playwright): ties found. R&D in Israel, thousands of staff (Globes 2021-10-06: ~2,000, plan 4,500); bought Aorato 2014, Adallom 2015 (~$320M), Hexadite 2017 (~$100M); Azure for Israel MoD (partly cut 2025-09). Sources: en.globes.co.il/en/article-microsoft-israel-to-double-rd-workforce-1001386311, techcrunch.com/2025/09/25/microsoft-cuts-cloud-services-to-israeli-military-unit-over-palestinian-surveillance
+- Google (Forms, Fonts, Workbox, Chromium): ties found. R&D Tel Aviv/Haifa since 2005 (~2,200 staff 2023); Waze 2013 (~$1.1B), Siemplify 2022 (~$500M), Wiz closed 2026-03-11 (~$32B); Project Nimbus ($1.2B, 2021). Sources: techcrunch.com/2026/03/11/google-completes-32b-acquisition-of-wiz/, en.wikipedia.org/wiki/Project_Nimbus
+- Anthropic (Claude): ties found (limited). Acqui-hired Runhouse ~2026-04 (Israel-based co-founder, Israeli VC Hetz); Israel sales run remotely from Dublin; Decart deal called off. Sources: finder.startupnationcentral.org/company_page/runhouse, en.globes.co.il/en/article-1001554166
+- Chromium: ties found via Google (~94% of contributions). Source: blog.google/chromium/announcing-supporters-of-chromium-based/
+- Node.js / OpenJS Foundation: unclear. Project has none; top sponsors Microsoft (Platinum) and Google (Gold). Source: openjsf.org/members
