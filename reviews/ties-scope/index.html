@@ -88,15 +88,15 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "recommended": true,
    "learner": "Learners notice nothing in the app. The site moves host, the bug-report link changes, and launch posts go to other networks.",
    "pros": [
-    "Replaces what we sign up for: GitHub (code, Pages, Actions), Cloudflare (Workers, DNS), Google Forms, Instagram, X and Claude",
-    "Checked replacements exist, all no ties found: Codeberg (Berlin nonprofit) for code, with Codeberg Pages and Forgejo Actions for deploys (docs.codeberg.org/codeberg-pages/forgejo-actions); Bunny.net (Slovenia) for DNS, file hosting and Edge Scripting in place of the Worker (bunny.net/edge-scripting); Mastodon for posts; a Kit form or plain email for bug reports",
+    "Replaces what we sign up for: our hosting (Cloudflare: the landing page, the sign-up Worker, DNS), our code and deploys (GitHub: repo, Actions, Pages, where the app is hosted), the Google Form behind \"Report a problem\", Instagram, X and Claude",
+    "Checked replacements exist, all no ties found: Codeberg (Berlin nonprofit) for code, with Codeberg Pages and Forgejo Actions for deploys (docs.codeberg.org/codeberg-pages/forgejo-actions); Bunny.net (Slovenia) for DNS, file hosting and Edge Scripting in place of the Worker (bunny.net/edge-scripting); Mastodon for posts; a plain email link or a small form on our own host, sent through Kit (no ties found), for bug reports",
     "Kit and the payment provider stay; both have no ties found"
    ],
    "cons": [
     "Claude runs this team (Anthropic: ties found, limited: it acqui-hired Runhouse, which had an Israel-based co-founder, in 2026). A means planning a move to another AI or doing the work without one",
     "X is the main channel for beta testers, and Instagram holds @getkomichi. Leaving both means rebuilding an audience elsewhere",
     "Codeberg hosts only open-source projects. If Komichi's code stays closed, we'd run our own Forgejo (the same software) on Bunny or another checked host",
-    "Web Engineer: about 1–2 weeks to move code, deploys, hosting and DNS (estimate, to confirm)",
+    "Web Engineer: about 1–2 weeks to move the repo, deploys, hosting, the Worker and DNS, and to swap the bug-report form (estimate, to confirm)",
     "The app is still built with React, TypeScript and Vite, which have ties through their owners"
    ],
    "effort": "About 1–2 weeks of build work, plus moving the team and the social accounts"
@@ -106,11 +106,11 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "name": "Services plus the app's code libraries",
    "learner": "Learners get a rebuilt app. Features freeze while it's rewritten.",
    "pros": [
-    "Everything in A, plus the libraries the app is built with: React (Meta), React Router (Shopify), Vite, Vitest and oxlint (Cloudflare since June 2026), TypeScript and Playwright (Microsoft), Workbox (Google)",
+    "Everything in A, plus the libraries the app is built with: React (Meta), React Router (Shopify), Vite, Vitest and oxlint (Cloudflare since June 2026), TypeScript and Playwright (Microsoft), Workbox (Google's offline code, bundled in; it calls no Google server)",
     "Komichi would ship no code from a company with ties"
    ],
    "cons": [
-    "Rewriting the app: several weeks to months, with no new lessons while it happens (estimate)",
+    "Rewriting the app: several weeks to months, with no new lessons while it happens (estimate). Workbox alone is about 2–4 days (Web Engineer)",
     "Replacements aren't checked yet; many alternatives also have corporate owners or sponsors",
     "The npm registry (Microsoft) is where almost every JavaScript library is installed from; avoiding it is hard",
     "Risk of new bugs in a course that works today"
