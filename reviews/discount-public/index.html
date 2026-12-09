@@ -72,55 +72,56 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
 <!-- EDIT ONLY THIS: the review's content. Pictures are files published next to this page. -->
 <script type="application/json" id="review">
 {
-  "id": "discount-public-2026-12-09",
-  "title": "Can the landing page show the beta discount?",
-  "question": "You want the beta discount big on the landing page, in the call to action and repeated around the page. How much of it should the page say?",
+  "id": "beta-price-yen-2026-12-09",
+  "title": "Prices that reach your yen targets",
+  "question": "You want beta testers to pay at least ¥5,000 a year and ¥10,000 for lifetime. Keeping the 40% beta discount, which full prices should we use?",
   "from": "Business Analyst & Strategist",
   "mode": "choose",
-  "recommendation": "Option A, show 40% off with the prices: the full price beside it ($23 a year instead of $39, $59 instead of $99) makes the discount concrete and honest, since $39 and $99 are what everyone pays after the beta. Every option keeps the same rules: \"for good\" means every renewal stays at the beta price, even after a break; never \"limited\", spots or a countdown; nothing suggests paying today.",
+  "recommendation": "Option A, $60 a year and $120 lifetime (beta $36 and $72). It is the only option that reaches both targets even after payment fees (Paddle 5% + 50¢) and if the yen strengthens to ¥150. The dollar is about ¥157 today (Wise, read 2026-12-09; recent quotes ¥156–162). Figures below are what you receive after fees, at ¥150 / ¥157 / ¥162 to the dollar.",
   "options": [
     {
       "id": "A",
-      "name": "40% off, for good, with the prices",
+      "name": "$60 a year, $120 lifetime",
       "recommended": true,
-      "learner": "Visitors see that beta testers pay $23 a year instead of $39, or $59 once instead of $99, for good.",
+      "learner": "Beta testers pay $36 a year or $72 once, for good. Everyone after the beta pays $60 or $120.",
       "pros": [
-        "Concrete: people see exactly what they'd pay",
-        "The discount is measured from the real full price, so it can't read as a made-up saving",
-        "Answers \"how much is it?\" before anyone has to ask"
+        "Yearly beta, after fees: ¥5,055 / ¥5,291 / ¥5,459, so the target is met at every rate",
+        "Lifetime beta, after fees: ¥10,185 / ¥10,660 / ¥11,000, also met at every rate",
+        "Still under WaniKani ($89/yr) and MaruMori ($84/yr), and lifetime under Bunpro's $150"
       ],
       "cons": [
-        "More words and numbers in the call to action",
-        "Prices become public now, so changing them later means changing the page"
+        "Yearly full price is above Bunpro's $50, so it needs the \"kanji, verb forms and grammar together\" story to justify it",
+        "Higher prices may mean fewer buyers; with a small beta we can't measure how many yet"
       ],
-      "effort": "Writer lines plus a small layout change. About 1–2 hours"
+      "effort": "No build change; the Writer updates the numbers"
     },
     {
       "id": "B",
-      "name": "40% off, for good, no prices",
-      "learner": "Visitors see that beta testers get 40% off the full price, for good, without the amounts.",
+      "name": "$55 a year, $110 lifetime",
+      "learner": "Beta testers pay $33 a year or $66 once, for good. Everyone after the beta pays $55 or $110.",
       "pros": [
-        "Short; fits a call to action easily (the Writer's preference)",
-        "Prices can still change without touching the page"
+        "Closer to Bunpro's $50 a year",
+        "Reaches both targets before fees at today's rate (¥5,181 and ¥10,362)"
       ],
       "cons": [
-        "\"40% off\" of a price nobody can see is vaguer and asks for trust",
-        "People will ask what the full price is"
+        "Misses after fees: yearly ¥4,628 / ¥4,843 / ¥4,998 and lifetime ¥9,330 / ¥9,765 / ¥10,076",
+        "Only meets the lifetime target if the yen weakens past ¥160"
       ],
-      "effort": "Writer lines only. About 1 hour"
+      "effort": "No build change"
     },
     {
       "id": "C",
-      "name": "Keep a discount line with no number",
-      "learner": "Visitors read that beta testers get a discount on the full price, as now.",
+      "name": "$49 a year, $99 lifetime",
+      "learner": "Beta testers pay about $29 a year or $59 once, for good. Everyone after the beta pays $49 or $99.",
       "pros": [
-        "No public commitment to a size or a price yet"
+        "Lifetime full price stays at your $99",
+        "Just under Bunpro's yearly price"
       ],
       "cons": [
-        "The weak line you want to replace",
-        "Gives no reason to sign up now rather than later"
+        "Misses both targets at every rate: yearly ¥4,114 to ¥4,444 and lifetime ¥8,389 to ¥9,061 after fees",
+        "Beta prices aren't round (40% of $49 is $29.40)"
       ],
-      "effort": "None"
+      "effort": "No build change"
     }
   ]
 }
