@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which postal address goes at the bottom of Komichi's emails?</title>
+<meta name="claude:search" content="A Komichi review page. It shows a few design or content options side by side, each with pictures in light and dark, pros and cons. The reviewer picks one, writes notes in a box under each option, and saves the choice for the team.">
+<!--
+  Komichi App Team review template. Every review Brian sees uses this page.
+  How to use it: copy this file, edit only the JSON in <script id="review">,
+  put the option pictures next to it (light and dark) and the two font files
+  in fonts/ (from public/fonts/zen-maru-gothic-500.woff2 and -700.woff2), publish with
+  publish_files, then declare capabilities (see docs/komichi-app-team/README.md).
+  Read Brian's answer with db_get(slug, "review/answer"): choice, optionNotes
+  (a note per option), notes (overall) and savedAt. Save and send also wakes the
+  publishing session with one comment that it resolves straight away.
+-->
+<style>
+/* Self-hosted font, no Google Fonts (house rule: no third-party ties).
+   Publish public/fonts/zen-maru-gothic-500.woff2 and -700.woff2 as fonts/... beside index.html. */
+@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url(fonts/zen-maru-gothic-500.woff2) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(fonts/zen-maru-gothic-700.woff2) format("woff2")}
+/* VOICE calm and plain, like the app. IDEA a review sheet: options side by side, one pick.
+   PICTURE the options' own screenshots. COLOUR neutral ink, Ai indigo only for the pick.
+   TYPE Zen Maru Gothic. LAYOUT title, question, option cards in a grid, then feedback and save. */
+:root{color-scheme:light;--bg:#f7f7f5;--card:#fff;--ink:#1b1c20;--muted:#5d6068;--line:#e3e3df;--soft:#efefec;--pick:#415cb2}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141518;--card:#1d1f23;--ink:#f1f1ee;--muted:#a6a8ae;--line:#2e3036;--soft:#262830;--pick:#85a6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/24px "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:32px max(4vw,16px) 120px}
+h1{font-size:32px;line-height:40px;margin:0 0 8px;text-wrap:balance}
+.q{font-size:20px;line-height:28px;margin:0 0 4px}
+.meta{color:var(--muted);margin:0 0 24px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px 20px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.opt[aria-current=true]{border-color:var(--pick)}
+.opt h2{font-size:20px;line-height:28px;margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;line-height:16px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pics figure{margin:0}.pics img,.pics video{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:var(--soft)}
+.pics figcaption{font-size:12px;line-height:16px;color:var(--muted);margin-top:4px}
+.opt p{margin:0}.opt ul{margin:0;padding-left:20px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dt{color:var(--muted)}dd{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+button{font-family:inherit;font-weight:700;font-size:16px;line-height:24px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.main{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--pick);color:#fff}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.fb{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:24px;display:grid;gap:12px}
+textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-size:16px;line-height:24px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.nl{font-size:14px;line-height:20px;color:var(--muted);margin-bottom:-8px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(4vw,16px)}
+.bar .in{max-width:1240px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#status{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color 160ms ease}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="q" id="question"></p>
+  <p class="meta" id="meta"></p>
+  <div class="rec" id="rec"></div>
+  <div class="grid" id="opts"></div>
+  <section class="fb" aria-labelledby="fbh">
+    <h2 id="fbh" style="margin:0;font-size:20px;line-height:28px">Anything else</h2>
+    <label for="notes" style="color:var(--muted)">Notes on the whole review. Saved with your pick.</label>
+    <textarea id="notes"></textarea>
+  </section>
+</main>
+<div class="bar"><div class="in"><span id="status" aria-live="polite">No option picked yet</span><span class="row" style="margin:0"><button type="button" id="all" hidden>Approve all</button><button type="button" class="main" id="save">Save and send</button></span></div></div>
+
+<!-- EDIT ONLY THIS: the review's content. Pictures are files published next to this page. -->
+<script type="application/json" id="review">
+{
+ "id": "kit-footer-address-2026-12-10",
+ "title": "Which postal address goes at the bottom of Komichi's emails?",
+ "question": "Kit won't send the beta invites without a postal address at the bottom of each email. Which address should it be, so your home address never shows?",
+ "from": "Business Analyst & Strategist",
+ "mode": "choose",
+ "recommendation": "A, a virtual office address in Japan. Japan's email rule asks any business that sends mail pointing to its website, which includes the beta invite, to show where the sender is and the sender's legal name. A PO box or a mailbox address doesn't count. Only A meets Japan's rule as well as Kit's and the US one. It costs ¥990 a month and works the same day or within 2 business days, so the first invite can still go out on Dec 12 if you sign up by Dec 10. In every option, the invite ends with your legal name, as the Privacy Policy already does: Japan's rule doesn't accept \"Komichi\" alone. Only a company could replace it, about ¥60,000 to set up and ¥70,000 a year. Your home address never appears in any option. Research, not legal advice.",
+ "options": [
+  {
+   "id": "A",
+   "name": "A virtual office address in Japan",
+   "recommended": true,
+   "learner": "You rent an address in Tokyo from Resonance, a virtual office (no ties found). Letters sent there are forwarded to you weekly or monthly, and you get a photo of each one when it arrives. That address goes at the bottom of every Kit email, after \"Komichi\". The invite ends with your legal name.",
+   "pros": [
+    "Meets Kit's rule, the US rule and Japan's rule",
+    "Your home address is never shown",
+    "The same address could go on the Japanese sales-law page later, if you ever want it there"
+   ],
+   "cons": [
+    "¥990 a month (about ¥12,000 a year), plus a small prepaid deposit for postage",
+    "If the ID check is slow, the first invite may wait a day or two"
+   ],
+   "effort": "About 30 minutes: sign up online at Resonance with your ID card. Then the address goes into Kit (Settings, then Email), which the Browser Operator can do for you.",
+   "link": "https://www.virtualoffice-resonance.jp/",
+   "linkText": "Resonance: prices and sign-up"
+  },
+  {
+   "id": "B",
+   "name": "Kit's free address",
+   "learner": "Kit lends its own mailbox address in Seattle, for free, for this purpose only. It goes at the bottom of every email. Kit doesn't accept or forward letters sent there.",
+   "pros": [
+    "Free, and done in 2 minutes today",
+    "Your home address is never shown"
+   ],
+   "cons": [
+    "Doesn't meet Japan's rule for testers who live in Japan: the address must show where you are, and a mailbox address doesn't count",
+    "The US rule asks for your own address. Kit offers its address but says it can't advise whether that's enough",
+    "Letters sent to that address never reach you"
+   ],
+   "effort": "2 minutes: paste Kit's address into Kit (Settings, then Email).",
+   "link": "https://intercom.help/convertkit/en/articles/2502494-alternatives-for-your-physical-address",
+   "linkText": "Kit: alternatives for your address"
+  },
+  {
+   "id": "C",
+   "name": "Kit's address first, a virtual office before the forum posts",
+   "learner": "The first invites on Dec 12 go only to the 2 people who signed up and to people you know, with Kit's free address. Before the forum posts bring in people you don't know (around Dec 14), you rent the virtual office from A and swap the address in Kit.",
+   "pros": [
+    "The first invites go out on Dec 12, whatever happens with the ID check",
+    "Ends up the same as A"
+   ],
+   "cons": [
+    "For those few days, invites to anyone living in Japan don't meet Japan's rule",
+    "Two changes instead of one, and the same monthly cost as A after that"
+   ],
+   "effort": "2 minutes now, then A's 30 minutes before about Dec 14.",
+   "link": "https://www.soumu.go.jp/main_content/000127185.pdf",
+   "linkText": "Japan's email rule: what every ad mail must show (pages 25–27)"
+  }
+ ]
+}
+</script>
+<script>
+{
+  const R = JSON.parse(document.getElementById('review').textContent);
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // mode "choose": pick one of at least 3 options. mode "confirm": a final check of finished
+  // pieces, each with Approve and Needs changes, plus an Approve all button.
+  const confirmMode = R.mode === 'confirm';
+  let pick = null, db = null, comments = null;
+  const decisions = {};
+
+  $('title').textContent = R.title;
+  $('question').textContent = R.question;
+  $('meta').textContent = 'From the ' + R.from + ' · ' + R.options.length + (confirmMode ? (R.options.length === 1 ? ' piece to check' : ' pieces to check') : ' options');
+  if (confirmMode) { $('all').hidden = false; if (R.options.length === 1) $('all').textContent = 'Approve'; }
+  $('rec').innerHTML = '<strong>Recommended:</strong> ' + esc(R.recommendation);
+  document.title = R.title;
+
+  // A file ending in .mp4 plays as a video; it uses <name>-cover.png as its poster if that file exists.
+  const media = (src, cap) => /\.mp4$/i.test(src)
+    ? '<video src="' + esc(src) + '" poster="' + esc(src.replace(/\.mp4$/i, '-cover.png')) + '" controls playsinline preload="metadata" aria-label="' + esc(cap) + '"></video>'
+    : '<img src="' + esc(src) + '" alt="' + esc(cap) + '" loading="lazy">';
+  const pic = (src, cap) => src ? '<figure>' + media(src, cap) + '<figcaption>' + esc(cap) + '</figcaption></figure>' : '';
+  $('opts').innerHTML = R.options.map(o =>
+    '<article class="opt" id="opt-' + esc(o.id) + '" aria-current="false">' +
+      '<h2>' + esc(o.name) + (o.recommended ? ' <span class="tag">Recommended</span>' : '') + '</h2>' +
+      '<div class="pics">' + pic(o.light, 'Light') + pic(o.dark, 'Dark') + '</div>' +
+      '<p>' + esc(o.learner) + '</p>' + (o.link ? '<p><a href="' + esc(o.link) + '" style="color:var(--pick);font-weight:700">' + esc(o.linkText || 'Read it in full') + '</a></p>' : '') +
+      '<dl><dt>Pros</dt><dd>' + (o.pros || []).map(esc).join('<br>') + '</dd>' +
+      '<dt>Cons</dt><dd>' + (o.cons || []).map(esc).join('<br>') + '</dd>' +
+      '<dt>Effort</dt><dd>' + esc(o.effort) + '</dd></dl>' +
+      '<label class="nl" for="note-' + esc(o.id) + '">Your notes on ' + esc(o.id) + '</label>' +
+      '<textarea class="note" id="note-' + esc(o.id) + '" data-note="' + esc(o.id) + '" rows="3"></textarea>' +
+      (confirmMode
+        ? '<div class="row"><button type="button" data-decide="approve" data-id="' + esc(o.id) + '" aria-pressed="false">Approve</button><button type="button" data-decide="change" data-id="' + esc(o.id) + '" aria-pressed="false">Needs changes</button></div>'
+        : '<div class="row"><button type="button" data-pick="' + esc(o.id) + '" aria-pressed="false">Choose ' + esc(o.id) + '</button></div>') +
+    '</article>').join('');
+
+  const summary = () => {
+    const ids = R.options.map(o => o.id), done = ids.filter(i => decisions[i]);
+    if (!done.length) return 'Nothing approved yet';
+    if (done.length === ids.length && done.every(i => decisions[i] === 'approve')) return ids.length === 1 ? 'Approved' : 'All approved';
+    return ids.map(i => i + ': ' + (decisions[i] === 'approve' ? 'approved' : decisions[i] === 'change' ? 'needs changes' : 'not decided')).join(', ');
+  };
+  const show = () => {
+    if (confirmMode) {
+      for (const b of document.querySelectorAll('[data-decide]')) {
+        const on = decisions[b.dataset.id] === b.dataset.decide;
+        b.setAttribute('aria-pressed', on);
+        b.textContent = b.dataset.decide === 'approve' ? (on ? 'Approved' : 'Approve') : 'Needs changes';
+        if (b.dataset.decide === 'approve') document.getElementById('opt-' + b.dataset.id).setAttribute('aria-current', on);
+      }
+      $('status').textContent = summary() + (Object.keys(decisions).length ? ', not saved yet' : '');
+      return;
+    }
+    for (const b of document.querySelectorAll('[data-pick]')) {
+      const on = b.dataset.pick === pick;
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? 'Chosen' : 'Choose ' + b.dataset.pick;
+      document.getElementById('opt-' + b.dataset.pick).setAttribute('aria-current', on);
+    }
+    $('status').textContent = pick ? 'Picked ' + pick + ', not saved yet' : 'No option picked yet';
+  };
+
+  document.addEventListener('click', async e => {
+    const p = e.target.closest('[data-pick]');
+    if (p) { pick = pick === p.dataset.pick ? null : p.dataset.pick; show(); return; }
+    const d = e.target.closest('[data-decide]');
+    if (d) { decisions[d.dataset.id] = decisions[d.dataset.id] === d.dataset.decide ? undefined : d.dataset.decide; if (!decisions[d.dataset.id]) delete decisions[d.dataset.id]; show(); return; }
+  });
+
+  $('all').addEventListener('click', () => { for (const o of R.options) decisions[o.id] = 'approve'; show(); $('save').click(); });
+
+  $('save').addEventListener('click', async () => {
+    if (confirmMode) {
+      const ids = R.options.map(o => o.id);
+      pick = ids.every(i => decisions[i] === 'approve') ? 'approve-all' : null;
+    }
+    const optionNotes = {};
+    for (const t of document.querySelectorAll('[data-note]')) if (t.value.trim()) optionNotes[t.dataset.note] = t.value.trim();
+    if (!pick && !Object.keys(decisions).length && !$('notes').value.trim() && !Object.keys(optionNotes).length) { $('status').textContent = confirmMode ? 'Approve, mark a change or write a note first' : 'Pick an option or write a note first'; return; }
+    if (!db) { $('status').textContent = 'Saving isn\'t available in this view. Open the page on claude.ai.'; return; }
+    const btn = $('save'); btn.disabled = true; $('status').textContent = 'Saving…';
+    try {
+      const notes = $('notes').value.trim();
+      await db.doc('review/answer').set({ review: R.id, mode: confirmMode ? 'confirm' : 'choose', choice: pick, decisions: { ...decisions }, optionNotes, notes, savedAt: new Date().toString() });
+      let sent = false;
+      try {
+        if (comments && comments.sendToClaude && (await comments.canSendToClaude()) === 'available') {
+          const anchor = await comments.anchorFor(pick && !confirmMode ? document.getElementById('opt-' + pick) : $('notes'));
+          const lines = Object.entries(optionNotes).map(([k, v]) => k + ': ' + v).join(' | ');
+          const head = confirmMode ? summary() + '.' : (pick ? 'Pick: ' + pick + '.' : 'No pick.');
+          const r = await comments.sendToClaude({ anchor, text: 'Review "' + R.title + '" saved. ' + head + (lines ? ' Notes: ' + lines + '.' : '') + (notes ? ' Overall: ' + notes : '') });
+          sent = true;
+          try { await comments.resolve(r.threadId, true); } catch {}
+        }
+      } catch {}
+      $('status').textContent = 'Saved' + (confirmMode ? ': ' + summary().toLowerCase() : pick ? ': option ' + pick : '') + (sent ? ' and sent to the team.' : '. Tell the team "saved" and they\'ll read it.');
+    } catch { $('status').textContent = 'Not saved. Try again.'; }
+    btn.disabled = false;
+  });
+
+  const use = n => (window.claude && window.claude.use) ? window.claude.use(n) : Promise.resolve(null);
+  use('comments').then(c => { comments = c; }).catch(() => {});
+  use('db').then(async d => {
+    db = d; if (!db) return;
+    try {
+      const s = await db.doc('review/answer').get();
+      if (s.exists) { const a = s.data(); if (a.review === R.id) { pick = a.choice || null; Object.assign(decisions, a.decisions || {}); $('notes').value = a.notes || ''; for (const [k, v] of Object.entries(a.optionNotes || {})) { const t = document.getElementById('note-' + k); if (t) t.value = v; } show(); $('status').textContent = 'Saved earlier: ' + (confirmMode ? summary().toLowerCase() : pick ? 'option ' + pick : 'notes only'); } }
+    } catch {}
+  }).catch(() => {});
+  show();
+}
+</script>
+</body>
+</html>
