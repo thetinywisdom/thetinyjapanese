@@ -288,3 +288,9 @@ Cloudflare was skipped (already "ties found (small)" in the audit). Searches use
 - AWS, SES pricing: https://aws.amazon.com/ses/pricing/
 - Amazon, AWS Israel region: https://press.aboutamazon.com/2023/8/aws-launches-infrastructure-region-in-israel
 - Globes, Amazon acquires Annapurna Labs: https://en.globes.co.il/en/article-amazon-acquires-annapurna-labs-for-350m-1001003315
+
+## Addendum 2026-12-09: sign-in codes (automated mail)
+
+- Fastmail Terms of Service (in effect 2026-07-02), §3: "The Services are not designed for sending automated or transactional emails. It is a violation of these Terms to use the Services to send programmatically generated emails to addresses that are outside your Customer Account." §4 also lists "outbound transactional email" as not permitted. https://www.fastmail.com/policies/terms-of-service/
+- Migadu Acceptable Use (updated 2020-08-20): "We do not allow bulk mailing, newsletters, automation of any kind, chain emails or transactional emails." https://www.migadu.com/use/
+- So app sign-in codes need a separate sender whichever mailbox is chosen: Cloudflare Email Sending (Workers Paid, beta, kept tool) or an HTTP-API sender with no ties found (Postmark, SMTP2GO, Brevo; see Part 3/4 above).

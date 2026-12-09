@@ -80,7 +80,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
  "question": "Mail to support@getkomichi.com already reaches you. How should your replies go out, so buyers never see your private address?",
  "from": "Business Analyst & Strategist",
  "mode": "choose",
- "recommendation": "A, Fastmail. support@getkomichi.com becomes its own inbox, with apps for your Mac and phone and a Sent folder that keeps every reply. $60 a year, about an hour to set up, with a 30-day free trial. B is the same idea for $19 a year, read in Apple Mail. Replying from Gmail as support@ won't work after January 2027, when Google ends \"Send as\" for outside addresses. Until you pick, mail keeps reaching your private inbox, and you can't reply without showing that address. One of these is needed before paid plans open: Creem may refund a buyer who gets no reply within 3 working days. Proton, Zoho and iCloud were left out: ties to Israel were found (sources in the research notes). Research read 9 December 2026.",
+ "recommendation": "A, Fastmail. support@getkomichi.com becomes its own inbox, with apps for your Mac and phone and a Sent folder that keeps every reply. $60 a year, about an hour to set up, with a 30-day free trial. B is the same idea for $19 a year, read in Apple Mail. Replying from Gmail as support@ won't work after January 2027, when Google ends \"Send as\" for outside addresses. Sign-in codes for the new accounts need their own sender in every option: Fastmail and Migadu don't allow automated mail. If the Web Engineer sends them through Cloudflare, C costs nothing extra, but it still keeps no record of your replies, which is why A stays my pick. Until you pick, mail keeps reaching your private inbox, and you can't reply without showing that address. One of these is needed before paid plans open: Creem may refund a buyer who gets no reply within 3 working days. Proton, Zoho and iCloud were left out: ties to Israel were found (sources in the research notes). Research read 9 December 2026.",
  "options": [
   {
    "id": "A",
@@ -94,7 +94,8 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    ],
    "cons": [
     "$60 a year ($5 a month)",
-    "Help is in English only, and the app is only partly in Japanese"
+    "Help is in English only, and the app is only partly in Japanese",
+    "Can't send the sign-in codes: Fastmail forbids automated mail, so those need a separate sender"
    ],
    "effort": "About an hour: you sign up and add the domain, then the Web Engineer changes the mail records (about 15 minutes)."
   },
@@ -108,7 +109,8 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    ],
    "cons": [
     "You set the account up on each device yourself (about 10 minutes each, with Migadu's guide)",
-    "Up to 20 replies a day: plenty now, but it could pinch after a launch"
+    "Up to 20 replies a day: plenty now, but it could pinch after a launch",
+    "Can't send the sign-in codes either: Migadu forbids automated mail"
    ],
    "effort": "About an hour, as in A, plus device setup."
   },
@@ -118,10 +120,11 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "learner": "Mail keeps arriving in your private inbox through today's forwarding. To reply, you add support@getkomichi.com to Apple Mail and send through Cloudflare. No new company: we already use Cloudflare.",
    "pros": [
     "No new company to check or trust",
-    "Mail keeps arriving where it does today"
+    "Mail keeps arriving where it does today",
+    "May cost nothing extra: the same plan can send the sign-in codes"
    ],
    "cons": [
-    "$5 a month for Cloudflare's paid Workers plan, the same as A, and sending is still in beta",
+    "$5 a month for Cloudflare's paid Workers plan, or nothing extra if sign-in codes already use it. Sending is still in beta",
     "Won't work from Gmail after January 2027, and setting it up in Apple Mail on a phone isn't documented",
     "Cloudflare keeps no copy of what you sent"
    ],
