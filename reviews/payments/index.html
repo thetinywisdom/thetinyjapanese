@@ -72,64 +72,68 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
 <!-- EDIT ONLY THIS: the review's content. Pictures are files published next to this page. -->
 <script type="application/json" id="review">
 {
- "id": "payment-provider-2026-12-09-r2",
+ "id": "payment-provider-2026-12-09-r3",
  "title": "Who takes the payments?",
- "question": "Ties check in progress: please wait to pick until each provider shows its result. Paddle, Waffo Pancake or Polar: which payment provider should Komichi use? Stripe is removed, as you asked. In every option the app unlocks with a signed key it checks on the device and keeps in the backup file, with no account and no tracking in the app. Each card lists the same points in the same order, so you can read them across.",
+ "question": "Creem, Waffo Pancake or FastSpring: which payment provider should Komichi use? All three passed the ties check: no ties found for the company itself. Paddle is out (one of its investors, 83North, is an Israeli-UK fund), and so is Polar (its cards run through Stripe, which you removed, and its keys only check online). In every option the app unlocks with our own signed key, checked on the device, with no account. Each card lists the same points in the same order.",
  "from": "Business Analyst & Strategist",
  "mode": "choose",
- "recommendation": "Still Option A, Paddle. The deciding point is tax: Waffo Pancake's own docs say tax collection is not switched on yet (tax is 0% on every order today), so the main reason to use a merchant of record isn't delivered yet. Waffo's privacy policy also says it may share buyer data with advertising partners, which sits badly next to our no-tracking promise. Waffo is a good second choice. It names Japan as a payout country, takes individuals with no company, and costs about the same. If it turns on tax collection and you're happy with its privacy terms, it's worth looking at again. Fees, docs and privacy policies read 2026-12-09.",
+ "recommendation": "Option A, Creem. It's the only one of the three that collects sales tax today, takes individuals, lists Japan as a seller country, and costs the least: $1.80 on a $36 plan. Its privacy policy mentions no sharing with ad partners. Before signing up, ask Creem three things: does it collect Japan consumption tax for buyers in Japan, can payouts arrive in yen, and does its checkout page set any analytics or marketing cookies? One open point applies to all three: each labels only the company itself. The card processors underneath (Creem and Waffo don't name theirs; FastSpring uses PayPal, Block, Worldpay and others) aren't checked. Whether those count is a question in the tools audit, which comes next. Sources read 2026-12-09.",
  "options": [
   {
    "id": "A",
-   "name": "Paddle",
+   "name": "Creem",
    "recommended": true,
-   "learner": "Learners pay through Paddle's checkout in their own currency. Paddle is the seller on the receipt and handles tax.",
+   "learner": "Learners pay through Creem's checkout (Armitage Labs OÜ, Estonia, is the seller) and can cancel or update their card themselves.",
    "pros": [
-    "Tax: collects and pays VAT and sales tax today, as merchant of record in 200+ countries",
-    "Fee: 5% + 50¢. $2.30 on $36 (6.4%), $4.10 on $72 (5.7%)",
-    "Track record: mature and built for software sellers; subscriptions and local currencies included",
-    "Unlock: its webhook feeds our own signed key, which works offline"
+    "Ties check: no ties found. Estonian company; investors Inovo VC, Practica Capital, Antler (tech.eu, 17 Sep 2026)",
+    "Tax: collects and pays VAT, GST and sales tax today, as merchant of record",
+    "Japan payouts: Japan is on its seller list; individuals with no company can sign up",
+    "Fee: 3.9% + 40¢. $1.80 on $36 (5.0%), $3.21 on $72 (4.5%). Payouts twice a month cost 1% (minimum $7)",
+    "Unlock: signed webhooks (checkout.completed, subscription.paid) feed our own key. Discounts can last forever, across every renewal"
    ],
    "cons": [
-    "Japan payouts: not confirmed in Paddle's public docs. Ask Paddle before building, along with how it taxes sales to buyers in Japan",
-    "Privacy: checkout cookies not yet checked; the Web Engineer reviews them before launch",
-    "Setup: account review can take days"
+    "Japan tax: its docs don't say whether it collects consumption tax for buyers in Japan. Ask Creem",
+    "Payout currency: yen isn't confirmed; its payout page names only USD and EUR",
+    "Privacy: its own website uses analytics and a Google ad cookie, with consent. Not stated whether the checkout page does",
+    "Track record: young (seed round Sept 2026); money held 7–12 days for review"
    ],
-   "effort": "Web Engineer: 5–8 days, plus Paddle's account approval"
+   "effort": "Web Engineer: 4–6 days, plus Creem's 1–2 day review"
   },
   {
    "id": "B",
    "name": "Waffo Pancake",
-   "learner": "Learners pay through Waffo's checkout (cards, Apple Pay, Google Pay; Japanese among its checkout languages). The receipt names Waffo.com Limited, Hong Kong, as the seller.",
+   "learner": "Learners pay through Waffo's checkout (cards, Apple Pay, Google Pay). The receipt names Waffo.com Limited, Hong Kong, as the seller.",
    "pros": [
+    "Ties check: no ties found. Hong Kong company; investors Illuminate Financial, Gaorong Capital, HSBC, BAI Capital (Waffo, 4 Feb 2026). Founders aren't named on its own pages",
     "Japan payouts: docs list Japan bank transfers, paid in USD and converted to yen",
-    "Fee: 3.9% + 50¢, plus 1% on each payout (minimum $10 per payout). About $2.26 on $36 (6.3%) and $4.03 on $72 (5.6%), if payouts are batched",
-    "Setup: individuals can sell with no company; review takes 1–3 business days",
-    "Unlock: signed webhooks (order.completed, subscription.renewed) feed our own signed key, which works offline"
+    "Fee: 3.9% + 50¢, plus 1% on each payout (minimum $10). About $2.26 on $36 (6.3%)",
+    "Setup: individuals can sell with no company; review takes 1–3 business days"
    ],
    "cons": [
-    "Tax: its docs say tax collection is not enabled yet and tax is 0% on every order today, though its marketing says tax is handled",
-    "Privacy: its policy (18 Nov 2026) allows advertising cookies on its site and sharing buyer data with ad partners for targeted ads",
-    "Track record: new (2026), founders and funding not stated; payout countries and some terms disagree between its own pages",
-    "Cash flow: money held about 10 business days before you can withdraw; the $10 payout minimum hurts small payouts"
+    "Tax: its docs say tax collection is not enabled yet; tax is 0% on every order today",
+    "Privacy: its policy (18 Nov 2026) allows sharing buyer data with ad partners for targeted ads",
+    "Track record: new (2026); its own pages disagree on payouts, refunds and tax",
+    "Cash flow: money held about 10 business days"
    ],
    "effort": "Web Engineer: 5–8 days, plus Waffo's 1–3 day review"
   },
   {
    "id": "C",
-   "name": "Polar",
-   "learner": "Learners pay through Polar's checkout and get a license key from Polar.",
+   "name": "FastSpring",
+   "learner": "Learners pay through FastSpring's checkout (Bright Market LLC, US, is the seller) and manage their plan by email link.",
    "pros": [
-    "Tax: merchant of record, handles sales tax",
-    "Fee: about 4% + 40¢, though sources conflict (some list 5% + 50¢)",
-    "Unlock: license keys built in"
+    "Ties check: no ties found. US company, owned by Accel-KKR and LLR Partners (FastSpring, 5 May 2026)",
+    "Japan tax: the clearest of the three. Registered for Japan consumption tax since June 2020, and collects it",
+    "Track record: running since 2005, built for software sellers",
+    "Unlock: signed webhooks (order.completed, subscription.charge.completed) feed our own key"
    ],
    "cons": [
-    "Japan payouts: pays out through Stripe Connect; Japan support not confirmed",
-    "Unlock: its keys check online, which clashes with offline use; caching them makes it as much work as A for a weaker result",
-    "Track record: smaller company; its fees changed in 2026"
+    "Fee: not published. Review sites say 5.9% + 95¢ or 8.9%: about $3.07–3.20 on $36 (8.5–8.9%), plus 2.5–3.5% to convert currency",
+    "Japan payouts: yen isn't a payout currency, and it doesn't say whether an individual in Japan can sign up",
+    "Privacy: its policy covers checkout and names Google Analytics and targeted ads",
+    "Cash flow: 14-day settlement, and 45 days before the first payout"
    ],
-   "effort": "Web Engineer: 4–7 days to make it work offline"
+   "effort": "Web Engineer: 5–8 days, plus FastSpring's review (time not stated)"
   }
  ]
 }
