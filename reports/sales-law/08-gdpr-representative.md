@@ -184,7 +184,8 @@ Annual prices are the cheapest published tier, in the currency listed. Where onl
     - No marketing aimed at Europe.
     - No EU-language or euro or pound pricing.
     - No Terms or Privacy wording that addresses EU or UK users as a group.
-  - **Revisit** if an EU language or currency is added, or if sales from Europe become a real share.
+  - **Revisit** if an EU language or currency is added, if paid users in the EU or UK reach about 100, or if a regulator or a data-protection complaint arrives.
+  - **Risk accepted:** if a regulator finds Komichi does offer services to people in the EU or UK, having no representative falls in the €10m / 2% fine tier (£8.7m in the UK). No fine for this alone against a small business was found. The likely first step would be an order to appoint one.
 - **Contact details on the sales-law page:** nothing bought. Creem is named as the seller. The maker's name, address and phone are given on request, under Art. 11's proviso.
 
 Research, not legal advice.
