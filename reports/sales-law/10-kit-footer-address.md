@@ -24,6 +24,18 @@ This is research, not legal advice. Sources were read on 2026-12-10 (Japan time)
 - Japan's address can sit on a linked page, but Kit needs an address in the footer anyway. So one address that meets all three rules is simplest.
 - Does a virtual office meet Japan's "where the sender is located"? No MIC statement was found. The CAA accepts a virtual office for the stricter sales-law page, if the operator can reach you (Q18; see 04-virtual-office.md). It is likely fine; a PO box or mailbox is not.
 
+## The PM's three questions (2026-12-10)
+1. **Can a trade name like "Komichi" stand in for a personal name?** No. The guideline's note under the display example (p.27): 「当該送信者の氏名又は名称は、送信者の正式な氏名又は名称でなければならない。サービスを提供しているウェブサイト名、サービス名（例：○○運営事務局）や屋号、ブランド名称の表示では、送信者名を表示したことにはならない」 (the sender's name must be the official name; a website name, service name, 屋号 or brand name does not count). For a sole proprietor, that means the legal name. A company shows its own registered name.
+2. **What may sit on a linked page?** Only the **address** and the **contact** (phone, email or URL): 「送信責任者の住所、苦情等を受け付けるための電話番号等については、リンク先を含む任意の場所」. The **name** and the **opt-out address/URL** must be in the mail, somewhere easy to see. The line saying you can opt out goes right before or after the opt-out link (施行規則 Art. 7, guideline p.26).
+3. **One address for Kit and Japan?** Yes. A virtual office address in Japan is a real street address where mail reaches you, so it meets Kit and the US rule. It also very likely meets Japan's rule; a PO box or mailbox does not (see above). Alternatively, Kit's address could stay in the footer, with the Japanese address on a linked page. But that page would still need a real address, so it saves nothing.
+
+**So:** no option keeps the legal name out of the invites and still meets Japan's rule, except a company sending them.
+- A 株式会社 costs about ¥200,000 to set up: registration tax at least ¥150,000, plus articles certification of about ¥30,000–50,000 ((s) https://biz.moneyforward.com/establish/basic/79106/).
+- It costs about ¥70,000 a year in local tax even with no income (03-address-and-tax-display.md).
+- The register still lists the representative's name. For a 株式会社 only, the home address can be cut to the town (代表取締役等住所非表示措置, from 2024-10-01). A 合同会社's register shows the full home address: https://www.moj.go.jp/MINJI/minji06_00210.html (search text, 2026-12-10).
+
+**Resonance owner and investors:** 株式会社ゼニス, founded 2016-01-06, Tokyo (Hamamatsucho); its representative director is listed on the profile page, and its main bank is Mizuho (https://www.virtualoffice-resonance.jp/profile/, read 2026-12-10). No outside investors or funding rounds were found. The only partnership found is with 株式会社ビジクリ, a Japanese startup-support firm ((s) https://voix.jp/money/shikin/16278/). Label: **no ties found**. Its shareholders aren't public.
+
 ## Options
 | | Option | Kit | US | Japan | Cost | Ready |
 |---|---|---|---|---|---|---|

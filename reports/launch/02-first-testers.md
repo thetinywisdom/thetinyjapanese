@@ -4,7 +4,7 @@ This is research, not legal advice. Sources were read on 2026-12-09/10 (Japan ti
 
 ## Recommendation
 - **Ask people directly first, then post in two learner forums. Pay for nothing.** In order:
-  1. Personal notes to people you know who study Japanese.
+  1. Personal notes to people you know who study Japanese, and a pinned post on your X account (the team's main channel for testers).
   2. Ask the 2 people who signed up to pass it on.
   3. A thread in the WaniKani forum's Resources category.
   4. One comment in r/LearnJapanese's Wednesday self-promo thread.
@@ -26,6 +26,7 @@ Places are ranked by sign-ups per hour of your time. **Est.** = my estimate.
 | # | Place | What you do, and when | Your time | Sign-ups (est.) | Rules for makers | Ties |
 |---|---|---|---|---|---|---|
 | 1 | People you know who study, or once studied, Japanese | Dec 11–13: one short personal note each, from support@getkomichi.com once replying from it works (to-do on Need review), so your own address isn't shown. Ask each person to pass it on to one learner. | 60–90 min once, then about 10 min a day on replies | 3–8 in week 1 | None: personal messages | Email via Cloudflare: ties found (small), already in use, kept |
+| 1b | Your own X account (the team brief names it as the main channel for finding beta testers) | Dec 11: one post saying what Komichi is, that N5 is free with no account, and the sign-up link, pinned to your profile. Then one short post a week with something real: a fix from tester feedback, or a screen. Reply to everyone who asks. | 15 min a post, plus replies | Depends on how many of your followers learn Japanese; without that count, 1–5 a week is my guess | Your own account | X Corp: ties found; in use, kept until Dec 2027 (reports/ties-audit/02 and 11) |
 | 2 | The 2 people who signed up | In their invite (from Dec 12), add one line: "Know someone learning Japanese? Forward this." | 5 min | 0–1 | None | Kit: no ties found |
 | 3 | WaniKani forum, Japanese Language › Resources | About Dec 14, after the first invites go out: one thread saying what Komichi is, that N5 is free with no account, and that beta sign-ups get every level. Then reply to every comment, and don't bump your own thread. | 20 min to post, then about 15 min a day for 3 days | 2–8, mostly in the week of Dec 17–23 | Allowed: "If you made an app or resource, we would love to see it! Just make sure to only create one thread and not bump up your own post." | Tofugu LLC: no ties found |
 | 4 | r/LearnJapanese, the Wednesday "Material Recs and Self-Promo" thread | Wed Dec 16: one comment that says what Komichi does for learners. A standalone post comes only later, and only if the comment is well received. | 15 min, then replies | 0–5 | Creators must use the Wednesday thread first; standalone posts need mod review (wiki, 2024–25 mirrors). Check the live sidebar before posting. | Reddit: no direct ties found |
@@ -42,6 +43,7 @@ Dropped:
 
 ## Timeline (Japan time)
 - **Dec 11:**
+  - The pinned X post (row 1b).
   - Kit sends from getkomichi.com (to-do coming; it must be done before any invite).
   - Notes to people you know (row 1).
   - The message to @shigotojapan_ (row 6).
@@ -73,6 +75,7 @@ Every per-place number in the table is **Est.**: views × an assumed 3–8% who 
 | Place / tool | Label | Link, date |
 |---|---|---|
 | Kit | no ties found | sacra.com/research/convertkit (in reports/ties-audit, 2026-12-09) |
+| X (X Corp) | ties found; in use, kept until Dec 2027 | reports/ties-audit/02-social-media-alternatives.md (Reshuffle acqui-hire, Calcalist 2021-03-24); 11-decision.md |
 | Instagram (Meta) | ties found; in use, kept by your decision until Dec 2027 | ynetnews.com/business/article/r18tk2pk1g; reports/ties-audit/11-decision.md (2026-12-09) |
 | Cloudflare (support@ sending) | ties found (small); in use, kept | blog.cloudflare.com/tel-aviv; cloudflare.com/press-releases/2021/cloudflare-acquires-zaraz (reports/ties-audit/01) |
 | WaniKani forum (Tofugu, LLC) | no ties found: funded from its own blog income, founder Koichi; no investors found | https://tofugu.notion.site/Tofugu-s-Story-39199bcacf674570b7c8ac74309c28df ; https://connect.ajet.net/2021/02/05/an-interview-with-wanikani-and-tofugu-founder-koichi/ (read 2026-12-10) |
