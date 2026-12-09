@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komichi pricing review</title>
+<meta name="claude:search" content="A Komichi review page. It shows a few design or content options side by side, each with pictures in light and dark, pros and cons. The reviewer picks one, leaves feedback or comments, and saves the choice for the team.">
+<!--
+  Komichi App Team review template. Every review Brian sees uses this page.
+  How to use it: copy this file, edit only the JSON in <script id="review">,
+  put the option pictures next to it (light and dark), publish with
+  publish_files, then declare capabilities (see docs/komichi-app-team/README.md).
+  Read Brian's answer with db_get(slug, "review/answer") and his comments
+  with read_comments(slug).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm and plain, like the app. IDEA a review sheet: options side by side, one pick.
+   PICTURE the options' own screenshots. COLOUR neutral ink, Ai indigo only for the pick.
+   TYPE Zen Maru Gothic. LAYOUT title, question, option cards in a grid, then feedback and save. */
+:root{color-scheme:light;--bg:#f7f7f5;--card:#fff;--ink:#1b1c20;--muted:#5d6068;--line:#e3e3df;--soft:#efefec;--pick:#415cb2}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141518;--card:#1d1f23;--ink:#f1f1ee;--muted:#a6a8ae;--line:#2e3036;--soft:#262830;--pick:#85a6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/24px "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:32px max(4vw,16px) 120px}
+h1{font-size:32px;line-height:40px;margin:0 0 8px;text-wrap:balance}
+.q{font-size:20px;line-height:28px;margin:0 0 4px}
+.meta{color:var(--muted);margin:0 0 24px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px 20px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.opt[aria-current=true]{border-color:var(--pick)}
+.opt h2{font-size:20px;line-height:28px;margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;line-height:16px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pics figure{margin:0}.pics img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:var(--soft)}
+.pics figcaption{font-size:12px;line-height:16px;color:var(--muted);margin-top:4px}
+.opt p{margin:0}.opt ul{margin:0;padding-left:20px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dt{color:var(--muted)}dd{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+button{font-family:inherit;font-weight:700;font-size:16px;line-height:24px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.main{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--pick);color:#fff}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.fb{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:24px;display:grid;gap:12px}
+textarea{width:100%;min-height:120px;font-family:inherit;font-size:16px;line-height:24px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(4vw,16px)}
+.bar .in{max-width:1240px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#status{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color 160ms ease}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="q" id="question"></p>
+  <p class="meta" id="meta"></p>
+  <div class="rec" id="rec"></div>
+  <div class="grid" id="opts"></div>
+  <section class="fb" aria-labelledby="fbh">
+    <h2 id="fbh" style="margin:0;font-size:20px;line-height:28px">Feedback</h2>
+    <label for="notes" style="color:var(--muted)">What should change? This is saved with your pick.</label>
+    <textarea id="notes"></textarea>
+    <div class="row"><button type="button" id="commentAll">Comment on the page</button></div>
+  </section>
+</main>
+<div class="bar"><div class="in"><span id="status" aria-live="polite">No option picked yet</span><button type="button" class="main" id="save">Save and send</button></div></div>
+
+<!-- EDIT ONLY THIS: the review's content. Pictures are files published next to this page. -->
+<script type="application/json" id="review">
+{
+  "id": "pricing-shape-2026-12-09",
+  "title": "How should Komichi charge after N5?",
+  "question": "Pick the plans and price range for learners past N5. Prices stay open until you choose; beta testers get a discount on any of these.",
+  "from": "Business Analyst & Strategist",
+  "recommendation": "Option A, annual plus lifetime at about $40 and $120: just under Bunpro, the cheapest serious anchor, with no monthly plan losing 12–20% to card fees. Revenue figures are year-one estimates (20k interested visitors, about 3% paying).",
+  "options": [
+    {
+      "id": "A",
+      "name": "Annual + lifetime",
+      "recommended": true,
+      "learner": "Free up to N5. Then about $40 a year (range $36–49) or about $120 once (range $99–149) for every level, N4 to N1, and every update.",
+      "pros": [
+        "Matches how this niche pays: Bunpro $50/yr, $150 lifetime; WaniKani $89/yr, $299 lifetime (read 2026-12-09)",
+        "Education buyers pick annual 59–66% of the time (RevenueCat 2026)",
+        "Fees stay small at these prices",
+        "Lifetime suits people who dislike subscriptions"
+      ],
+      "cons": [
+        "No cheap way to try a month after N5",
+        "Lifetime promises ongoing data updates (EDRDG requires them)"
+      ],
+      "effort": "3–6 days to build checkout, offline license and pricing page. Year one est. $6k / $38k / $190k"
+    },
+    {
+      "id": "B",
+      "name": "Monthly + annual + lifetime",
+      "learner": "Free up to N5. Then about $5 a month, $45 a year or $129 once.",
+      "pros": [
+        "Lowest step in after N5",
+        "Familiar from most apps"
+      ],
+      "cons": [
+        "About 12–20% of a $5 payment goes to fees",
+        "Monthly renewals mean more tokens to refresh and more support",
+        "More choices on one screen (less, but complete)"
+      ],
+      "effort": "4–7 days. Year one est. $5k / $33k / $170k"
+    },
+    {
+      "id": "C",
+      "name": "Pay once per level",
+      "learner": "Free up to N5. Then buy each level once: about $29 for N4, N3, N2 or N1, or about $89 for all four.",
+      "pros": [
+        "Clear, bounded promise: you own the level you bought",
+        "Fits no-account, offline use well",
+        "No renewals and no subscription worry"
+      ],
+      "cons": [
+        "Most people only reach N4 in year one, so less revenue early",
+        "Four products to explain and support",
+        "N2 and N1 grammar are partial, so those packs need honest notes"
+      ],
+      "effort": "5–8 days (a license per level). Year one est. $4k / $24k / $120k"
+    },
+    {
+      "id": "D",
+      "name": "Lifetime only",
+      "learner": "Free up to N5. Then about $99 once for everything.",
+      "pros": [
+        "The simplest offer: one price, one button",
+        "Nothing to renew, nothing to cancel"
+      ],
+      "cons": [
+        "No recurring income to pay for data updates and support",
+        "A high single price stops people who would pay $40 a year"
+      ],
+      "effort": "2–4 days. Year one est. $5k / $30k / $150k, then falling"
+    }
+  ]
+}
+</script>
+<script>
+{
+  const R = JSON.parse(document.getElementById('review').textContent);
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let pick = null, db = null, comments = null;
+
+  $('title').textContent = R.title;
+  $('question').textContent = R.question;
+  $('meta').textContent = 'From the ' + R.from + ' · ' + R.options.length + ' options';
+  $('rec').innerHTML = '<strong>Recommended:</strong> ' + esc(R.recommendation);
+  document.title = R.title;
+
+  const pic = (src, cap) => src ? '<figure><img src="' + esc(src) + '" alt="' + esc(cap) + '" loading="lazy"><figcaption>' + esc(cap) + '</figcaption></figure>' : '';
+  $('opts').innerHTML = R.options.map(o =>
+    '<article class="opt" id="opt-' + esc(o.id) + '" aria-current="false">' +
+      '<h2>' + esc(o.name) + (o.recommended ? ' <span class="tag">Recommended</span>' : '') + '</h2>' +
+      '<div class="pics">' + pic(o.light, 'Light') + pic(o.dark, 'Dark') + '</div>' +
+      '<p>' + esc(o.learner) + '</p>' +
+      '<dl><dt>Pros</dt><dd>' + (o.pros || []).map(esc).join('<br>') + '</dd>' +
+      '<dt>Cons</dt><dd>' + (o.cons || []).map(esc).join('<br>') + '</dd>' +
+      '<dt>Effort</dt><dd>' + esc(o.effort) + '</dd></dl>' +
+      '<div class="row"><button type="button" data-pick="' + esc(o.id) + '" aria-pressed="false">Choose ' + esc(o.id) + '</button>' +
+      '<button type="button" data-comment="' + esc(o.id) + '">Comment</button></div>' +
+    '</article>').join('');
+
+  const show = () => {
+    for (const b of document.querySelectorAll('[data-pick]')) {
+      const on = b.dataset.pick === pick;
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? 'Chosen' : 'Choose ' + b.dataset.pick;
+      document.getElementById('opt-' + b.dataset.pick).setAttribute('aria-current', on);
+    }
+    $('status').textContent = pick ? 'Picked ' + pick + ', not saved yet' : 'No option picked yet';
+  };
+
+  document.addEventListener('click', async e => {
+    const p = e.target.closest('[data-pick]');
+    if (p) { pick = pick === p.dataset.pick ? null : p.dataset.pick; show(); return; }
+    const c = e.target.closest('[data-comment]');
+    if (c || e.target.id === 'commentAll') {
+      const el = c ? document.getElementById('opt-' + c.dataset.comment) : $('notes');
+      if (!comments) { $('status').textContent = 'Use Comment at the top of the page to comment here.'; return; }
+      try { await comments.openComposer({ element: el }); } catch { $('status').textContent = 'Use Comment at the top of the page to comment here.'; }
+    }
+  });
+
+  $('save').addEventListener('click', async () => {
+    if (!pick && !$('notes').value.trim()) { $('status').textContent = 'Pick an option or write feedback first'; return; }
+    if (!db) { $('status').textContent = 'Saving isn\'t available in this view. Open the page on claude.ai.'; return; }
+    const btn = $('save'); btn.disabled = true; $('status').textContent = 'Saving…';
+    try {
+      const notes = $('notes').value.trim();
+      await db.doc('review/answer').set({ review: R.id, choice: pick, notes, savedAt: new Date().toString() });
+      let sent = false;
+      try {
+        if (comments && comments.sendToClaude && (await comments.canSendToClaude()) === 'available') {
+          const anchor = await comments.anchorFor(pick ? document.getElementById('opt-' + pick) : $('notes'));
+          await comments.sendToClaude({ anchor, text: 'Review "' + R.title + '": ' + (pick ? 'I pick option ' + pick + '.' : 'No pick yet.') + (notes ? ' Feedback: ' + notes : '') });
+          sent = true;
+        }
+      } catch {}
+      $('status').textContent = 'Saved' + (pick ? ': option ' + pick : '') + (sent ? ' and sent to the team.' : '. Tell the team "saved" and they\'ll read it.');
+    } catch { $('status').textContent = 'Not saved. Try again.'; }
+    btn.disabled = false;
+  });
+
+  const use = n => (window.claude && window.claude.use) ? window.claude.use(n) : Promise.resolve(null);
+  use('comments').then(c => { comments = c; }).catch(() => {});
+  use('db').then(async d => {
+    db = d; if (!db) return;
+    try {
+      const s = await db.doc('review/answer').get();
+      if (s.exists) { const a = s.data(); if (a.review === R.id) { pick = a.choice || null; $('notes').value = a.notes || ''; show(); $('status').textContent = 'Saved earlier' + (pick ? ': option ' + pick : ''); } }
+    } catch {}
+  }).catch(() => {});
+  show();
+}
+</script>
+</body>
+</html>
