@@ -10,4 +10,5 @@
 - Tally (Ghent, bootstrapped): no ties found; free, file uploads, EU data (tally.so/about, tally.so/pricing). Best fit for "Report a problem".
 - Formspree: no ties found (thin). CryptPad: no ties found, no file upload.
 - Proton Mail, Fastmail, Tuta: no ties found.
+  - Correction 2026-12-09 (sales-law/05-support-mailbox.md): Proton is now **ties found (small)**: Proton VPN servers in Israel since 2019-01-08 (protonvpn.com/blog/israel-vpn-servers); used Radware (Israeli) for DDoS mitigation in 2015 (Radware case study), current use not found. Owner is the Proton Foundation, no VC investors (proton.me/about). Fastmail and Tuta stay no ties found.
 - Kit forms: poor fit for bug reports (email-signup oriented).
