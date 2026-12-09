@@ -61,6 +61,7 @@ small{color:var(--muted)}
 <ul>
 <li><strong>Komichi yearly</strong>: price $60.00, currency USD, billing type recurring, billing period every year.</li>
 <li><strong>Komichi lifetime</strong>: price $120.00, currency USD, billing type one-time.</li>
+<li>For both: after checkout, send buyers to <code>https://getkomichi.com/thanks</code> (the page that hands them their key).</li>
 <li>For both: tax mode <strong>exclusive</strong> (tax is added on top for the buyer, as other software does) and tax category <strong>SaaS</strong>. The category can't be changed later.</li>
 </ul>
 <p><small>Product names and descriptions shown to buyers come from the Writer. Use these working names for now; the Writer will send the final ones.</small></p></li>
@@ -79,8 +80,9 @@ small{color:var(--muted)}
 <li><h2>Make the keys (test first)</h2>
 <ul>
 <li>Developers (creem.io/dashboard/developers): the <strong>API key</strong>. Test keys start with <code>creem_test_</code>.</li>
-<li>Developers → Webhook: add the address the Web Engineer gives you, then find the <strong>webhook secret</strong> on the same page.</li>
+<li>Developers → Webhook: add the address <code>https://getkomichi.com/api/creem</code> with these events: <code>checkout.completed</code>, <code>subscription.paid</code>, <code>subscription.scheduled_cancel</code>, <code>subscription.canceled</code>, <code>subscription.expired</code>, <code>refund.created</code>, <code>dispute.created</code>. The <strong>webhook secret</strong> is on the same page.</li>
 <li>Don't copy either anywhere. Tell the Web Engineer they exist, and they'll send the secure form.</li>
+<li>Safe to tell the Web Engineer in chat: the two product IDs, the discount code name, and whether you're in test or live mode.</li>
 </ul></li>
 
 <li><h2>Start the review and set up payouts</h2>
