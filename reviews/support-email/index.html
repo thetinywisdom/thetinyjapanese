@@ -77,16 +77,16 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
 {
  "id": "support-email-2026-12-10",
  "title": "How you reply as support@getkomichi.com",
- "question": "Mail to support@getkomichi.com already reaches you. How should your replies go out, so buyers never see your private address?",
+ "question": "Once the 15-minute receiving to-do is done, mail to support@getkomichi.com reaches your private inbox. How should your replies go out, so buyers never see that address?",
  "from": "Business Analyst & Strategist",
  "mode": "choose",
- "recommendation": "A, Fastmail. support@getkomichi.com becomes its own inbox, with apps for your Mac and phone and a Sent folder that keeps every reply. $60 a year, about an hour to set up, with a 30-day free trial. B is the same idea for $19 a year, read in Apple Mail. Replying from Gmail as support@ won't work after January 2027, when Google ends \"Send as\" for outside addresses. Sign-in codes for the new accounts need their own sender in every option: Fastmail and Migadu don't allow automated mail. If the Web Engineer sends them through Cloudflare, C costs nothing extra, but it still keeps no record of your replies, which is why A stays my pick. Until you pick, mail keeps reaching your private inbox, and you can't reply without showing that address. One of these is needed before paid plans open: Creem may refund a buyer who gets no reply within 3 working days. Proton, Zoho and iCloud were left out: ties to Israel were found (sources in the research notes). Research read 9 December 2026.",
+ "recommendation": "A, Fastmail. support@getkomichi.com becomes its own inbox, with apps for your Mac and phone and a Sent folder that keeps every reply. $60 a year, about an hour to set up, with a 30-day free trial. B is the same idea for $19 a year, read in Apple Mail. Replying from Gmail as support@ won't work after January 2027, when Google ends \"Send as\" for outside addresses. If the new accounts sign in with emailed codes, those codes need their own sender in every option: Fastmail and Migadu don't allow automated mail. Cloudflare could send them, so C would cost nothing extra. But C keeps no record of your replies, so A stays my pick. Until you pick, you can't reply without showing your private address. One of these is needed before paid plans open: Creem may refund a buyer who gets no reply within 3 working days. Proton, Zoho and iCloud were left out: ties to Israel were found (sources in the research notes). Research read 9 December 2026.",
  "options": [
   {
    "id": "A",
    "name": "Fastmail: a support inbox with its own apps",
    "recommended": true,
-   "learner": "Fastmail (Melbourne, Australia; no ties found) hosts support@getkomichi.com as its own inbox. You read and reply in Fastmail's apps on your Mac and phone, and every reply is kept in its Sent folder. Your private inbox is never involved. The Web Engineer points the domain's mail records at Fastmail, which replaces today's forwarding.",
+   "learner": "Fastmail (Melbourne, Australia; no ties found) hosts support@getkomichi.com as its own inbox. You read and reply in Fastmail's apps on your Mac and phone, and every reply is kept in its Sent folder. Your private inbox is never involved. The Web Engineer points the domain's mail records at Fastmail instead of forwarding to your private inbox.",
    "pros": [
     "Simplest day to day: one app, one inbox, nothing to set up on your devices",
     "A record of every reply, which helps if a buyer disputes a payment",
@@ -95,7 +95,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "cons": [
     "$60 a year ($5 a month)",
     "Help is in English only, and the app is only partly in Japanese",
-    "Can't send the sign-in codes: Fastmail forbids automated mail, so those need a separate sender"
+    "Can't send sign-in codes: Fastmail doesn't allow automated mail, so codes would need another sender"
    ],
    "effort": "About an hour: you sign up and add the domain, then the Web Engineer changes the mail records (about 15 minutes)."
   },
@@ -110,21 +110,21 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
    "cons": [
     "You set the account up on each device yourself (about 10 minutes each, with Migadu's guide)",
     "Up to 20 replies a day: plenty now, but it could pinch after a launch",
-    "Can't send the sign-in codes either: Migadu forbids automated mail"
+    "Can't send sign-in codes either: Migadu doesn't allow automated mail"
    ],
    "effort": "About an hour, as in A, plus device setup."
   },
   {
    "id": "C",
    "name": "Cloudflare: keep the forwarding, reply through Cloudflare",
-   "learner": "Mail keeps arriving in your private inbox through today's forwarding. To reply, you add support@getkomichi.com to Apple Mail and send through Cloudflare. No new company: we already use Cloudflare.",
+   "learner": "Mail reaches your private inbox through Cloudflare's forwarding (the receiving to-do). To reply, you add support@getkomichi.com to Apple Mail and send through Cloudflare. No new company: we already use Cloudflare.",
    "pros": [
     "No new company to check or trust",
-    "Mail keeps arriving where it does today",
-    "May cost nothing extra: the same plan can send the sign-in codes"
+    "Mail arrives where the receiving to-do sends it",
+    "May cost nothing extra, if the same plan sends sign-in codes"
    ],
    "cons": [
-    "$5 a month for Cloudflare's paid Workers plan, or nothing extra if sign-in codes already use it. Sending is still in beta",
+    "$5 a month for Cloudflare's paid Workers plan, unless sign-in codes already use it. Sending is still in beta",
     "Won't work from Gmail after January 2027, and setting it up in Apple Mail on a phone isn't documented",
     "Cloudflare keeps no copy of what you sent"
    ],
