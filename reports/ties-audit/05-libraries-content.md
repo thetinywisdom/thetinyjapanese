@@ -8,4 +8,4 @@
 - VoidZero (Vite, Vitest, oxlint): ties found via parent Cloudflare (acquired 2026-06-04, nasdaq.com/press-release/cloudflare-acquires-voidzero-build-future-ai-native-web-2026-06-04).
 - Lucide: no direct ties (sponsored by Vercel). Sonner, cva, clsx, tailwind-merge, WanaKana (Tofugu), vite-plugin-pwa, kuromoji.js (Atilika), @noble/ed25519, Allo, Inter, Zen Maru Gothic font, jsdom, Testing Library, tsx: no ties found.
 - Google Fonts as a service: ties found (Google). Komichi self-hosts the fonts, so no Google Fonts call in the product. Note: review pages built from the team template load Zen Maru Gothic from fonts.googleapis.com.
-- EDRDG, Tatoeba, KanjiVG: no ties found. Tanos JLPT lists: unclear (site not reachable from session; nothing found).
+- EDRDG, Tatoeba, KanjiVG: no ties found. Tanos JLPT lists: no ties found. Run by one person, Jonathan Waller (CC BY credit in github.com/Bluskyo/JLPT_Vocabulary; first-person site text, UK store links, tanos.co.uk/jlpt/extras). No organisation, funding or Israel link found.
