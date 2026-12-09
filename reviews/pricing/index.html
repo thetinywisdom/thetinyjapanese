@@ -72,73 +72,68 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
 <!-- EDIT ONLY THIS: the review's content. Pictures are files published next to this page. -->
 <script type="application/json" id="review">
 {
-  "id": "pricing-shape-2026-12-09",
-  "title": "How should Komichi charge after N5?",
-  "question": "Pick the plans and price range for learners past N5. Prices stay open until you choose; beta testers get a discount on any of these.",
+  "id": "beta-discount-2026-12-09",
+  "title": "How low should beta testers pay?",
+  "question": "Full price as you suggested: $39 a year and $99 lifetime (round 1: you picked annual + lifetime). Which beta price gives a low barrier in the first 3 months, honestly?",
   "from": "Business Analyst & Strategist",
-  "recommendation": "Option A, annual plus lifetime at about $40 and $120: just under Bunpro, the cheapest serious anchor, with no monthly plan losing 12–20% to card fees. Revenue figures are year-one estimates (20k interested visitors, about 3% paying).",
+  "recommendation": "Option B, 40% off kept for good ($23 a year, $59 lifetime): deeper than any yearly sale in this niche (Bunpro 20%, WaniKani about a third off lifetime), so beta testers never see a lower price later. Your $39 and $99 are good full prices: under Bunpro's $50 and $150 and Renshuu's lifetime. One promise to make: no later sale ever goes below the beta price. All money figures are estimates.",
   "options": [
     {
       "id": "A",
-      "name": "Annual + lifetime",
-      "recommended": true,
-      "learner": "Free up to N5. Then about $40 a year (range $36–49) or about $120 once (range $99–149) for every level, N4 to N1, and every update.",
+      "name": "30% off, kept for good",
+      "learner": "Beta testers pay $27 a year or $69 once, for as long as they keep the plan.",
       "pros": [
-        "Matches how this niche pays: Bunpro $50/yr, $150 lifetime; WaniKani $89/yr, $299 lifetime (read 2026-12-09)",
-        "Education buyers pick annual 59–66% of the time (RevenueCat 2026)",
-        "Fees stay small at these prices",
-        "Lifetime suits people who dislike subscriptions"
+        "Keeps more revenue per buyer",
+        "Still beats Bunpro's yearly sale (20% off)"
       ],
       "cons": [
-        "No cheap way to try a month after N5",
-        "Lifetime promises ongoing data updates (EDRDG requires them)"
+        "Close to a normal holiday sale (WaniKani takes about a third off lifetime), so it feels less like a thank-you",
+        "Higher barrier than you asked for"
       ],
-      "effort": "3–6 days to build checkout, offline license and pricing page. Year one est. $6k / $38k / $190k"
+      "effort": "Same build as any discount code. Est. beta revenue: about $1k–8k"
     },
     {
       "id": "B",
-      "name": "Monthly + annual + lifetime",
-      "learner": "Free up to N5. Then about $5 a month, $45 a year or $129 once.",
+      "name": "40% off, kept for good",
+      "recommended": true,
+      "learner": "Beta testers pay $23 a year or $59 once, for as long as they keep the plan.",
       "pros": [
-        "Lowest step in after N5",
-        "Familiar from most apps"
+        "Clearly lower than any sale we'd run later, which keeps trust",
+        "Low barrier: under $2 a month on the annual plan",
+        "Fees stay small (about 7% at $23 with Paddle)"
       ],
       "cons": [
-        "About 12–20% of a $5 payment goes to fees",
-        "Monthly renewals mean more tokens to refresh and more support",
-        "More choices on one screen (less, but complete)"
+        "About $10 less per beta buyer than A: est. $1k–3k less in total, since the beta group is small"
       ],
-      "effort": "4–7 days. Year one est. $5k / $33k / $170k"
+      "effort": "Same build. Est. beta revenue: about $1k–7k"
     },
     {
       "id": "C",
-      "name": "Pay once per level",
-      "learner": "Free up to N5. Then buy each level once: about $29 for N4, N3, N2 or N1, or about $89 for all four.",
+      "name": "50% off, kept for good",
+      "learner": "Beta testers pay $19 a year or $49 once, for as long as they keep the plan.",
       "pros": [
-        "Clear, bounded promise: you own the level you bought",
-        "Fits no-account, offline use well",
-        "No renewals and no subscription worry"
+        "The lowest barrier: half price",
+        "Easy to say and remember"
       ],
       "cons": [
-        "Most people only reach N4 in year one, so less revenue early",
-        "Four products to explain and support",
-        "N2 and N1 grammar are partial, so those packs need honest notes"
+        "A $49 lifetime is very cheap for N4 to N1 for good, and we owe data updates for years",
+        "Sets a low anchor that later buyers may compare against"
       ],
-      "effort": "5–8 days (a license per level). Year one est. $4k / $24k / $120k"
+      "effort": "Same build. Est. beta revenue: about $1k–6k"
     },
     {
       "id": "D",
-      "name": "Lifetime only",
-      "learner": "Free up to N5. Then about $99 once for everything.",
+      "name": "Launch price for everyone in the first 3 months",
+      "learner": "Anyone who buys in the first 3 months pays $29 a year or $79 once, kept for good. Beta testers still get their own, lower beta price.",
       "pros": [
-        "The simplest offer: one price, one button",
-        "Nothing to renew, nothing to cancel"
+        "Low barrier for every early buyer, not only beta testers",
+        "A real, fixed end date stated plainly"
       ],
       "cons": [
-        "No recurring income to pay for data updates and support",
-        "A high single price stops people who would pay $40 a year"
+        "Needs care so the end date never becomes a countdown or pressure (no timers, no reminders that it's ending)",
+        "Two discounts to explain"
       ],
-      "effort": "2–4 days. Year one est. $5k / $30k / $150k, then falling"
+      "effort": "A second code and a date check. Est. extra launch revenue: unknown until sign-ups show demand"
     }
   ]
 }
