@@ -172,3 +172,19 @@ Annual prices are the cheapest published tier, in the currency listed. Where onl
 - [S30] Pinsent Masons Out-Law (14 May 2021): https://www.pinsentmasons.com/en-gb/out-law/news/warning-for-uk-businesses-after-dutch-gdpr-fine
 - [S31] IAPP, Greek DPA fines Clearview AI (20 Oct 2022): https://iapp.org/news/a/greek-dpa-imposes-20m-euro-fine-on-clearview-ai-for-unlawful-processing-of-personal-data
 - [S32] EDPB news, Dutch SA fines Clearview (decision 16 May 2024): https://www.edpb.europa.eu/news/dutch-supervisory-authority-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for_en
+
+---
+
+## Decisions (10 Dec 2026, Japan time)
+
+- **Who the Privacy Policy names:** B was picked. The owner's legal name goes in the Privacy Policy only, never the address or phone. Those are still sent on request.
+- **Representative in Europe:** skipped. The owner's note: Komichi doesn't set out to sell in Europe, though people there can buy.
+  - **Basis:** GDPR Recital 23 (read 2026-12-09, https://gdpr-info.eu/recitals/no-23/). A website simply being reachable in the EU, or using English, isn't enough to show intent. What can show intent is "the use of a language or a currency generally used in one or more Member States … or the mentioning of customers or users who are in the Union".
+  - **To keep that position consistent:**
+    - No marketing aimed at Europe.
+    - No EU-language or euro or pound pricing.
+    - No Terms or Privacy wording that addresses EU or UK users as a group.
+  - **Revisit** if an EU language or currency is added, or if sales from Europe become a real share.
+- **Contact details on the sales-law page:** nothing bought. Creem is named as the seller. The maker's name, address and phone are given on request, under Art. 11's proviso.
+
+Research, not legal advice.
