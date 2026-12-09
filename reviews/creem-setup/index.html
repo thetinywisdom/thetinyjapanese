@@ -39,7 +39,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 <h1>Open the Creem account</h1>
 <p class="lede">About an hour of your time, then 1–2 working days while Creem reviews the account. Steps 3 to 6 can start today. Step 7 waits for the Writer's terms and privacy policy, and the support mailbox. Everything here comes from Creem's own docs, read 9 December 2026.</p>
 
-<p class="note warn"><strong>Partly on hold (10 Dec).</strong> You decided that buying needs an account, and paid plans sync across devices. Opening the test-mode account and steps 1–6 can go ahead, with two gaps in step 4: leave the "after checkout" page and the checkbox empty for now, since both still speak of a key. The refund notes in step 9 will change too. I'll update those parts and tell you.</p>
+<p class="note"><strong>Updated for accounts (10 Dec).</strong> You picked sign-in with a code by email, and buying needs that account. So there are no license keys: a learner signs in on Komichi first, then pays, and Creem's checkout opens with their email already filled in. Step 4's "after checkout" page and checkbox are filled in again, and the refund notes in step 9 are updated. Everything else is as before.</p>
 
 <p class="note warn"><strong>Keys stay secret.</strong> Never paste an API key or webhook secret into chat, a doc or the repo. The Web Engineer will give you a secure form to put them into the website's server as secrets.</p>
 
@@ -66,6 +66,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 <li>Turn on <strong>Test Mode</strong> at the bottom of the left sidebar.</li>
 <li>Test and live are separate: products, keys and webhooks made in test don't carry over, so you'll repeat steps 4 and 5 in live mode at the end.</li>
 <li>Test card: <code>4111 1111 1111 1111</code>, any future date, any CVC.</li>
+<li>Test purchases can use each product's own link in the Creem dashboard: they don't need Komichi's sign-in, which isn't built yet.</li>
 <li>Once the products exist, make one test purchase with a German address. On the payment step, look for a box about the 14-day right to cancel. Take a screenshot either way and send it to me. Buyers in the EU and UK have that right by law, and Creem's checkout may already ask them to give it up for instant delivery. I couldn't see that screen myself.</li>
 <li>Make a second test purchase with a Japanese address. Screenshot the payment step and note whether Creem adds Japanese tax on top of $60. If it does, the website has to show buyers in Japan the total with tax, or we switch both products to tax-inclusive.</li>
 </ul></li>
@@ -75,8 +76,9 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 <ul>
 <li><strong>Komichi Yearly</strong>: price $60.00, currency USD, billing type recurring, billing period every year. Description: <code>Every lesson past N5, up to N1. Renews each year until you cancel.</code></li>
 <li><strong>Komichi Lifetime</strong>: price $120.00, currency USD, billing type one-time. Description: <code>Every lesson past N5, up to N1. Paid once, with every update.</code></li>
-<li>For both: after checkout, send buyers to <code>https://getkomichi.com/thanks</code> (the page that hands them their key).</li>
-<li>For both: turn on <strong>Custom Fields</strong> and add one field. Type <strong>checkbox</strong>, required (leave "optional" off). Field name: <code>Refunds</code>. Checkbox text, copied exactly: <code>I understand payments aren't refunded once my key is sent, except as the [Terms](https://getkomichi.com/terms) say.</code> Then, on a new line in the same text: <code>ライセンスキーの送付後は、[特定商取引法に基づく表記](https://getkomichi.com/tokushoho/)に記載の場合を除き、返金されないことを理解しました。</code> (the brackets make "Terms" and 「特定商取引法に基づく表記」 links; the Japanese line is for buyers in Japan). Buyers have to tick it before they pay. That puts our no-refund rule on the last screen of checkout, which Japan's sales law asks for. Creem also sends us each buyer's tick, so we have a record they agreed.</li>
+<li>For both: after checkout, send buyers to <code>https://getkomichi.com/thanks</code> (the page that says their plan is on and takes them back to Komichi). The Web Engineer's checkout can set this address itself, so if it differs later, theirs wins.</li>
+<li>For both: leave <strong>License keys</strong> off. Komichi's account holds the plan, so Creem doesn't need to make keys.</li>
+<li>For both: turn on <strong>Custom Fields</strong> and add one field. Type <strong>checkbox</strong>, required (leave "optional" off). Field name: <code>Refunds</code>. Checkbox text, copied exactly: <code>I understand payments aren't refunded once my plan is active, except as the [Terms](https://getkomichi.com/terms) say.</code> Then, on a new line in the same text: <code>プランの有効化後は、[特定商取引法に基づく表記](https://getkomichi.com/tokushoho/)に記載の場合を除き、返金されないことを理解しました。</code> (the brackets make "Terms" and 「特定商取引法に基づく表記」 links; the Japanese line is for buyers in Japan). Buyers have to tick it before they pay. That puts our no-refund rule on the last screen of checkout, which Japan's sales law asks for. Creem also sends us each buyer's tick, so we have a record they agreed.</li>
 <li>For both: tax mode <strong>exclusive</strong> (tax is added on top for the buyer, as other software does) and tax category <strong>SaaS</strong>. The category can't be changed later.</li>
 </ul>
 <p><small>You approved these names and descriptions. Copy each description exactly as shown.</small></p></li>
@@ -123,7 +125,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 <li>Creem can still refund on its own: when the law requires it, for duplicate or mistaken charges, for suspected fraud or disputes, within 60 days to head off a chargeback, and when a buyer gets no reply within 3 working days. You repay those (merchant terms §11.3–11.4). So answer support email within 3 working days.</li>
 <li>Creem keeps its 3.9% + 40¢ fee when a payment is refunded. A chargeback costs $25, even one Creem settles early.</li>
 <li>A refund doesn't cancel a yearly plan by itself. The Web Engineer's server cancels it when Creem reports the refund.</li>
-<li>A refund ends the plan, and we never reissue or renew that order. A key already on a device keeps working offline: a yearly one until its year ends, a lifetime one for good. This is the shared-key limit you already accepted.</li>
+<li>A refund ends the plan on the learner's account, and we never renew that order. Their progress stays: it's kept like any account whose plan has ended.</li>
 </ul></li>
 
 <li><h2>Go live</h2>
