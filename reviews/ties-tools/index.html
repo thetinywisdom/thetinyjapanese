@@ -80,7 +80,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
  "question": "Your rule: avoid ties where a workable replacement exists; where none exists, keep the tool and keep looking. Here is every tool with ties found. Each card gives 3 options with their ties check and my pick. Approve takes my pick; Needs changes plus a note (for example \"use B\") changes it. Every replacement named here was checked: no ties found, unless it says otherwise. Kit, Creem, Remotion, FFmpeg, the dictionaries and the fonts have no ties found and stay.",
  "from": "Business Analyst & Strategist",
  "mode": "confirm",
- "recommendation": "Approve all takes my pick on every card. Build work in total: about 2–4 weeks for the Web Engineer, after the landing release and the Creem unlock. Order: email and registrar first (you, about 2 hours), then Bunny and sourcehut, building the Creem unlock on Bunny from the start, then the small swaps. Two big ones stay for now with a plan: Claude (a 2-week trial first) and React (revisit after launch). Estimates are mine, and the Web Engineer is confirming them. All sources, with dates, are in the audit notes (reports/ties-audit); researched 2026-12-09.",
+ "recommendation": "Approve all takes my pick on every card. Build work in total: about 18–30 days (3–6 weeks) for the Web Engineer, one move at a time, each shipped and checked, after the landing release and the Creem unlock. Order: email and registrar first (you, about 2 hours), then Bunny and sourcehut, building the Creem unlock on Bunny from the start, then the small swaps. Two big ones stay for now with a plan: Claude (a 2-week trial first) and React (revisit after launch). Effort figures are the Web Engineer's, checked against the code. All sources, with dates, are in the audit notes (reports/ties-audit); researched 2026-12-09.",
  "options": [
   {
    "id": "1",
@@ -92,11 +92,11 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
     "C. Keep GitHub for now"
    ],
    "cons": [
-    "A: an email-based way of working, unlike GitHub; the build steps need rewriting",
+    "A: an email-based way of working, unlike GitHub; the build steps need rewriting, and the app needs a new home (Bunny), with a redirect for installed apps at the old address",
     "B: we patch and back up our own servers",
     "Codeberg is out: it only hosts open-source projects and bans projects mostly written by AI tools (its terms of use)"
    ],
-   "effort": "A: about 2–3 days (Web Engineer, estimate)"
+   "effort": "A: about 3–5 days (Web Engineer's estimate). GitHub also hosts the app today, so the app moves to Bunny too"
   },
   {
    "id": "2",
@@ -112,7 +112,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
     "A: the payment unlock should be built for Bunny from the start, to avoid doing it twice",
     "Deno Deploy is out: it is joining Cloudflare and shutting down (deno.com, 2026-10-09)"
    ],
-   "effort": "A: about 3–5 days (estimate)"
+   "effort": "A: about 4–6 days (Web Engineer's estimate), including the .app redirect and a check that Bunny sets no cookies"
   },
   {
    "id": "3",
@@ -227,9 +227,9 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
     "C. Keep React Router (Shopify), oxlint (Cloudflare) and Workbox (Google) for now"
    ],
    "cons": [
-    "Our own offline code means we handle cache updates ourselves"
+    "Our own offline code means we handle the install file, the precache list and the 'update ready' prompt ourselves, and test offline carefully"
    ],
-   "effort": "A: about 3–5 days (estimate)"
+   "effort": "A: about 4–7 days (Web Engineer's estimate): routing 1–2, code checks under 1, offline code 2–4"
   },
   {
    "id": "11",
@@ -241,10 +241,10 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
     "C. Keep Vite and Vitest for now"
    ],
    "cons": [
-    "A: no instant reload while developing; our 3 custom build steps need rewriting",
+    "A: no instant reload while developing; the Tailwind setup, two custom build steps and all 61 test files need changes; tests move first, since Vitest runs on Vite",
     "Node.js itself is unclear (Microsoft is its top sponsor), but we use it anyway (see 12)"
    ],
-   "effort": "A: about 3–6 days (estimate)"
+   "effort": "A: about 7–12 days (Web Engineer's estimate): tests 3–5, then the build 4–7"
   },
   {
    "id": "12",
