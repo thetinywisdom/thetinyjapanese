@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Komichi payments review</title>
+<title>Komichi review</title>
 <meta name="claude:search" content="A Komichi review page. It shows a few design or content options side by side, each with pictures in light and dark, pros and cons. The reviewer picks one, writes notes in a box under each option, and saves the choice for the team.">
 <!--
   Komichi App Team review template. Every review Brian sees uses this page.
@@ -72,62 +72,66 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
 <!-- EDIT ONLY THIS: the review's content. Pictures are files published next to this page. -->
 <script type="application/json" id="review">
 {
-  "id": "payment-provider-2026-12-09",
-  "title": "Who takes the payments?",
-  "question": "Paid plans need a checkout. Which payment provider should Komichi use? In every option, the app unlocks with a signed key it checks on the device, kept in the backup file, with no account and no tracking.",
-  "from": "Business Analyst & Strategist",
-  "mode": "choose",
-  "recommendation": "Option A, Paddle. As merchant of record it collects and pays sales tax for buyers worldwide, so you don't file tax on each sale. Its fee is small at our prices (about 6% on a $36 plan), and the Web Engineer can build the unlock in 5–8 days. Before signing up: confirm with Paddle that a seller based in Japan can be paid out, and check your own tax position with a Japanese tax adviser. Fees and terms read 2026-12-09.",
-  "options": [
-    {
-      "id": "A",
-      "name": "Paddle",
-      "recommended": true,
-      "learner": "Learners pay through Paddle's checkout in their own currency. Paddle is the seller on the receipt and handles tax.",
-      "pros": [
-        "Handles VAT and sales tax as merchant of record in 200+ countries",
-        "Fee 5% + 50¢: $2.30 on $36 (6.4%), $4.10 on $72 (5.7%), $3.50 on $60, $6.50 on $120",
-        "Mature, built for software sellers; subscriptions and local currencies included"
-      ],
-      "cons": [
-        "Not confirmed in Paddle's public docs: payouts to a seller based in Japan, and how sales to buyers in Japan are taxed. Ask Paddle before building",
-        "Account review can take days",
-        "Slightly more work to wire than Stripe"
-      ],
-      "effort": "Web Engineer: 5–8 days, plus Paddle's account approval"
-    },
-    {
-      "id": "B",
-      "name": "Stripe Managed Payments",
-      "learner": "Learners pay through Stripe's checkout. Stripe (through Link) is the seller abroad.",
-      "pros": [
-        "Simplest to wire: 4–7 days",
-        "Japan is on the seller list",
-        "Stripe is very widely trusted at checkout"
-      ],
-      "cons": [
-        "Stripe's docs say it does not handle tax on domestic sales when the seller is in Japan, so tax on sales to learners in Japan stays your job",
-        "Costs more: 3.5% on top of normal card fees (estimate: about 7% or more in total)",
-        "New: generally available since about April 2026"
-      ],
-      "effort": "Web Engineer: 4–7 days"
-    },
-    {
-      "id": "C",
-      "name": "Polar",
-      "learner": "Learners pay through Polar's checkout and get a license key from Polar.",
-      "pros": [
-        "License keys built in",
-        "Fee about 4% + 40¢, though sources conflict (some list 5% + 50¢)"
-      ],
-      "cons": [
-        "Its keys check online, which clashes with offline use; caching them makes it about as much work as A for a weaker result",
-        "Pays out through Stripe Connect; Japan support not confirmed",
-        "Smaller company; its fees changed in 2026"
-      ],
-      "effort": "Web Engineer: 4–7 days to make it work offline"
-    }
-  ]
+ "id": "payment-provider-2026-12-09-r2",
+ "title": "Who takes the payments?",
+ "question": "Paddle, Waffo Pancake or Polar: which payment provider should Komichi use? Stripe is removed, as you asked. In every option the app unlocks with a signed key it checks on the device and keeps in the backup file, with no account and no tracking in the app. Each card lists the same points in the same order, so you can read them across.",
+ "from": "Business Analyst & Strategist",
+ "mode": "choose",
+ "recommendation": "Still Option A, Paddle. The deciding point is tax: Waffo Pancake's own docs say tax collection is not switched on yet (tax is 0% on every order today), so the main reason to use a merchant of record isn't delivered yet. Waffo's privacy policy also says it may share buyer data with advertising partners, which sits badly next to our no-tracking promise. Waffo is a good second choice. It names Japan as a payout country, takes individuals with no company, and costs about the same. If it turns on tax collection and you're happy with its privacy terms, it's worth looking at again. Fees, docs and privacy policies read 2026-12-09.",
+ "options": [
+  {
+   "id": "A",
+   "name": "Paddle",
+   "recommended": true,
+   "learner": "Learners pay through Paddle's checkout in their own currency. Paddle is the seller on the receipt and handles tax.",
+   "pros": [
+    "Tax: collects and pays VAT and sales tax today, as merchant of record in 200+ countries",
+    "Fee: 5% + 50¢. $2.30 on $36 (6.4%), $4.10 on $72 (5.7%)",
+    "Track record: mature and built for software sellers; subscriptions and local currencies included",
+    "Unlock: its webhook feeds our own signed key, which works offline"
+   ],
+   "cons": [
+    "Japan payouts: not confirmed in Paddle's public docs. Ask Paddle before building, along with how it taxes sales to buyers in Japan",
+    "Privacy: checkout cookies not yet checked; the Web Engineer reviews them before launch",
+    "Setup: account review can take days"
+   ],
+   "effort": "Web Engineer: 5–8 days, plus Paddle's account approval"
+  },
+  {
+   "id": "B",
+   "name": "Waffo Pancake",
+   "learner": "Learners pay through Waffo's checkout (cards, Apple Pay, Google Pay; Japanese among its checkout languages). The receipt names Waffo.com Limited, Hong Kong, as the seller.",
+   "pros": [
+    "Japan payouts: docs list Japan bank transfers, paid in USD and converted to yen",
+    "Fee: 3.9% + 50¢, plus 1% on each payout (minimum $10 per payout). About $2.26 on $36 (6.3%) and $4.03 on $72 (5.6%), if payouts are batched",
+    "Setup: individuals can sell with no company; review takes 1–3 business days",
+    "Unlock: signed webhooks (order.completed, subscription.renewed) feed our own signed key, which works offline"
+   ],
+   "cons": [
+    "Tax: its docs say tax collection is not enabled yet and tax is 0% on every order today, though its marketing says tax is handled",
+    "Privacy: its policy (18 Nov 2026) allows advertising cookies on its site and sharing buyer data with ad partners for targeted ads",
+    "Track record: new (2026), founders and funding not stated; payout countries and some terms disagree between its own pages",
+    "Cash flow: money held about 10 business days before you can withdraw; the $10 payout minimum hurts small payouts"
+   ],
+   "effort": "Web Engineer: 5–8 days, plus Waffo's 1–3 day review"
+  },
+  {
+   "id": "C",
+   "name": "Polar",
+   "learner": "Learners pay through Polar's checkout and get a license key from Polar.",
+   "pros": [
+    "Tax: merchant of record, handles sales tax",
+    "Fee: about 4% + 40¢, though sources conflict (some list 5% + 50¢)",
+    "Unlock: license keys built in"
+   ],
+   "cons": [
+    "Japan payouts: pays out through Stripe Connect; Japan support not confirmed",
+    "Unlock: its keys check online, which clashes with offline use; caching them makes it as much work as A for a weaker result",
+    "Track record: smaller company; its fees changed in 2026"
+   ],
+   "effort": "Web Engineer: 4–7 days to make it work offline"
+  }
+ ]
 }
 </script>
 <script>
@@ -150,7 +154,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
 
   // A file ending in .mp4 plays as a video; it uses <name>-cover.png as its poster if that file exists.
   const media = (src, cap) => /\.mp4$/i.test(src)
-    ? '<video src="' + esc(src) + '" poster="' + esc(src.replace(/\.mp4$/i, '-cover.png')) + '" controls muted playsinline preload="metadata" aria-label="' + esc(cap) + '"></video>'
+    ? '<video src="' + esc(src) + '" poster="' + esc(src.replace(/\.mp4$/i, '-cover.png')) + '" controls playsinline preload="metadata" aria-label="' + esc(cap) + '"></video>'
     : '<img src="' + esc(src) + '" alt="' + esc(cap) + '" loading="lazy">';
   const pic = (src, cap) => src ? '<figure>' + media(src, cap) + '<figcaption>' + esc(cap) + '</figcaption></figure>' : '';
   $('opts').innerHTML = R.options.map(o =>
