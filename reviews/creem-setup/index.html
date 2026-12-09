@@ -31,6 +31,7 @@ small{color:var(--muted)}
 #save{background:var(--ink);color:#fff;border-color:var(--ink)}
 textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:64px;margin:0 0 8px}
 #status{color:var(--muted);font-size:14px;margin-left:8px}
+.done{background:#e3f4e6;color:#1f5a2b;border-radius:6px;padding:0 6px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:middle}
 .todo{background:#fff4d6;color:#6b4e00;border-radius:6px;padding:0 4px;font-weight:700}
 </style>
 </head>
@@ -39,12 +40,12 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 <h1>Open the Creem account</h1>
 <p class="lede">About an hour of your time, then 1–2 working days while Creem reviews the account. Steps 3 to 6 can start today. Step 7 waits for the Writer's terms and privacy policy, and the support mailbox. Everything here comes from Creem's own docs, read 9 December 2026.</p>
 
-<p class="note"><strong>Updated for accounts (10 Dec).</strong> You picked sign-in with a code by email, and buying needs that account. So there are no license keys: a learner signs in on Komichi first, then pays, and Creem's checkout opens with their email already filled in. Step 4's "after checkout" page and checkbox are filled in again, and the refund notes in step 9 are updated. Everything else is as before.</p>
+<p class="note"><strong>Where things stand (10 Dec).</strong> Steps 1, 3, 4 and 5 are done in test mode, by the Browser Operator; the two test purchases in step 3 are under way. Keys, webhook, review and payouts wait. You picked sign-in with a code by email, and buying needs that account, so there are no license keys: a learner signs in on Komichi first, then pays. Not for now, your call: no Refunds checkbox at checkout and no after-checkout page.</p>
 
 <p class="note warn"><strong>Keys stay secret.</strong> Never paste an API key or webhook secret into chat, a doc or the repo. The Web Engineer will give you a secure form to put them into the website's server as secrets.</p>
 
 <ol class="steps">
-<li><h2>Sign up</h2>
+<li><h2>Sign up <span class="done">Done</span></h2>
 <ul>
 <li>Go to creem.io and create an account with the email you'll use for Komichi.</li>
 <li>Store name: Komichi.</li>
@@ -59,9 +60,9 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 <li>Terms of Service and a Privacy Policy you can reach from the site.</li>
 <li>A visible support email.</li>
 </ul>
-<p><small>The Web Engineer and Writer are getting these ready. Start the review (step 6) once they tell you the page is live.</small></p></li>
+<p><small>The Web Engineer and Writer are getting these ready. Start the review (step 7) once they tell you the page is live.</small></p></li>
 
-<li><h2>Build everything in Test Mode first</h2>
+<li><h2>Build everything in Test Mode first <span class="done">Test Mode on</span></h2>
 <ul>
 <li>Turn on <strong>Test Mode</strong> at the bottom of the left sidebar.</li>
 <li>Test and live are separate: products, keys and webhooks made in test don't carry over, so you'll repeat steps 4 and 5 in live mode at the end.</li>
@@ -71,19 +72,18 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 <li>Make a second test purchase with a Japanese address. Screenshot the payment step and note whether Creem adds Japanese tax on top of $60. If it does, the website has to show buyers in Japan the total with tax, or we switch both products to tax-inclusive.</li>
 </ul></li>
 
-<li><h2>Create the two products</h2>
+<li><h2>Create the two products <span class="done">Done</span></h2>
 <p>Products tab → new product:</p>
 <ul>
 <li><strong>Komichi Yearly</strong>: price $60.00, currency USD, billing type recurring, billing period every year. Description: <code>Every lesson past N5, up to N1. Renews each year until you cancel.</code></li>
 <li><strong>Komichi Lifetime</strong>: price $120.00, currency USD, billing type one-time. Description: <code>Every lesson past N5, up to N1. Paid once, with every update.</code></li>
-<li>For both: after checkout, send buyers to <code>https://getkomichi.com/thanks</code> (the page that says their payment is done and takes them back to Komichi, where their plan opens). The Web Engineer's checkout can set this address itself, so if it differs later, theirs wins.</li>
 <li>For both: leave <strong>License keys</strong> off. Komichi's account holds the plan, so Creem doesn't need to make keys.</li>
-<li>For both: turn on <strong>Custom Fields</strong> and add one field. Type <strong>checkbox</strong>, required (leave "optional" off). Field name: <code>Refunds</code>. Checkbox text, copied exactly: <code>I understand payments aren’t refunded once my plan is open, except as the [Terms](https://getkomichi.com/terms) say.</code> Then, on a new line in the same text: <code>プランの有効化後は、[特定商取引法に基づく表記](https://getkomichi.com/tokushoho/)に記載の場合を除き、返金されないことを理解しました。</code> (the brackets make "Terms" and 「特定商取引法に基づく表記」 links; the Japanese line is for buyers in Japan). Buyers have to tick it before they pay. That puts our no-refund rule on the last screen of checkout, which Japan's sales law asks for. Creem also sends us each buyer's tick, so we have a record they agreed.</li>
+<li>Not for now, your call (10 Dec): the after-checkout page stays empty, because the Web Engineer's checkout sends each buyer back to Komichi itself. No Refunds checkbox either.</li>
 <li>For both: tax mode <strong>exclusive</strong> (tax is added on top for the buyer, as other software does) and tax category <strong>SaaS</strong>. The category can't be changed later.</li>
 </ul>
 <p><small>You approved these names and descriptions. Copy each description exactly as shown.</small></p></li>
 
-<li><h2>Create the beta discount</h2>
+<li><h2>Create the beta discount <span class="done">Done</span></h2>
 <p>Discounts tab → <strong>Create Discount Code</strong>:</p>
 <ul>
 <li>Type: Percentage. Amount: 40.</li>
