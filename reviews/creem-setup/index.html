@@ -36,7 +36,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 <body>
 <main>
 <h1>Open the Creem account</h1>
-<p class="lede">About an hour of your time, then 1–2 working days while Creem reviews the account. Steps 3 to 6 can start today. Step 7 waits for the Writer's terms, privacy policy and support email. Everything here comes from Creem's own docs, read 9 December 2026.</p>
+<p class="lede">About an hour of your time, then 1–2 working days while Creem reviews the account. Steps 3 to 6 can start today. Step 7 waits for the Writer's terms and privacy policy, and the support mailbox. Everything here comes from Creem's own docs, read 9 December 2026.</p>
 
 <p class="note warn"><strong>Keys stay secret.</strong> Never paste an API key or webhook secret into chat, a doc or the repo. The Web Engineer will give you a secure form to put them into the website's server as secrets.</p>
 
@@ -68,12 +68,12 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px
 <li><h2>Create the two products</h2>
 <p>Products tab → new product:</p>
 <ul>
-<li><strong>Komichi Yearly</strong>: price $60.00, currency USD, billing type recurring, billing period every year.</li>
-<li><strong>Komichi Lifetime</strong>: price $120.00, currency USD, billing type one-time.</li>
+<li><strong>Komichi Yearly</strong>: price $60.00, currency USD, billing type recurring, billing period every year. Description: <code>Every lesson past N5, up to N1. Renews each year until you cancel.</code></li>
+<li><strong>Komichi Lifetime</strong>: price $120.00, currency USD, billing type one-time. Description: <code>Every lesson past N5, up to N1. Paid once, with every update.</code></li>
 <li>For both: after checkout, send buyers to <code>https://getkomichi.com/thanks</code> (the page that hands them their key).</li>
 <li>For both: tax mode <strong>exclusive</strong> (tax is added on top for the buyer, as other software does) and tax category <strong>SaaS</strong>. The category can't be changed later.</li>
 </ul>
-<p><small>You approved these names. The one-line description for each comes from the Writer.</small></p></li>
+<p><small>You approved these names and descriptions. Copy each description exactly as shown.</small></p></li>
 
 <li><h2>Create the beta discount</h2>
 <p>Discounts tab → <strong>Create Discount Code</strong>:</p>
