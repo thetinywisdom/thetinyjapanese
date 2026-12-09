@@ -79,12 +79,12 @@ All sources below were read on 2026-12-09. "Not found" means the searches listed
 15. https://lettermint.co/privacy-policy
 16. https://lettermint.co/subprocessors
 17. https://lettermint.co/pricing
-18. https://en.wikipedia.com/wiki/Online_SAS
-19. https://en.globes.co.il/en/article-electra-signs-deal-to-buy-golan-telecom-1001170002
-20. https://fr.timesofisrael.com/niel-vend-ses-parts-de-golan-telecom/
+18. https://en.wikipedia.org/wiki/Scaleway
+19. https://en.globes.co.il/en/article-electra-signs-deal-to-buy-golan-telecom-1001170002 (Globes, 2017-01-03: Electra buys Golan Telecom; does not name Niel)
+20. https://fr.timesofisrael.com/niel-vend-ses-parts-de-golan-telecom/ (2017-01-05: Niel holds 30%, sells to Electra)
 21. https://www.scaleway.com/en/pricing/managed-services/
 22. https://www.generalatlantic.com/media-article/brevo-europes-leading-customer-engagement-platform-becomes-a-unicorn-following-a-new-e500-million-funding-round/
-23. https://www.insideindianabusiness.com/articles/activecampaign-acquires-california-company
+23. https://www.insideindianabusiness.com/articles/activecampaign-acquires-california-company (2023-10-17)
 24. https://latamlist.com/activecampaign-acquires-mexican-whatsapp-automation-startup-hilos/
 25. https://www.cmswire.com/the-wire/activecampaign-acquires-ai-evaluation-platform-feedback-intelligence/ (2026-02-03)
 26. https://unicorner.beehiiv.com/p/manot (Armenian start, Berkeley SkyDeck)
