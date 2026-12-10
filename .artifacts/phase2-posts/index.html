@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phase 2 posts</title>
-<meta name="claude:search" content="A posting list for Komichi's first social posts, in date order. Each piece of text has a Copy button, a note on where to post it, and a link to that site. It looks like a simple dated checklist with large dates and text cards, for X, Instagram, Reddit and a personal note.">
+<meta name="claude:search" content="A posting list for Komichi's first social posts, by date from December 15 to 30. Each piece of text has a Copy button, a note on where to post it, and a link to that site. It looks like a simple dated checklist with large dates and text cards, for X, Instagram, Reddit and a personal note.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -25,13 +25,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Kaku Goth
 .wrap{max-width:1100px;margin:0 auto}
 h1{font-weight:900;font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 .lead{margin:0;max-width:62ch;color:var(--soft)}
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-top:4px solid var(--ink)}
-.day{display:block;padding:16px 18px 18px 0;color:inherit;text-decoration:none;border-right:1px solid var(--line);margin-right:18px}
-.day:last-child{border-right:0;margin-right:0}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:28px;border-top:4px solid var(--ink)}
+.day{display:block;padding:14px 0 16px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
 .day:hover .num,.day:focus-visible .num{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .day:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .wd{font-size:15px;color:var(--soft)}
-.num{display:block;font-weight:900;font-size:clamp(44px,9vw,80px);line-height:1;color:var(--red);letter-spacing:-.03em;white-space:nowrap}
+.num{display:block;font-weight:900;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--red);letter-spacing:-.03em;white-space:nowrap}
 .day ul{list-style:none;margin:10px 0 0;padding:0;font-size:15px}
 .day li{padding:2px 0}
 .sec{border-top:1px solid var(--line)}
@@ -58,7 +57,7 @@ h3{font-size:17px;font-weight:700;margin:18px 0 6px}
 .blank{color:var(--red);font-weight:700}
 footer{font-size:15px;color:var(--soft)}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:12px}.side{position:static}.side .num{font-size:48px}}
-@media(max-width:600px){.days{grid-template-columns:minmax(0,1fr)}.day{border-right:0;margin-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:start}.day .num{grid-row:span 2;font-size:52px}.day ul{margin:0}.day:last-child{border-bottom:0}}
+@media(max-width:600px){.days{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.day .num{font-size:40px}.day ul{margin-top:6px}}
 @media(prefers-reduced-motion:no-preference){.copy{transition:background .2s}}
 </style>
 </head>
@@ -66,7 +65,7 @@ footer{font-size:15px;color:var(--soft)}
 <header class="band">
 <div class="wrap">
 <h1>Phase 2 posts</h1>
-<p class="lead">Every post sends people to the level check on getkomichi.com. Post them in this order. Tap Copy, then paste.</p>
+<p class="lead">Every post sends people to the level check on getkomichi.com. Post each one on its date, in this order. Tap Copy, then paste.</p>
 <nav class="days" aria-label="Posting days" id="days"></nav>
 </div>
 </header>
@@ -95,26 +94,47 @@ const DAYS = [
     { title: 'Instagram: bio', link: ['https://www.instagram.com/accounts/edit/', 'Edit profile on Instagram'], where: '@getkomichi',
       steps: ['Open Edit profile and paste this into Bio.', 'The link field stays getkomichi.com.'],
       blocks: [{ count: '142 of 150 characters', text: "See where you'd start in Japanese: read up to 7 words, no sign-up needed. Kanji, verb forms and grammar together, N5 to N1. Made by a learner." }] },
-    { title: 'Instagram: captions for posts 1 to 7', link: ['https://www.instagram.com/getkomichi/', 'Open @getkomichi'], where: '@getkomichi',
-      steps: ['Post 1 goes up first. Then post them in order, 3 a week, as in the social plan.', 'The Graphic Designer has the slides and videos for each post.', 'Each Copy includes the last line and the 5 hashtags.'],
-      blocks: [
-        { label: 'Post 1 · carousel · your story', text: cap("My Japanese was stuck for more than two years. I tried apps, online courses, and lessons, and still wasn't getting better.\n\nThis year I found what works for me. My tutor gives me a question. I answer. Then I hear what's right, what's wrong, and why.\n\nI couldn't learn that way on my own, and most apps teach one thing and leave you to find the rest somewhere else. At one point I knew N3 kanji but could barely make a sentence, because I didn't know the grammar or the verb forms.\n\nSo I made Komichi. I'm still building it, and I'll read every bit of feedback.") },
-        { label: 'Post 2 · Reel · Kanji are not enough', text: cap("At one point I knew N3 kanji but could barely make a sentence. I didn't know the grammar or the verb forms.\n\nKnowing a kanji is one step. Using it in a sentence takes the grammar around it and the right form of the verb.\n\nSo Komichi teaches the three together. You learn a pattern first, then use it with kanji you already know.") },
-        { label: 'Post 3 · carousel · Can you read this?', text: cap("For a long time I could read 食 and still couldn't read this sentence. It takes one kanji, one verb form and one grammar pattern, and I'd only learned the first.\n\nKomichi teaches the three together, so the kanji you know become sentences you can read.") },
-        { label: 'Post 4 · Reel · The answer shows why', text: cap("A flashcard tells you if you got it right. My tutor tells me why. That second part is what finally worked for me.\n\nSo every answer in Komichi works that way. You see what you typed, the answer and a line of why. Then you see it again later in the round.") },
-        { label: 'Post 5 · 2-slide carousel · at your own pace', text: cap("You choose how much to learn in Komichi. Learn 5 new things, then 5 more, or stop for the day.\n\nReviews come in short rounds, so they never become too many.") },
-        { label: "Post 6 · carousel · what's inside", text: cap("I counted what's in the app this week: 208 kana, 2,013 kanji, 5,017 words and 579 grammar patterns, from N5 to N1.") },
-        { label: 'Post 7 · Reel · Start where you are', text: cap("If you already know some Japanese, starting again at あ feels slow.\n\nIn Komichi, a level check asks you to read a few words, each one a little harder. When you reach one you don't know yet, that's where you'd start.") }] }
+    { title: 'Instagram: post 1', link: ['https://www.instagram.com/getkomichi/', 'Open @getkomichi'], where: '@getkomichi',
+      steps: ['Use the slides from the Graphic Designer. Posts 2 to 7 follow on the dates below.', 'Copy includes the last line and the 5 hashtags.'],
+      blocks: [{ label: 'Post 1 · carousel · your story', text: cap("My Japanese was stuck for more than two years. I tried apps, online courses, and lessons, and still wasn't getting better.\n\nThis year I found what works for me. My tutor gives me a question. I answer. Then I hear what's right, what's wrong, and why.\n\nI couldn't learn that way on my own, and most apps teach one thing and leave you to find the rest somewhere else. At one point I knew N3 kanji but could barely make a sentence, because I didn't know the grammar or the verb forms.\n\nSo I made Komichi. I'm still building it, and I'll read every bit of feedback.") }] }
   ]},
   { id: 'dec-16', wd: 'Wednesday', num: 'Dec 16', items: [
     { title: 'Reddit: comment', link: ['https://www.reddit.com/r/LearnJapanese/', 'Open r/LearnJapanese'], where: "r/LearnJapanese, in this Wednesday's Material Recs and Self-Promo thread",
       steps: ["Open this Wednesday's Material Recs and Self-Promo thread.", 'Post this as a comment in that thread, not as a new post.'],
       blocks: [{ text: "I made a short level check for Japanese: you read up to 7 words, from kana to N1, and it stops at the first one you don't know. That's where you'd start. There's no sign-up: getkomichi.com\n\nIt's the front page of Komichi, an app I'm building. I knew N3 kanji but couldn't make a sentence, because the grammar and verb forms were in other apps. Komichi teaches the three together, from N5 to N1: 2,013 kanji, 5,017 words and 579 grammar patterns. When an answer isn't right, you see what you typed, the right answer and a line of why.\n\nThe app isn't open yet. You can leave your email after the level check if you want to hear when it is. I'd also like to know if the level check put you in the right place." }] }
   ]},
+  { id: 'dec-17', wd: 'Thursday', num: 'Dec 17', items: [
+    { title: 'Instagram: post 2', link: ['https://www.instagram.com/getkomichi/', 'Open @getkomichi'], where: '@getkomichi',
+      steps: ['Use the slides from the Graphic Designer.', 'Copy includes the last line and the 5 hashtags.'],
+      blocks: [{ label: 'Post 2 · Reel · Kanji are not enough', text: cap("At one point I knew N3 kanji but could barely make a sentence. I didn't know the grammar or the verb forms.\n\nKnowing a kanji is one step. Using it in a sentence takes the grammar around it and the right form of the verb.\n\nSo Komichi teaches the three together. You learn a pattern first, then use it with kanji you already know.") }] }
+  ]},
+  { id: 'dec-21', wd: 'Monday', num: 'Dec 21', items: [
+    { title: 'Instagram: post 3', link: ['https://www.instagram.com/getkomichi/', 'Open @getkomichi'], where: '@getkomichi',
+      steps: ['Use the slides from the Graphic Designer.', 'Copy includes the last line and the 5 hashtags.'],
+      blocks: [{ label: 'Post 3 · carousel · Can you read this?', text: cap("For a long time I could read 食 and still couldn't read this sentence. It takes one kanji, one verb form and one grammar pattern, and I'd only learned the first.\n\nKomichi teaches the three together, so the kanji you know become sentences you can read.") }] }
+  ]},
   { id: 'dec-23', wd: 'Wednesday', num: 'Dec 23', items: [
+    { title: 'Instagram: post 4', link: ['https://www.instagram.com/getkomichi/', 'Open @getkomichi'], where: '@getkomichi',
+      steps: ['Use the slides from the Graphic Designer.', 'Copy includes the last line and the 5 hashtags.'],
+      blocks: [{ label: 'Post 4 · Reel · The answer shows why', text: cap("A flashcard tells you if you got it right. My tutor tells me why. That second part is what finally worked for me.\n\nSo every answer in Komichi works that way. You see what you typed, the answer and a line of why. Then you see it again later in the round.") }] },
     { title: 'X: second post', link: ['https://x.com/compose/post', 'Post on X'], where: 'your X account',
       steps: ['Add 3 screenshots: the 食 kanji sheet, the て-form rule for 食べる, and the てもいい pattern (the same screens as Instagram post 3).', 'Post it. Don’t pin it; the first post stays pinned.'],
       blocks: [{ count: '271 of 280 characters', text: "One sentence, three things to learn:\n\n食べてもいいですか。 May I eat?\n\nThe kanji 食, the て form of 食べる, and the pattern てもいい.\n\nKomichi teaches the three together, so the kanji you know become sentences you can read.\n\nSee where you'd start: getkomichi.com" }] }
+  ]},
+  { id: 'dec-25', wd: 'Friday', num: 'Dec 25', items: [
+    { title: 'Instagram: post 5', link: ['https://www.instagram.com/getkomichi/', 'Open @getkomichi'], where: '@getkomichi',
+      steps: ['Use the slides from the Graphic Designer.', 'Copy includes the last line and the 5 hashtags.'],
+      blocks: [{ label: 'Post 5 · 2-slide carousel · at your own pace', text: cap("You choose how much to learn in Komichi. Learn 5 new things, then 5 more, or stop for the day.\n\nReviews come in short rounds, so they never become too many.") }] }
+  ]},
+  { id: 'dec-28', wd: 'Monday', num: 'Dec 28', items: [
+    { title: 'Instagram: post 6', link: ['https://www.instagram.com/getkomichi/', 'Open @getkomichi'], where: '@getkomichi',
+      steps: ['Use the slides from the Graphic Designer.', 'Copy includes the last line and the 5 hashtags.'],
+      blocks: [{ label: "Post 6 · carousel · what's inside", text: cap("I counted what's in the app this week: 208 kana, 2,013 kanji, 5,017 words and 579 grammar patterns, from N5 to N1.") }] }
+  ]},
+  { id: 'dec-30', wd: 'Wednesday', num: 'Dec 30', items: [
+    { title: 'Instagram: post 7', link: ['https://www.instagram.com/getkomichi/', 'Open @getkomichi'], where: '@getkomichi',
+      steps: ['Use the slides from the Graphic Designer.', 'Copy includes the last line and the 5 hashtags.'],
+      blocks: [{ label: 'Post 7 · Reel · Start where you are', text: cap("If you already know some Japanese, starting again at あ feels slow.\n\nIn Komichi, a level check asks you to read a few words, each one a little harder. When you reach one you don't know yet, that's where you'd start.") }] }
   ]}
 ];
 
