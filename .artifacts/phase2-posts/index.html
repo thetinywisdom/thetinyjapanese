@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 2 posts</title>
+<meta name="claude:search" content="A posting list for Komichi's first social posts, in date order. Each piece of text has a Copy button, a note on where to post it, and a link to that site. It looks like a simple dated checklist with large dates and text cards, for X, Instagram, Reddit and a personal note.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work: a calm checklist read on a phone
+   IDEA a posting notebook: dated pages, each with the text to paste
+   PICTURE the three posting days as large hanging dates, each listing its pieces
+   COLOUR white paper, indigo ink, vermilion for dates and the done mark
+   TYPE Zen Kaku Gothic New 900 for dates and titles, 400 for text
+   LAYOUT date strip under the title; then one band per day, date left, cards right; stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10151f);--ink:light-dark(#1b2a4a,#e8ecf4);--soft:light-dark(#5a6680,#a3adc2);--line:light-dark(#d9dee8,#2a3347);--card:light-dark(#f4f6fa,#171e2c);--red:light-dark(#c8371f,#ff7a5c);--btn:light-dark(#1b2a4a,#e8ecf4);--btnink:light-dark(#ffffff,#10151f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;max-width:62ch;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-top:4px solid var(--ink)}
+.day{display:block;padding:16px 18px 18px 0;color:inherit;text-decoration:none;border-right:1px solid var(--line);margin-right:18px}
+.day:last-child{border-right:0;margin-right:0}
+.day:hover .num,.day:focus-visible .num{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.day:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.wd{font-size:15px;color:var(--soft)}
+.num{display:block;font-weight:900;font-size:clamp(44px,9vw,80px);line-height:1;color:var(--red);letter-spacing:-.03em;white-space:nowrap}
+.day ul{list-style:none;margin:10px 0 0;padding:0;font-size:15px}
+.day li{padding:2px 0}
+.sec{border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px}
+.side{position:sticky;top:16px;align-self:start}
+.side .num{font-size:56px}
+.items{display:grid;gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px)}
+h2{font-weight:900;font-size:24px;line-height:1.2;margin:0 0 6px}
+h3{font-size:17px;font-weight:700;margin:18px 0 6px}
+.where{margin:0 0 4px}
+.where a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.steps{margin:8px 0 0;padding-left:1.3em}
+.steps li{margin:2px 0}
+.txt{position:relative;margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.txt pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 10px 8px 16px}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+.copy{min-height:44px;min-width:96px;padding:0 18px;border:0;border-radius:999px;background:var(--btn);color:var(--btnink);font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+.copy:hover{opacity:.88}
+.copy:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.copy.done{background:var(--red);color:#fff}
+.note{font-size:15px;color:var(--soft);margin:10px 0 0}
+.blank{color:var(--red);font-weight:700}
+footer{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:12px}.side{position:static}.side .num{font-size:48px}}
+@media(max-width:600px){.days{grid-template-columns:minmax(0,1fr)}.day{border-right:0;margin-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:start}.day .num{grid-row:span 2;font-size:52px}.day ul{margin:0}.day:last-child{border-bottom:0}}
+@media(prefers-reduced-motion:no-preference){.copy{transition:background .2s}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>Phase 2 posts</h1>
+<p class="lead">Every post sends people to the level check on getkomichi.com. Post them in this order. Tap Copy, then paste.</p>
+<nav class="days" aria-label="Posting days" id="days"></nav>
+</div>
+</header>
+<main id="main"></main>
+<footer class="band sec">
+<div class="wrap">
+<p>Words are final as of Thursday, December 10. Facts in the text were checked against the app: the level check has 7 items, from kana to N1, and stops at the first one you don't know; 2,013 kanji, 5,017 words, 579 grammar patterns. Character counts follow X's rules (a link counts as 23, a Japanese character as 2).</p>
+</div>
+</footer>
+<script>
+{
+const TAGS = '#learnjapanese #jlpt #kanji #japanesegrammar #日本語勉強';
+const LAST = "Read up to 7 Japanese words and see where you'd start, from kana to N1. No sign-up needed. Link in bio.";
+const cap = (body) => body + '\n\n' + LAST + '\n\n' + TAGS;
+
+const DAYS = [
+  { id: 'dec-15', wd: 'Tuesday', num: 'Dec 15', items: [
+    { title: 'X: pinned post', link: ['https://x.com/compose/post', 'Post on X'], where: 'your X account',
+      steps: ['Post it.', 'On the post, tap ••• and choose Pin to your profile.'],
+      blocks: [{ count: '276 of 280 characters', text: "Read up to 7 Japanese words and see where you'd start, from kana to N1. It stops at the first one you don't know. No sign-up: getkomichi.com\n\nI'm building Komichi because I knew N3 kanji but couldn't make a sentence. It teaches kanji, verb forms and grammar together." }] },
+    { title: 'Personal note', where: 'a DM, LINE or email to friends who study Japanese, from your own account',
+      steps: ['Change {first name} and {sign-off} before you send it.', 'Use the subject only if you send it by email.'],
+      blocks: [
+        { label: 'Subject (email only)', text: 'Could you try something for me?' },
+        { label: 'Message', text: "Hi {first name},\n\nCould you try something for me? Go to getkomichi.com and read up to 7 Japanese words. It stops at the first one you don't know, and that's where you'd start. You don't need to sign up.\n\nIt's part of Komichi, an app I'm building. My Japanese was stuck for more than two years. I knew N3 kanji but could barely make a sentence, because I never learned the grammar and verb forms that go with them. Komichi teaches the three together, from N5 to N1, and every answer shows you what's right, what's wrong, and why.\n\nThe app isn't open yet. If you'd like to hear when it is, you can leave your email after the level check.\n\nAnd if you know someone else learning Japanese, could you send this to them? That would help me a lot.\n\n{sign-off}" }] },
+    { title: 'Instagram: bio', link: ['https://www.instagram.com/accounts/edit/', 'Edit profile on Instagram'], where: '@getkomichi',
+      steps: ['Open Edit profile and paste this into Bio.', 'The link field stays getkomichi.com.'],
+      blocks: [{ count: '142 of 150 characters', text: "See where you'd start in Japanese: read up to 7 words, no sign-up needed. Kanji, verb forms and grammar together, N5 to N1. Made by a learner." }] },
+    { title: 'Instagram: captions for posts 1 to 7', link: ['https://www.instagram.com/getkomichi/', 'Open @getkomichi'], where: '@getkomichi',
+      steps: ['Post 1 goes up first. Then post them in order, 3 a week, as in the social plan.', 'The Graphic Designer has the slides and videos for each post.', 'Each Copy includes the last line and the 5 hashtags.'],
+      blocks: [
+        { label: 'Post 1 · carousel · your story', text: cap("My Japanese was stuck for more than two years. I tried apps, online courses, and lessons, and still wasn't getting better.\n\nThis year I found what works for me. My tutor gives me a question. I answer. Then I hear what's right, what's wrong, and why.\n\nI couldn't learn that way on my own, and most apps teach one thing and leave you to find the rest somewhere else. At one point I knew N3 kanji but could barely make a sentence, because I didn't know the grammar or the verb forms.\n\nSo I made Komichi. I'm still building it, and I'll read every bit of feedback.") },
+        { label: 'Post 2 · Reel · Kanji are not enough', text: cap("At one point I knew N3 kanji but could barely make a sentence. I didn't know the grammar or the verb forms.\n\nKnowing a kanji is one step. Using it in a sentence takes the grammar around it and the right form of the verb.\n\nSo Komichi teaches the three together. You learn a pattern first, then use it with kanji you already know.") },
+        { label: 'Post 3 · carousel · Can you read this?', text: cap("For a long time I could read 食 and still couldn't read this sentence. It takes one kanji, one verb form and one grammar pattern, and I'd only learned the first.\n\nKomichi teaches the three together, so the kanji you know become sentences you can read.") },
+        { label: 'Post 4 · Reel · The answer shows why', text: cap("A flashcard tells you if you got it right. My tutor tells me why. That second part is what finally worked for me.\n\nSo every answer in Komichi works that way. You see what you typed, the answer and a line of why. Then you see it again later in the round.") },
+        { label: 'Post 5 · 2-slide carousel · at your own pace', text: cap("You choose how much to learn in Komichi. Learn 5 new things, then 5 more, or stop for the day.\n\nReviews come in short rounds, so they never become too many.") },
+        { label: "Post 6 · carousel · what's inside", text: cap("I counted what's in the app this week: 208 kana, 2,013 kanji, 5,017 words and 579 grammar patterns, from N5 to N1.") },
+        { label: 'Post 7 · Reel · Start where you are', text: cap("If you already know some Japanese, starting again at あ feels slow.\n\nIn Komichi, a level check asks you to read a few words, each one a little harder. When you reach one you don't know yet, that's where you'd start.") }] }
+  ]},
+  { id: 'dec-16', wd: 'Wednesday', num: 'Dec 16', items: [
+    { title: 'Reddit: comment', link: ['https://www.reddit.com/r/LearnJapanese/', 'Open r/LearnJapanese'], where: "r/LearnJapanese, in this Wednesday's Material Recs and Self-Promo thread",
+      steps: ["Open this Wednesday's Material Recs and Self-Promo thread.", 'Post this as a comment in that thread, not as a new post.'],
+      blocks: [{ text: "I made a short level check for Japanese: you read up to 7 words, from kana to N1, and it stops at the first one you don't know. That's where you'd start. There's no sign-up: getkomichi.com\n\nIt's the front page of Komichi, an app I'm building. I knew N3 kanji but couldn't make a sentence, because the grammar and verb forms were in other apps. Komichi teaches the three together, from N5 to N1: 2,013 kanji, 5,017 words and 579 grammar patterns. When an answer isn't right, you see what you typed, the right answer and a line of why.\n\nThe app isn't open yet. You can leave your email after the level check if you want to hear when it is. I'd also like to know if the level check put you in the right place." }] }
+  ]},
+  { id: 'dec-23', wd: 'Wednesday', num: 'Dec 23', items: [
+    { title: 'X: second post', link: ['https://x.com/compose/post', 'Post on X'], where: 'your X account',
+      steps: ['Add 3 screenshots: the 食 kanji sheet, the て-form rule for 食べる, and the てもいい pattern (the same screens as Instagram post 3).', 'Post it. Don’t pin it; the first post stays pinned.'],
+      blocks: [{ count: '271 of 280 characters', text: "One sentence, three things to learn:\n\n食べてもいいですか。 May I eat?\n\nThe kanji 食, the て form of 食べる, and the pattern てもいい.\n\nKomichi teaches the three together, so the kanji you know become sentences you can read.\n\nSee where you'd start: getkomichi.com" }] }
+  ]}
+];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mark = (s) => esc(s).replace(/\{(first name|sign-off)\}/g, '<span class="blank">{$1}</span>');
+const TEXTS = [];
+
+document.getElementById('days').innerHTML = DAYS.map((d) =>
+  '<a class="day" href="#' + d.id + '"><span class="num">' + esc(d.num) + '</span><span class="wd">' + esc(d.wd) + '</span><ul>' +
+  d.items.map((it) => '<li>' + esc(it.title) + '</li>').join('') + '</ul></a>').join('');
+
+document.getElementById('main').innerHTML = DAYS.map((d) =>
+  '<section class="band sec" id="' + d.id + '" aria-labelledby="' + d.id + '-h"><div class="wrap grid">' +
+  '<div class="side"><span class="num" id="' + d.id + '-h">' + esc(d.num) + '</span><span class="wd">' + esc(d.wd) + '</span></div>' +
+  '<div class="items">' + d.items.map((it) =>
+    '<article class="item"><h2>' + esc(it.title) + '</h2>' +
+    '<p class="where">Where: ' + esc(it.where) + (it.link ? ' · <a href="' + esc(it.link[0]) + '" target="_blank" rel="noopener">' + esc(it.link[1]) + '</a>' : '') + '</p>' +
+    '<ol class="steps">' + it.steps.map((s) => '<li>' + mark(s) + '</li>').join('') + '</ol>' +
+    it.blocks.map((b) => {
+      const i = TEXTS.push(b.text) - 1;
+      return (b.label ? '<h3>' + esc(b.label) + '</h3>' : '') +
+        '<div class="txt"><pre id="t' + i + '">' + mark(b.text) + '</pre><div class="bar"><span class="count">' + esc(b.count || '') + '</span>' +
+        '<button class="copy" type="button" data-i="' + i + '" aria-label="Copy ' + esc(b.label || it.title) + '">Copy</button></div></div>';
+    }).join('') + '</article>').join('') +
+  '</div></div></section>').join('');
+
+const fallback = (i) => {
+  const ta = document.createElement('textarea');
+  ta.value = TEXTS[i]; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove(); return ok;
+};
+const show = (btn, ok) => {
+  btn.textContent = ok ? 'Copied' : 'Select the text';
+  btn.classList.toggle('done', ok);
+  if (!ok) { const r = document.createRange(); r.selectNodeContents(document.getElementById('t' + btn.dataset.i)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2000);
+};
+document.getElementById('main').addEventListener('click', (e) => {
+  const btn = e.target.closest('.copy'); if (!btn) return;
+  const i = +btn.dataset.i;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(TEXTS[i]).then(() => show(btn, true), () => show(btn, fallback(i)));
+  } else show(btn, fallback(i));
+});
+}
+</script>
+</body>
+</html>
